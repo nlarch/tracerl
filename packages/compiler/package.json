@@ -3,12 +3,26 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "video2relate": "./dist/cli.js"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "build": "tsc"
   },
   "dependencies": {
-    "@v2r/core": "*"
+    "@relate/relate": "1.5.0",
+    "@relate/relate-wasm": "1.5.0",
+    "@v2r/core": "*",
+    "zod": "^3.24.1"
+  },
+  "peerDependencies": {
+    "@google/genai": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@google/genai": {
+      "optional": true
+    }
   }
 }
