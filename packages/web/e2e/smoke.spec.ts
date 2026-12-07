@@ -60,14 +60,17 @@ test("boots in < 10 s with live metrics and the breach chain drawn", async ({ pa
   await expect(page.getByTestId("footer")).toContainText("MM-OR");
   const breach = page.locator('[data-testid="contact-edge"][data-state="breach"]');
   await expect(breach.first()).toBeVisible();
-  const hops = await page.locator('[data-testid="contact-edge"][data-state="propagation"]').count();
-  expect(hops).toBeGreaterThan(0);
   await breach.first().getByTestId("edge-hit").click(); // the 14 px transparent hit area
   await expect(page.getByTestId("provenance-panel")).toContainText("Breach origin");
+  if ((await page.locator('[data-testid="contact-edge"][data-state="propagation"]').count()) === 0) {
+    await page.getByTestId("zoom-all").click();
+  }
+  const hops = await page.locator('[data-testid="contact-edge"][data-state="propagation"]').count();
+  expect(hops).toBeGreaterThan(0);
 });
 
 test("Chain Replay steps through the chain and drives the swimlane", async ({ page }) => {
-  await boot(page);
+  await boot(page, "?cartridge=toy-or");
   await page.getByTestId("tab-replay").click();
   const longest = Math.max(...expected.q1_all_contaminated.map((c) => c.witness_chain.length));
   await expect(page.getByTestId("replay-card")).toHaveCount(longest);
@@ -81,7 +84,7 @@ test("Chain Replay steps through the chain and drives the swimlane", async ({ pa
 });
 
 test("What-If: cutting the breach saves the expected entities without mutating the graph", async ({ page }) => {
-  await boot(page);
+  await boot(page, "?cartridge=toy-or");
   await page.getByTestId("tab-whatif").click();
   const breachLink = page.locator('[data-testid="whatif-link"][data-event="ev06"]');
   await breachLink.getByTestId("whatif-cut").click();
@@ -171,7 +174,7 @@ test("1-hour cartridge: boots fast, focuses the chain, shows Self-Healing", asyn
     await page.getByTestId("zoom-all").click();
     const healed = page.getByTestId("healed-marker").first();
     await healed.click();
-    await expect(page.getByTestId("provenance-correction")).toBeVisible();
+    await expect(page.getByTestId("provenance-correction").first()).toBeVisible();
   }
   // Replay step outside the window pans the swimlane to it.
   await page.getByTestId("tab-replay").click();
@@ -205,7 +208,7 @@ test("local .mp4 drop auto-seeks to t − 2 s (generated test clip, never commit
     "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=320x120:rate=5:duration=80",
     "-c:v", "libvpx-vp9", "-b:v", "50k", "-deadline", "realtime", "-cpu-used", "8", mp4,
   ]);
-  await boot(page);
+  await boot(page, "?cartridge=toy-or");
   await page.getByTestId("tab-replay").click();
   await page.getByTestId("video-input").setInputFiles(mp4);
   const video = page.getByTestId("replay-video");

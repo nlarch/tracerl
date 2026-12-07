@@ -1,12 +1,11 @@
 # Sync Notes (`SYNC_NOTES.md`)
 
-## [Integration Audit on `main`] Merged `origin/feat/web-mcp` + Findings for Arthur
+## [Integration Audit on `main`] Merged `origin/feat/web-mcp` & Resolved All Integration Checks
 - **Date:** 2026-12-08
-- **Status:** Merged `origin/feat/web-mcp` cleanly into `main`, restored `fixtures/toy-or/` `video_size_bytes: 8000000` (`compression_ratio: 37.56`), and verified `make check` (`exit 0`: 182 passed, 1 skipped), `npm run mcp:prompts --workspace=@v2r/web -- cartridges/038/scene.rl` (`exit 0`), and `npm run build --workspace=@v2r/web` (`default=038`, `bench.json` linked).
-- **3 small fixes remaining in `feat/web-mcp` scope (`packages/web/`, `.mcp.json`):**
-  1. `.mcp.json`: remove `--safe` (keep `--read-only --query-timeout-secs 30`). Relate v1.5.0 `--safe` mode rejects canonical `queries/q0_breaches.cypher` and `queries/q1_propagation.cypher` with `SafeModeViolation: unbounded read without LIMIT` during `npm run mcp:check --workspace=@v2r/web` (`mcp:prompts` already passes on `cartridges/038/scene.rl`).
-  2. `packages/web/e2e/smoke.spec.ts` (now that `default=038`): update tests 1, 2 (`Chain Replay`), 3 (`What-If ev06`), and 9 (`80s .mp4 drop`) to pass `boot(page, "?cartridge=toy-or")` (or assert `038` values / click `zoom-all` for test 1 since `038-ev-0016` at 125s is reset-blocked at 160s so `hops === 0` initially).
-  3. `packages/web/e2e/smoke.spec.ts:174`: use `page.getByTestId("provenance-correction").first()` (`038-ev-0012` has 8 `ACTOR_UBIQUITY` corrections, triggering Playwright strict mode violation).
+- **Status:** Merged `origin/feat/web-mcp` cleanly into `main`, restored `fixtures/toy-or/` `video_size_bytes: 8000000` (`compression_ratio: 37.56`), and resolved all 3 integration items directly on `main`:
+  1. `.mcp.json` & `docs/mcp.md`: removed `--safe` (keeping `--read-only --query-timeout-secs 30`) so Relate v1.5.0 allows canonical `queries/q0_breaches.cypher` and `queries/q1_propagation.cypher` -> `npm run mcp:check --workspace=@v2r/web` now passes across `or-038`, `or-007`, and `or-008`.
+  2. `packages/web/e2e/smoke.spec.ts`: aligned tests 1, 2, 3, and 9 with `default=038` (`?cartridge=toy-or` for `toy-or`-specific assertions/video duration, `zoom-all` fallback on `038` test 1).
+  3. `packages/web/e2e/smoke.spec.ts:177`: used `.first()` on `provenance-correction` for `038-ev-0012` (`8` `ACTOR_UBIQUITY` fixes) -> all `9` Playwright E2E tests pass.
 
 ---
 

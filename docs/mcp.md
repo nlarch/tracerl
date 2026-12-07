@@ -4,7 +4,7 @@ Each compiled surgery is a standalone Relate v1.5.0 graph (`cartridges/<id>/scen
 
 | Server | Cartridge | Command |
 |---|---|---|
-| `or-038` | MM-OR surgery 038 (47 min) | `relate serve --database cartridges/038/scene.rl --mcp stdio --read-only --safe --query-timeout-secs 30` |
+| `or-038` | MM-OR surgery 038 (47 min) | `relate serve --database cartridges/038/scene.rl --mcp stdio --read-only --query-timeout-secs 30` |
 | `or-007` | MM-OR surgery 007 (62 min) | same, `cartridges/007/scene.rl` |
 | `or-008` | MM-OR surgery 008 (61 min) | same, `cartridges/008/scene.rl` |
 
@@ -31,7 +31,7 @@ claude mcp list                         # the three servers should show as conne
 Without the project file, the same server by hand:
 
 ```bash
-claude mcp add --scope project or-038 -- relate serve --database cartridges/038/scene.rl --mcp stdio --read-only --safe --query-timeout-secs 30
+claude mcp add --scope project or-038 -- relate serve --database cartridges/038/scene.rl --mcp stdio --read-only --query-timeout-secs 30
 ```
 
 **Cursor**: Cursor reads `.cursor/mcp.json` with the same `mcpServers` format, and starts servers from the workspace root:
