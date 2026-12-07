@@ -1,0 +1,16 @@
+{
+  "question_id": "q038_09",
+  "runner_id": "frame_rag",
+  "answer_text": "The event ID where the primary surgeon grabs the Mako robotic arm around 1625s is id=038-ev-0281.",
+  "cited_entities": [
+    "id=038-ev-0281"
+  ],
+  "cited_timestamps_ms": [
+    1625000
+  ],
+  "latency_ms": 535.074,
+  "input_tokens": 340,
+  "output_tokens": 94,
+  "usd_cost": 0.000337,
+  "cached": false
+}

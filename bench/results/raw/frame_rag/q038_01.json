@@ -1,0 +1,12 @@
+{
+  "question_id": "q038_01",
+  "runner_id": "frame_rag",
+  "answer_text": "There are no recorded non-sterile to sterile primary breach contacts in the provided snippets.",
+  "cited_entities": [],
+  "cited_timestamps_ms": [],
+  "latency_ms": 1290.495,
+  "input_tokens": 334,
+  "output_tokens": 46,
+  "usd_cost": 0.000215,
+  "cached": false
+}

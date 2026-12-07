@@ -1,0 +1,21 @@
+{
+  "question_id": "q038_02",
+  "runner_id": "frame_rag",
+  "answer_text": "Based on the provided video events, there are no non-sterile to sterile breach contacts reported, only zone exits and entries by the surgeon_main and surgeon_assist.",
+  "cited_entities": [
+    "surgeon_main",
+    "surgeon_assist"
+  ],
+  "cited_timestamps_ms": [
+    359000,
+    816000,
+    818000,
+    1958000,
+    2099000
+  ],
+  "latency_ms": 749.546,
+  "input_tokens": 338,
+  "output_tokens": 129,
+  "usd_cost": 0.000424,
+  "cached": false
+}

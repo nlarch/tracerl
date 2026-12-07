@@ -1,0 +1,12 @@
+{
+  "question_id": "q038_18",
+  "runner_id": "frame_rag",
+  "answer_text": "Based on the provided video events, no breach or contamination events were recorded for surgery 038.",
+  "cited_entities": [],
+  "cited_timestamps_ms": [],
+  "latency_ms": 521.261,
+  "input_tokens": 334,
+  "output_tokens": 50,
+  "usd_cost": 0.000225,
+  "cached": false
+}

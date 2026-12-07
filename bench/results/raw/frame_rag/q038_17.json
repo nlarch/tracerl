@@ -1,0 +1,20 @@
+{
+  "question_id": "q038_17",
+  "runner_id": "frame_rag",
+  "answer_text": "Based on the provided video events, the specific count of saved sterile entities and protocol breaches prevented cannot be definitively calculated solely from the 30 circulator breach events mentioned in the prompt, as the snippets only document individual circulator exits and a handover event.",
+  "cited_entities": [
+    "circulator"
+  ],
+  "cited_timestamps_ms": [
+    58000,
+    2449000,
+    2744000,
+    2811000,
+    2816500
+  ],
+  "latency_ms": 861.955,
+  "input_tokens": 344,
+  "output_tokens": 139,
+  "usd_cost": 0.000451,
+  "cached": false
+}

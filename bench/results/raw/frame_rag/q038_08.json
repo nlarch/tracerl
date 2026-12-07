@@ -1,0 +1,16 @@
+{
+  "question_id": "q038_08",
+  "runner_id": "frame_rag",
+  "answer_text": "The event ID where the non-sterile circulator touches the draped Mako robot is 038-ev-0375 at timestamp 2053000 ms.",
+  "cited_entities": [
+    "038-ev-0375"
+  ],
+  "cited_timestamps_ms": [
+    2053000
+  ],
+  "latency_ms": 567.118,
+  "input_tokens": 352,
+  "output_tokens": 98,
+  "usd_cost": 0.000351,
+  "cached": false
+}

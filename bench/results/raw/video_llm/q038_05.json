@@ -1,0 +1,24 @@
+{
+  "question_id": "q038_05",
+  "runner_id": "video_llm",
+  "answer_text": "Following the contamination of the mako_robot at t=172000ms, the subsequent contamination of sterile entities occurs as follows: surgeon_1@t=287000ms, surgeon_2@t=288000ms, instrument_table@t=617000ms, patient@t=618000ms.",
+  "cited_entities": [
+    "mako_robot",
+    "surgeon_1",
+    "surgeon_2",
+    "instrument_table",
+    "patient"
+  ],
+  "cited_timestamps_ms": [
+    172000,
+    287000,
+    288000,
+    617000,
+    618000
+  ],
+  "latency_ms": 7150.051,
+  "input_tokens": 184185,
+  "output_tokens": 197,
+  "usd_cost": 0.055748,
+  "cached": false
+}

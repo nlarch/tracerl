@@ -1,0 +1,17 @@
+{
+  "question_id": "q038_08",
+  "runner_id": "video_llm",
+  "answer_text": "Around 2053s, the non-sterile circulator touches the draped Mako robot arm.",
+  "cited_entities": [
+    "circulator",
+    "Mako robot"
+  ],
+  "cited_timestamps_ms": [
+    2053000
+  ],
+  "latency_ms": 6567.123,
+  "input_tokens": 184168,
+  "output_tokens": 79,
+  "usd_cost": 0.055448,
+  "cached": false
+}

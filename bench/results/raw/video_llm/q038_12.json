@@ -1,0 +1,17 @@
+{
+  "question_id": "q038_12",
+  "runner_id": "video_llm",
+  "answer_text": "scrub_nurse->sterile_table@46061ms",
+  "cited_entities": [
+    "scrub_nurse",
+    "sterile_table"
+  ],
+  "cited_timestamps_ms": [
+    46061
+  ],
+  "latency_ms": 5802.356,
+  "input_tokens": 184187,
+  "output_tokens": 73,
+  "usd_cost": 0.055439,
+  "cached": false
+}

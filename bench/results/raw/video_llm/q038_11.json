@@ -1,0 +1,18 @@
+{
+  "question_id": "q038_11",
+  "runner_id": "video_llm",
+  "answer_text": "The primary surgeon hands the robotic saw handpiece back to the scrub nurse at 1863 seconds.",
+  "cited_entities": [
+    "primary surgeon",
+    "scrub nurse",
+    "robotic saw handpiece"
+  ],
+  "cited_timestamps_ms": [
+    1863000
+  ],
+  "latency_ms": 6043.567,
+  "input_tokens": 184170,
+  "output_tokens": 88,
+  "usd_cost": 0.055471,
+  "cached": false
+}

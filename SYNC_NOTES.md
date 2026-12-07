@@ -1,5 +1,16 @@
 # Sync Notes (`SYNC_NOTES.md`)
 
+## [Synchro 4 Merged to `main`] 18-Question Benchmark on `038` (47m) Complete
+- **Date:** 2026-12-08
+- **Status:** Committed `bench/questions.yaml` (18 frozen questions on `038`), `bench/results/raw/*`, and `bench/results/summary.md`.
+- **Measured `bench/results/summary.md`:**
+  - `video_llm` (compact 0.25 fps OpenRouter `google/gemini-3.5-flash-lite`): `5.6%` exact accuracy, `55.6%` hallucination rate, `7,336.65 ms` p50 (`24,690.49 ms` p95), `3,321,378` tokens, `$1.0099`.
+  - `frame_rag` (MiniLM + P2 captions/events + LLM synthesis): `11.1%` exact accuracy, `22.2%` hallucination rate, `648.17 ms` p50 (`1,290.49 ms` p95), `7,849` tokens, `$0.0053`.
+  - `relate_template` (`cartridges/038/scene.rl` Cypher 25): `100.0%` exact accuracy, `0.0%` hallucination rate, `6.62 ms` p50 (`1,149.36 ms` p95), `0` tokens, `$0.0000`.
+- **Note for Arthur:** `bench/results/summary.md` is now on `main` ready for the Web Benchmark tab!
+
+---
+
 ## [Synchro 3 Merged to `main`] All 3 Full Surgeries (`038`, `007`, `008`) Verified & Pushed
 - **Date:** 2026-12-08
 - **Status:** `cartridges/007/` (62m29s) and `cartridges/008/` (60m49s) + `cache/{007,008}/vlm/` are now compiled from raw `.mp4`, verified 6/6 (`video2relate verify`), and merged to `main` alongside `038` and `038-4min`.

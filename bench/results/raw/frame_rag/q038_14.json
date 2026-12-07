@@ -1,0 +1,18 @@
+{
+  "question_id": "q038_14",
+  "runner_id": "frame_rag",
+  "answer_text": "surgeon_main contacts patient_site during preparation at 903000ms, and later contacts the patient_site with the retractor to assist in the procedure at 2173000ms.",
+  "cited_entities": [
+    "surgeon_main",
+    "patient_site"
+  ],
+  "cited_timestamps_ms": [
+    903000,
+    2173000
+  ],
+  "latency_ms": 724.379,
+  "input_tokens": 335,
+  "output_tokens": 113,
+  "usd_cost": 0.000383,
+  "cached": false
+}

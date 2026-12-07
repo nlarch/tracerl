@@ -1,0 +1,36 @@
+{
+  "question_id": "q038_07",
+  "runner_id": "relate_template",
+  "answer_text": "surgeon_main@485000,surgeon_assist@502000,scrub_nurse@640000,mako_robot@1006000,retractor@1091000,instrument_table@1122000,suction_tube@1475000,implant_tray@1542000,saw_handpiece@1549000,mayo_stand@1609000,drill@2723000",
+  "cited_entities": [
+    "drill",
+    "implant_tray",
+    "instrument_table",
+    "mako_robot",
+    "mayo_stand",
+    "retractor",
+    "saw_handpiece",
+    "scrub_nurse",
+    "suction_tube",
+    "surgeon_assist",
+    "surgeon_main"
+  ],
+  "cited_timestamps_ms": [
+    485000,
+    502000,
+    640000,
+    1006000,
+    1091000,
+    1122000,
+    1475000,
+    1542000,
+    1549000,
+    1609000,
+    2723000
+  ],
+  "latency_ms": 105.399,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd_cost": 0,
+  "cached": false
+}

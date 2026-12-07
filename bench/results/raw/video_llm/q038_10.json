@@ -1,0 +1,17 @@
+{
+  "question_id": "q038_10",
+  "runner_id": "video_llm",
+  "answer_text": "Around 2475s (2475000ms), surgical staff perform postoperative cleanup and preparation for C-arm imaging.",
+  "cited_entities": [
+    "c_arm",
+    "operating_table"
+  ],
+  "cited_timestamps_ms": [
+    2475000
+  ],
+  "latency_ms": 10753.178,
+  "input_tokens": 184164,
+  "output_tokens": 89,
+  "usd_cost": 0.055472,
+  "cached": false
+}

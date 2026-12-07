@@ -1,0 +1,12 @@
+{
+  "question_id": "q038_05",
+  "runner_id": "frame_rag",
+  "answer_text": "There are no sterile entities reported as contaminated downstream starting from t=172000ms.",
+  "cited_entities": [],
+  "cited_timestamps_ms": [],
+  "latency_ms": 501.395,
+  "input_tokens": 378,
+  "output_tokens": 50,
+  "usd_cost": 0.000238,
+  "cached": false
+}

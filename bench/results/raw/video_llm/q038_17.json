@@ -1,0 +1,12 @@
+{
+  "question_id": "q038_17",
+  "runner_id": "video_llm",
+  "answer_text": "saved=0;prevented=30",
+  "cited_entities": [],
+  "cited_timestamps_ms": [],
+  "latency_ms": 6660.9,
+  "input_tokens": 184177,
+  "output_tokens": 39,
+  "usd_cost": 0.055351,
+  "cached": false
+}

@@ -49,7 +49,7 @@ function createOpenRouterVideoLlmResponder(options: {
         if (sizeBytes <= 14 * 1024 * 1024) {
           return `data:video/mp4;base64,${readFileSync(options.videoPath).toString("base64")}`;
         }
-        // Compact 0.5fps 640x240 stream so a 47-min video fits within inline base64 limits
+        // Compact 0.25fps 640x240 stream so a 47-min video fits cleanly within inline base64 limits
         const tmpOut = join(tmpdir(), `v2r-bench-video-${process.pid}.mp4`);
         try {
           await execFileAsync(
@@ -59,14 +59,14 @@ function createOpenRouterVideoLlmResponder(options: {
               "-i",
               options.videoPath,
               "-vf",
-              "fps=0.5,scale=640:240:flags=lanczos",
+              "fps=0.25,scale=640:240:flags=lanczos",
               "-an",
               "-c:v",
               "libx264",
               "-preset",
               "ultrafast",
               "-crf",
-              "32",
+              "34",
               "-pix_fmt",
               "yuv420p",
               tmpOut,
@@ -125,7 +125,12 @@ function createOpenRouterVideoLlmResponder(options: {
       usage?: { prompt_tokens?: number; completion_tokens?: number; cost?: number };
     };
     const content = payload.choices?.[0]?.message?.content ?? "{}";
-    const parsed = JSON.parse(content) as {
+    const fenced = /```(?:json)?\s*\n?([\s\S]*?)\n?```/i.exec(content.trim());
+    const cleaned = fenced?.[1] ? fenced[1].trim() : content.trim();
+    const first = cleaned.indexOf("{");
+    const last = cleaned.lastIndexOf("}");
+    const jsonStr = first !== -1 && last > first ? cleaned.slice(first, last + 1) : cleaned;
+    const parsed = JSON.parse(jsonStr) as {
       answer_text?: string;
       cited_entities?: string[];
       cited_timestamps_ms?: number[];

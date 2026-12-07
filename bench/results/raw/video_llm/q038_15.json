@@ -1,0 +1,16 @@
+{
+  "question_id": "q038_15",
+  "runner_id": "video_llm",
+  "answer_text": "At t=172000ms, breach event 038-ev-0021 occurs where personnel step over a sterile cord without crossing protection, saving=0;prevented=0.",
+  "cited_entities": [
+    "038-ev-0021"
+  ],
+  "cited_timestamps_ms": [
+    172000
+  ],
+  "latency_ms": 8240.813,
+  "input_tokens": 184194,
+  "output_tokens": 102,
+  "usd_cost": 0.055513,
+  "cached": false
+}

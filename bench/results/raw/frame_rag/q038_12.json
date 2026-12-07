@@ -1,0 +1,12 @@
+{
+  "question_id": "q038_12",
+  "runner_id": "frame_rag",
+  "answer_text": "No critical-target contacts by scrub_nurse after contamination at t=176000ms were found in the provided snippets.",
+  "cited_entities": [],
+  "cited_timestamps_ms": [],
+  "latency_ms": 1027.543,
+  "input_tokens": 351,
+  "output_tokens": 57,
+  "usd_cost": 0.000248,
+  "cached": false
+}
