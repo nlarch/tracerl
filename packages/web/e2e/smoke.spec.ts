@@ -35,9 +35,24 @@ test.afterEach(() => {
   errors.length = 0;
 });
 
+interface IndexJson {
+  default: string;
+  cartridges: { id: string; path: string | null; synthetic: boolean }[];
+  bench: string | null;
+}
+async function indexOf(page: Page): Promise<IndexJson> {
+  const r = await page.request.get("/cartridges/index.json");
+  return (await r.json()) as IndexJson;
+}
+const REAL_ORDER = ["038", "038-4min", "007", "008"];
+
 test("boots in < 10 s with live metrics and the breach chain drawn", async ({ page }) => {
   const ms = await boot(page);
   expect(ms).toBeLessThan(10_000);
+  // The real 038 cartridge is the default as soon as it is on the branch.
+  const idx = await indexOf(page);
+  const firstReal = REAL_ORDER.find((id) => idx.cartridges.find((c) => c.id === id)?.path);
+  if (firstReal) await expect(page.getByTestId("cartridge-badge")).toContainText(firstReal);
   await expect(page.getByTestId("metrics-bar")).toBeVisible();
   await expect(page.getByTestId("metric-hydrate")).toContainText("ms");
   await expect(page.getByTestId("headline")).toContainText(/touched the sterile/);
@@ -85,7 +100,9 @@ test("What-If: cutting the breach saves the expected entities without mutating t
 test("Query Lab runs Q0–Q3 + hybrid presets in WASM with a latency badge", async ({ page }) => {
   await boot(page);
   await page.getByTestId("tab-lab").click();
-  for (const id of ["run-q0", "run-q1", "run-q3"]) {
+  const ids = ["run-q0", "run-q1", "run-q3", "run-q5"];
+  if (await page.getByTestId("run-q4").count()) ids.push("run-q4");
+  for (const id of ids) {
     await page.getByTestId(id).click();
     await expect(page.getByTestId("latency-badge")).toContainText("WASM");
     await expect(page.getByTestId("lab-result")).not.toContainText("Relate:");
@@ -98,7 +115,10 @@ test("Query Lab runs Q0–Q3 + hybrid presets in WASM with a latency badge", asy
     await expect(page.getByTestId("latency-badge")).toContainText("WASM");
   }
   await page.getByTestId("toggle-cypher").click();
+  await expect(page.getByTestId("cypher-source")).toContainText("queries/q2_hybrid.cypher");
   await expect(page.getByTestId("cypher-viewer")).toContainText("CYPHER 25");
+  await expect(page.getByTestId("cypher-viewer")).toContainText("SEARCH e IN (VECTOR INDEX");
+  await expect(page.getByTestId("cypher-viewer")).not.toContainText("COMBINE");
   await expect(page.getByTestId("cypher-viewer")).not.toContainText("CYPHER 5");
 });
 
@@ -107,10 +127,72 @@ test("Diff tab compares cartridges and the selector switches cartridge", async (
   await page.getByTestId("tab-diff").click();
   await expect(page.getByTestId("diff-table").locator("thead th")).toHaveCount(4);
   await expect(page.getByTestId("diff-table")).toContainText("Breach origins (Q0)");
+  await expect(page.getByTestId("diff-table")).toContainText("scene.rl size");
+  await expect(page.getByTestId("diff-table")).toContainText("Video → .rl compression");
   await page.getByTestId("cartridge-select").selectOption("toy-chain");
   await expect(page.getByTestId("cartridge-badge")).toContainText("toy-chain");
   await expect(page.getByTestId("app-main")).toHaveAttribute("data-status", "ready");
   await expect(page).toHaveURL(/cartridge=toy-chain/);
+});
+
+test("swimlane: overview, zoom, chain filter", async ({ page }) => {
+  await boot(page);
+  await expect(page.getByTestId("swimlane-overview")).toBeVisible();
+  await page.getByTestId("lane-filter-all").click();
+  const all = await page.getByTestId("contact-edge").count();
+  await page.getByTestId("lane-filter-chain").click();
+  const chain = await page.getByTestId("contact-edge").count();
+  expect(chain).toBeGreaterThan(0);
+  expect(chain).toBeLessThanOrEqual(all);
+  await page.getByTestId("zoom-in").click();
+  await expect(page.getByTestId("swimlane")).toHaveAttribute("data-zoomed", "true");
+  await page.getByTestId("zoom-all").click();
+  await expect(page.getByTestId("swimlane")).toHaveAttribute("data-zoomed", "false");
+  await page.getByTestId("zoom-focus").click();
+  await expect(page.locator('[data-testid="contact-edge"][data-state="breach"]').first()).toBeVisible();
+});
+
+test("1-hour cartridge: boots fast, focuses the chain, shows Self-Healing", async ({ page }) => {
+  watchConsole(page);
+  await page.goto("/");
+  const idx = await indexOf(page);
+  const big = [...REAL_ORDER.filter((id) => id !== "038-4min"), "sim-1h"].find((id) => idx.cartridges.find((c) => c.id === id)?.path);
+  test.skip(!big, "no 1-hour cartridge in this build (real 038/007/008 not merged; build with V2R_STRESS=1 for sim-1h)");
+  const t0 = Date.now();
+  await page.goto(`/?cartridge=${big}`);
+  await expect(page.getByTestId("app-main")).toHaveAttribute("data-status", "ready", { timeout: 10_000 });
+  expect(Date.now() - t0).toBeLessThan(10_000);
+  await expect(page.getByTestId("headline")).toContainText(/touched the sterile/);
+  await expect(page.getByTestId("swimlane")).toHaveAttribute("data-zoomed", "true");
+  await expect(page.getByTestId("lane-filter-chain")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-testid="contact-edge"][data-state="breach"]').first()).toBeVisible();
+  expect(await page.getByTestId("contact-edge").count()).toBeLessThan(400);
+  if (await page.getByTestId("legend-healed").count()) {
+    await page.getByTestId("zoom-all").click();
+    const healed = page.getByTestId("healed-marker").first();
+    await healed.click();
+    await expect(page.getByTestId("provenance-correction")).toBeVisible();
+  }
+  // Replay step outside the window pans the swimlane to it.
+  await page.getByTestId("tab-replay").click();
+  await page.getByTestId("replay-card").last().click();
+  const t = (await page.getByTestId("replay-card").last().locator("span.font-mono").first().textContent())?.trim() ?? "";
+  await expect(page.getByTestId("provenance-panel")).toContainText(t);
+  await page.getByTestId("tab-lab").click();
+  await page.locator('[data-testid^="run-q2-"]').first().click();
+  await expect(page.getByTestId("latency-badge")).toContainText("WASM");
+});
+
+test("Benchmark tab only exists with measured results", async ({ page }) => {
+  await boot(page);
+  const idx = await indexOf(page);
+  if (!idx.bench) {
+    await expect(page.getByTestId("tab-bench")).toHaveCount(0);
+    return;
+  }
+  await page.getByTestId("tab-bench").click();
+  await expect(page.getByTestId("bench-table")).toBeVisible();
+  await expect(page.getByTestId("bench-panel")).toContainText("bench/results/");
 });
 
 const hasFfmpeg = spawnSync("ffmpeg", ["-version"]).status === 0;

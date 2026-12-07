@@ -23,7 +23,7 @@ export function initRelate(): Promise<number> {
 
 const base = (): string => import.meta.env.BASE_URL.replace(/\/$/, "");
 
-async function fetchJson(path: string): Promise<unknown> {
+export async function fetchJson(path: string): Promise<unknown> {
   const res = await fetch(`${base()}/${path}`);
   if (!res.ok) throw new Error(`GET ${path} → HTTP ${res.status}`);
   return res.json();

@@ -2,8 +2,11 @@
  * Prepares `public/cartridges/` for the static app:
  *  1. Canonical `fixtures/toy-or/graph.json` (Track 0, @v2r/core contract).
  *  2. Extra web fixtures (toy-chain, toy-contained) from fixtures/synthetic.ts.
- *  3. Real cartridges `cartridges/<id>/{scene.seed.json,manifest.json}`
- *     (feat/backend-core), linked automatically when present and valid.
+ *  3. Real cartridges `cartridges/<id>/{scene.seed.json,manifest.json,healing_report.json}`
+ *     (feat/backend-core, exportSeed format), linked automatically when present and valid.
+ *  4. `V2R_STRESS=1` only: synthetic 1-hour `sim-1h` (core exportSeed) for scale work.
+ *  5. Benchmark proof: `bench/results/summary.md` and/or `bench/results/*.json`
+ *     (`metrics: RunnerMetrics[]`) → `public/bench.json`, verbatim, when present.
  * Counts are measured by hydrating the real Relate WASM engine in Node.
  * Writes `public/cartridges/index.json` (default = best real cartridge).
  */
@@ -14,6 +17,8 @@ import { FIXTURES, buildSeed } from "../fixtures/synthetic";
 import { CartridgeIndex, Manifest, SeedPayload, type CartridgeIndexEntry } from "../src/domain/schema";
 import { newEngine } from "../test/wasmNode";
 import { coreCartridgeToWeb, graphToWebSeed, mockPresets } from "./coreAdapter";
+import { buildStressCartridge } from "../fixtures/stressOr";
+import { readBenchResults } from "./benchResults";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const webRoot = resolve(here, "..");
@@ -99,9 +104,11 @@ for (const r of REAL) {
     continue;
   }
   try {
+    const healPath = join(src, "healing_report.json");
     const { seed, manifest } = coreCartridgeToWeb(
       JSON.parse(readFileSync(seedPath, "utf8")),
       JSON.parse(readFileSync(manPath, "utf8")),
+      existsSync(healPath) ? JSON.parse(readFileSync(healPath, "utf8")) : null,
     );
     emit(seed, manifest, r.label);
     console.log(`[cartridges] ${r.id}: real cartridge linked`);
@@ -111,8 +118,27 @@ for (const r of REAL) {
   }
 }
 
+// 4. Synthetic 1-hour scale cartridge (opt-in, never the default).
+if (process.env.V2R_STRESS === "1") {
+  const { seed: core, manifest, report } = await buildStressCartridge(join(repoRoot, "registry/mmor-or.yaml"));
+  const web = coreCartridgeToWeb(JSON.parse(JSON.stringify(core)), manifest, report);
+  const seed = SeedPayload.parse({ ...web.seed, cartridge: { ...web.seed.cartridge, synthetic: true, title: "sim-1h — synthetic 1-hour scale fixture" } });
+  emit(seed, (m) => ({ ...web.manifest(m), synthetic: true, video: null, compression_ratio: null, title: seed.cartridge.title, generated_by: "packages/web/fixtures/stressOr.ts via core exportSeed" }), "sim-1h (synthetic, 1 h)");
+}
+
+// 5. Benchmark results, verbatim (never typed by hand).
+const benchOut = join(webRoot, "public/bench.json");
+rmSync(benchOut, { force: true });
+const bench = readBenchResults(process.env.V2R_BENCH_DIR ?? join(repoRoot, "bench/results"));
+let benchPath: string | null = null;
+if (bench) {
+  writeFileSync(benchOut, JSON.stringify(bench, null, 2));
+  benchPath = "bench.json";
+  console.log(`[bench] ${bench.tables.map((t) => t.source).join(", ")} → public/bench.json`);
+}
+
 const firstReal = ["038", "038-4min", "007", "008"].find((id) => entries.find((e) => e.id === id)?.path);
 const firstAny = ["toy-or", "toy-chain"].find((id) => entries.find((e) => e.id === id)?.path);
-const index = CartridgeIndex.parse({ default: firstReal ?? firstAny ?? entries[0]?.id, cartridges: entries });
+const index = CartridgeIndex.parse({ default: firstReal ?? firstAny ?? entries[0]?.id, cartridges: entries, bench: benchPath });
 writeFileSync(join(outRoot, "index.json"), JSON.stringify(index, null, 2));
 console.log(`[cartridges] default=${index.default}; available=${entries.filter((e) => e.path).map((e) => e.id).join(", ")}`);

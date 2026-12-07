@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { signatureOf, type Signature } from "../domain/signature";
-import { fmtMs, mmss } from "../lib/time";
+import type { Manifest } from "../domain/schema";
+import { fmtBytes, fmtMs, mmss } from "../lib/time";
 import { useApp } from "../store/appStore";
 
 type Metric = { key: keyof Signature; label: string; fmt?: (v: number | null) => string; higherIsWorse?: boolean };
@@ -21,12 +22,24 @@ const METRICS: Metric[] = [
   { key: "healed_events", label: "Healed events" },
 ];
 
+/** Artifact rows read from each cartridge's manifest.json / healing_report.json (never computed in the UI). */
+const ARTIFACTS: { label: string; get: (m: Manifest) => string }[] = [
+  { label: "scene.rl size", get: (m) => (m.artifacts.rl_bytes ? fmtBytes(m.artifacts.rl_bytes) : "n/a") },
+  { label: "scene.seed.json size", get: (m) => fmtBytes(m.artifacts.seed_bytes) },
+  { label: "Video → .rl compression", get: (m) => (m.compression_ratio !== null ? `${Math.round(m.compression_ratio).toLocaleString("en-US")}×` : "n/a") },
+  { label: "Anomalies before → after healing", get: (m) => (m.healing ? `${m.healing.anomalies_before} → ${m.healing.anomalies_after}` : "n/a") },
+];
+
 /** Q5 signatures side by side; each cartridge lives in its own :memory: RelateDb. */
 export function DiffView() {
   const { index, ensureLoaded, cartridge } = useApp();
   const available = index?.cartridges.filter((c) => c.path) ?? [];
-  const [picked, setPicked] = useState<string[]>(() => available.slice(0, 3).map((c) => c.id));
+  // Real surgeries first (038 / 007 / 008), synthetic fixtures only as a fallback.
+  const [picked, setPicked] = useState<string[]>(() =>
+    [...available.filter((c) => !c.synthetic), ...available.filter((c) => c.synthetic && c.id !== "sim-1h")].slice(0, 3).map((c) => c.id),
+  );
   const [sigs, setSigs] = useState<Record<string, Signature>>({});
+  const [mans, setMans] = useState<Record<string, Manifest>>({});
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -34,11 +47,16 @@ export function DiffView() {
     void (async () => {
       try {
         const out: Record<string, Signature> = {};
+        const ms: Record<string, Manifest> = {};
         for (const id of picked) {
           const c = await ensureLoaded(id);
           out[id] = signatureOf(c.engine, c.seed);
+          ms[id] = c.manifest;
         }
-        if (!cancelled) setSigs(out);
+        if (!cancelled) {
+          setSigs(out);
+          setMans(ms);
+        }
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : String(e));
       }
@@ -101,6 +119,16 @@ export function DiffView() {
                   </tr>
                 );
               })}
+              {ARTIFACTS.map((a) => (
+                <tr key={a.label}>
+                  <td className="px-3 py-1.5 text-slate-300">{a.label}</td>
+                  {picked.map((id) => (
+                    <td key={id} className="px-3 py-1.5 font-mono tabular text-slate-100">
+                      {mans[id] ? a.get(mans[id]) : "…"}
+                    </td>
+                  ))}
+                </tr>
+              ))}
               <tr>
                 <td className="px-3 py-1.5 text-xs text-slate-500">Q5 + Q0/Q1/Q3 latency (WASM)</td>
                 {picked.map((id) => (

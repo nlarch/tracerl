@@ -11,7 +11,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { databaseOf, findRelateBin, handshake, loadMcpConfig } from "../scripts/mcpHandshake";
+import { canonicalQuery, databaseOf, findRelateBin, firstBreach, handshake, loadMcpConfig } from "../scripts/mcpHandshake";
 import { graphToWebSeed, mockPresets } from "../scripts/coreAdapter";
 import { readFileSync } from "node:fs";
 
@@ -61,6 +61,18 @@ describe("toy-or .rl cartridge (Node SDK, ADR-002 child-process writer)", async 
     expect(res.schemaOk).toBe(true);
     expect(res.readText).toContain("16");
     expect(res.writeRejected).toBe(true);
+  });
+
+  it("handshake runs several reads (canonical Q0 + Q1) and parses the first breach", async () => {
+    const res = await handshake(process.execPath, [resolve(webRoot, "test/support/fakeMcpServer.mjs")], webRoot, [
+      { statement: canonicalQuery("q0_breaches.cypher"), parameters: { cut: [] } },
+      { statement: canonicalQuery("q1_propagation.cypher"), parameters: { src: "mayo_stand", t0: 0, cut: [], virtual_resets: [] } },
+    ]);
+    expect(res.readTexts).toHaveLength(2);
+    expect(res.readErrors).toEqual([null, null]);
+    expect(res.writeRejected).toBe(true);
+    expect(firstBreach('[{"event_id":"ev06","t_ms":20000,"non_sterile_entity":"circulator","sterile_entity":"mayo_stand"}]')).toEqual({ src: "mayo_stand", t0: 20000 });
+    expect(firstBreach("not json")).toBeNull();
   });
 
   const bin = findRelateBin();

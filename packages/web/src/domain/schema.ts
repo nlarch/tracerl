@@ -173,6 +173,14 @@ export const CartridgeIndexEntry = z.object({
 export const CartridgeIndex = z.object({
   default: z.string(),
   cartridges: z.array(CartridgeIndexEntry),
+  /** Path of bench.json when bench/results existed at build time (never fetched otherwise). */
+  bench: z.string().nullable().default(null),
 });
+
+/** bench/results copied verbatim at build time (scripts/build-fixtures.ts). */
+export const BenchFile = z.object({
+  tables: z.array(z.object({ source: z.string(), columns: z.array(z.string()), rows: z.array(z.array(z.string())) })),
+});
+export type BenchFile = z.infer<typeof BenchFile>;
 export type CartridgeIndex = z.infer<typeof CartridgeIndex>;
 export type CartridgeIndexEntry = z.infer<typeof CartridgeIndexEntry>;
