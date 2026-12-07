@@ -7,6 +7,7 @@
   - `exportSeed` in `packages/core/src/db/seedExport.ts` packs event 384-dim embeddings into `embeddings_f16_b64` and omits `event.embedding` from `seed.graph.events` to keep `scene.seed.json` compact.
   - Please update `coreCartridgeToWeb` in `packages/web/scripts/coreAdapter.ts` to reconstruct the full `CanonicalGraph` via `unpackSeedGraph(core)` from `@v2r/core` instead of calling `CanonicalGraphSchema.parse(core.graph)` directly (which fails when `event.embedding` is stored in `embeddings_f16_b64`).
   - Also check alignment between `packages/web/src/queries/cypher.ts` and canonical `queries/q0..q5.cypher` before real cartridges (`038`, `007`, `008`) land on `main`.
+  - **Bug logged on `main` (`make check` with `relate` CLI installed):** `packages/web/test/mcp.test.ts:69` runs `packages/web/scripts/buildRl.ts` a second time on the same `rlPath` (`findRelateBin()` is non-null here), throwing `RelateError: semantic error: IndexAlreadyExists` (92/93 web tests pass). Fix on `feat/web-mcp`: `rmSync(outPath, { force: true })` before `Database.open(outPath)` in `buildRl.ts` (or guard `if (!existsSync(rlPath))` at `mcp.test.ts:69`).
 
 ---
 
