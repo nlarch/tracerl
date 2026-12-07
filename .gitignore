@@ -17,5 +17,8 @@ frames/
 # Node / Build / OS
 node_modules/
 dist/
+coverage/
+.vite/
+*.tsbuildinfo
 .turbo/
 .DS_Store

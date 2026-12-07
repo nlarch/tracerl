@@ -3,16 +3,30 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "packages/*",
+    "bench"
+  ],
   "scripts": {
-    "spikes": "tsx scripts/spikes_j0.ts"
+    "spikes": "tsx scripts/spikes_j0.ts",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint packages bench scripts",
+    "format:check": "prettier --check \"packages/**/*.{ts,tsx,json}\" \"bench/**/*.{ts,json}\" \"scripts/**/*.ts\"",
+    "test": "npm test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
   },
   "dependencies": {
     "@relate/relate": "1.5.0",
     "@relate/relate-wasm": "1.5.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.17.0",
     "@types/node": "^22.0.0",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
     "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.1",
+    "vitest": "^2.1.8"
   }
 }

@@ -1,0 +1,14 @@
+{
+  "name": "@v2r/compiler",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@v2r/core": "*"
+  }
+}
