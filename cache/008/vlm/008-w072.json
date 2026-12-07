@@ -1,0 +1,127 @@
+{
+  "cache_key": "a7234d1f6f916bdcfe20da5f35b409f913fdd964b2605f74ece6f3c27eb62802",
+  "window_id": "008-w072",
+  "t_start_ms": 3240000,
+  "t_end_ms": 3300000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w072\",\n  \"t_start_ms\": 3240000,\n  \"t_end_ms\": 3300000,\n  \"caption\": \"The surgical team performs procedures at the operating table while the scrub nurse attends to instruments at the back table and Mayo stand, and the circulator moves about the room perimeter.\",\n  \"events\": [\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3240000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon maintains contact with surgical site.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3241500,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up instrument from back table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3245000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon assists at the operative site.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 3252000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places components on Mayo stand.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3256000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator moves near the supply area.\",\n      \"confidence\": 0.89\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3265000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"suction_tube\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handles suction tubing on the instrument table.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3275000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon continues knee procedure.\",\n      \"confidence\": 0.96\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 3288000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes tools on the Mayo stand.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3295000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant holds retractor at operative site.\",\n      \"confidence\": 0.94\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w072",
+    "t_start_ms": 3240000,
+    "t_end_ms": 3300000,
+    "caption": "The surgical team performs procedures at the operating table while the scrub nurse attends to instruments at the back table and Mayo stand, and the circulator moves about the room perimeter.",
+    "events": [
+      {
+        "type": "CONTACT",
+        "t_ms": 3240000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon maintains contact with surgical site.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3241500,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up instrument from back table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3245000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon assists at the operative site.",
+        "confidence": 0.93
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 3252000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places components on Mayo stand.",
+        "confidence": 0.91
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3256000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator moves near the supply area.",
+        "confidence": 0.89
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3265000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "suction_tube"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handles suction tubing on the instrument table.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3275000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon continues knee procedure.",
+        "confidence": 0.96
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 3288000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes tools on the Mayo stand.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3295000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant holds retractor at operative site.",
+        "confidence": 0.94
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:22:53.875Z"
+}

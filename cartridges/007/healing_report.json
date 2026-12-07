@@ -1,0 +1,91 @@
+{
+  "cartridge_id": "007",
+  "passes": 1,
+  "anomalies_before": 4,
+  "anomalies_after": 0,
+  "rejected_unknown_ids": [],
+  "anomalies": [
+    {
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "event_id": "007-ev-0201",
+      "entity_id": "scrub_nurse",
+      "description": "Simultaneous duplicate event \"007-ev-0201\" for entity \"scrub_nurse\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "event_id": "007-ev-0208",
+      "entity_id": "surgeon_main",
+      "description": "Simultaneous duplicate event \"007-ev-0208\" for entity \"surgeon_main\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "event_id": "007-ev-0302",
+      "entity_id": "surgeon_main",
+      "description": "Simultaneous duplicate event \"007-ev-0302\" for entity \"surgeon_main\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "event_id": "007-ev-0448",
+      "entity_id": "scrub_nurse",
+      "description": "Simultaneous duplicate event \"007-ev-0448\" for entity \"scrub_nurse\"",
+      "resolved": true
+    }
+  ],
+  "corrections": [
+    {
+      "id": "cor-0001",
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "pass": 1,
+      "before": {
+        "duplicate_event_id": "007-ev-0201"
+      },
+      "after": {
+        "deduplicated_into": "007-ev-0200"
+      },
+      "rationale": "Deduplicated simultaneous identical-role event \"007-ev-0201\" into \"007-ev-0200\"",
+      "target_event_id": "007-ev-0200"
+    },
+    {
+      "id": "cor-0002",
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "pass": 1,
+      "before": {
+        "duplicate_event_id": "007-ev-0208"
+      },
+      "after": {
+        "deduplicated_into": "007-ev-0207"
+      },
+      "rationale": "Deduplicated simultaneous identical-role event \"007-ev-0208\" into \"007-ev-0207\"",
+      "target_event_id": "007-ev-0207"
+    },
+    {
+      "id": "cor-0003",
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "pass": 1,
+      "before": {
+        "duplicate_event_id": "007-ev-0302"
+      },
+      "after": {
+        "deduplicated_into": "007-ev-0301"
+      },
+      "rationale": "Deduplicated simultaneous identical-role event \"007-ev-0302\" into \"007-ev-0301\"",
+      "target_event_id": "007-ev-0301"
+    },
+    {
+      "id": "cor-0004",
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "pass": 1,
+      "before": {
+        "duplicate_event_id": "007-ev-0448"
+      },
+      "after": {
+        "deduplicated_into": "007-ev-0447"
+      },
+      "rationale": "Deduplicated simultaneous identical-role event \"007-ev-0448\" into \"007-ev-0447\"",
+      "target_event_id": "007-ev-0447"
+    }
+  ]
+}

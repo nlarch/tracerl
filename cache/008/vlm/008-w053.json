@@ -1,0 +1,68 @@
+{
+  "cache_key": "01c33fd41fc3ecec398a227d16a5b45d39c76f92c1fa63debd9b863a586a4f89",
+  "window_id": "008-w053",
+  "t_start_ms": 2385000,
+  "t_end_ms": 2445000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w053\",\n  \"t_start_ms\": 2385000,\n  \"t_end_ms\": 2445000,\n  \"caption\": \"The surgical team performs setup and instrument management at the sterile table while surgical staff attend to the patient site and robotic navigation.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 2385000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical team continues robotic-assisted knee arthroplasty setup and preparation.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2390000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\", \"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizing instruments and trays on the Mayo stand.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2415000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon interacting with the patient site at the operating table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2435000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handling instruments on the Mayo stand.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w053",
+    "t_start_ms": 2385000,
+    "t_end_ms": 2445000,
+    "caption": "The surgical team performs setup and instrument management at the sterile table while surgical staff attend to the patient site and robotic navigation.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 2385000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical team continues robotic-assisted knee arthroplasty setup and preparation.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2390000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand",
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizing instruments and trays on the Mayo stand.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2415000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon interacting with the patient site at the operating table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2435000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handling instruments on the Mayo stand.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:22:24.411Z"
+}

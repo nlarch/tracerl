@@ -1,0 +1,91 @@
+{
+  "cache_key": "96bd7606153574da4c1d56dc53e6fc3f8a0fa63f86796b2ca150a89d0218caf3",
+  "window_id": "007-w027",
+  "t_start_ms": 1215000,
+  "t_end_ms": 1275000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w027\",\n  \"t_start_ms\": 1215000,\n  \"t_end_ms\": 1275000,\n  \"caption\": \"Scrub nurse organizes and places instruments from trays onto the instrument table, while circulating staff assist and surgeons prepare around the Mako robot and patient site.\",\n  \"events\": [\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1215500,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Scrub nurse picks up instruments from a lower tray near the instrument table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 1219000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places instruments onto the instrument table.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1222000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main interacts with the Mako robot interface.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1238000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Scrub nurse picks up additional surgical components from a lower case.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 1243000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes instruments on the instrument table.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1255000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse adjusts tools on the Mayo stand.\",\n      \"confidence\": 0.92\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w027",
+    "t_start_ms": 1215000,
+    "t_end_ms": 1275000,
+    "caption": "Scrub nurse organizes and places instruments from trays onto the instrument table, while circulating staff assist and surgeons prepare around the Mako robot and patient site.",
+    "events": [
+      {
+        "type": "PICKUP",
+        "t_ms": 1215500,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Scrub nurse picks up instruments from a lower tray near the instrument table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 1219000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places instruments onto the instrument table.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1222000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main interacts with the Mako robot interface.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1238000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Scrub nurse picks up additional surgical components from a lower case.",
+        "confidence": 0.91
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 1243000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes instruments on the instrument table.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1255000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse adjusts tools on the Mayo stand.",
+        "confidence": 0.92
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:29.484Z"
+}

@@ -1,0 +1,127 @@
+{
+  "cache_key": "d0098e45900ecdb667c9c43c7207452193949725b4787ac9731929d3506a5bf9",
+  "window_id": "007-w066",
+  "t_start_ms": 2970000,
+  "t_end_ms": 3030000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w066\",\n  \"t_start_ms\": 2970000,\n  \"t_end_ms\": 3030000,\n  \"caption\": \"The scrub nurse organizes and prepares instruments on the instrument table while the primary and assistant surgeons perform surgical tasks around the patient site, and the circulating nurse assists in the room perimeter.\",\n  \"events\": [\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 2973000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up instruments from the instrument table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 2977000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places instruments back on the back table.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2983000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon actively works around the patient site.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 2990000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"retractor\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up a retractor from the instrument table.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2996000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulating nurse approaches the perimeter near the instrument table.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 3004000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse arranges surgical components on the back table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3012000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon performs surgical steps at the patient site.\",\n      \"confidence\": 0.96\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3020000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"suction_tube\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handles suction tubing on the instrument table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3026000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator operates peripheral equipment near the Mako robot.\",\n      \"confidence\": 0.90\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w066",
+    "t_start_ms": 2970000,
+    "t_end_ms": 3030000,
+    "caption": "The scrub nurse organizes and prepares instruments on the instrument table while the primary and assistant surgeons perform surgical tasks around the patient site, and the circulating nurse assists in the room perimeter.",
+    "events": [
+      {
+        "type": "PICKUP",
+        "t_ms": 2973000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up instruments from the instrument table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 2977000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places instruments back on the back table.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2983000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon actively works around the patient site.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 2990000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up a retractor from the instrument table.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2996000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulating nurse approaches the perimeter near the instrument table.",
+        "confidence": 0.91
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 3004000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse arranges surgical components on the back table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3012000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon performs surgical steps at the patient site.",
+        "confidence": 0.96
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3020000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "suction_tube"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handles suction tubing on the instrument table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3026000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator operates peripheral equipment near the Mako robot.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:19:19.804Z"
+}

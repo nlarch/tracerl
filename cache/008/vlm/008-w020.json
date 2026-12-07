@@ -1,0 +1,103 @@
+{
+  "cache_key": "beb175cf0fadd4784df07b9645d2c2667c04ab283040a5a97a7e61940cbcb78c",
+  "window_id": "008-w020",
+  "t_start_ms": 900000,
+  "t_end_ms": 960000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w020\",\n  \"t_start_ms\": 900000,\n  \"t_end_ms\": 960000,\n  \"caption\": \"The scrub nurse and assistant surgeon continue arranging and handling sterile instruments at the instrument table and Mayo stand, while the primary surgeon prepares near the draped patient site and robot.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 900000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Continuation of surgical preparation and instrument arrangement phase prior to incision.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 905000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse adjusts sterile instruments on the Mayo stand.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 915000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Assistant surgeon puts on sterile gloves and adjusts gown at the instrument table.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 925000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse inspects and organizes surgical tools on the back table.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 938000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon checks patient site and positioning.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 945000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handles surgical instruments on the Mayo stand.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 955000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Assistant surgeon interacts with instrument table to prepare tools.\",\n      \"confidence\": 0.90\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w020",
+    "t_start_ms": 900000,
+    "t_end_ms": 960000,
+    "caption": "The scrub nurse and assistant surgeon continue arranging and handling sterile instruments at the instrument table and Mayo stand, while the primary surgeon prepares near the draped patient site and robot.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 900000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Continuation of surgical preparation and instrument arrangement phase prior to incision.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 905000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse adjusts sterile instruments on the Mayo stand.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 915000,
+        "camera": "B",
+        "actor": "surgeon_assist",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Assistant surgeon puts on sterile gloves and adjusts gown at the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 925000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse inspects and organizes surgical tools on the back table.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 938000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon checks patient site and positioning.",
+        "confidence": 0.91
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 945000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handles surgical instruments on the Mayo stand.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 955000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Assistant surgeon interacts with instrument table to prepare tools.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:40.183Z"
+}

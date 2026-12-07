@@ -1,0 +1,79 @@
+{
+  "cache_key": "7fe22e0ae64fc12fdc6ae4ad0414c0504545387af28974fa4bea4a577328506b",
+  "window_id": "008-w018",
+  "t_start_ms": 810000,
+  "t_end_ms": 870000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w018\",\n  \"t_start_ms\": 810000,\n  \"t_end_ms\": 870000,\n  \"caption\": \"The scrub nurse continues draping the Mako robotic arm and arranging instruments on the instrument table, while surgeons prepare and coordinate near the sterile field.\",\n  \"events\": [\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 810000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Scrub nurse continues applying sterile draping onto the Mako robotic arm.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 814000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Scrub nurse adjusts sterile covering on the Mako robotic arm.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 825000,\n      \"camera\": \"A\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Scrub nurse pulls and secures sterile draping around the robotic arm base.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 844000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up surgical tray components from the instrument table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 851000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse arranges and inspects orthopedic tray contents on the instrument table.\",\n      \"confidence\": 0.94\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w018",
+    "t_start_ms": 810000,
+    "t_end_ms": 870000,
+    "caption": "The scrub nurse continues draping the Mako robotic arm and arranging instruments on the instrument table, while surgeons prepare and coordinate near the sterile field.",
+    "events": [
+      {
+        "type": "DRAPE",
+        "t_ms": 810000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Scrub nurse continues applying sterile draping onto the Mako robotic arm.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 814000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Scrub nurse adjusts sterile covering on the Mako robotic arm.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 825000,
+        "camera": "A",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Scrub nurse pulls and secures sterile draping around the robotic arm base.",
+        "confidence": 0.94
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 844000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up surgical tray components from the instrument table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 851000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse arranges and inspects orthopedic tray contents on the instrument table.",
+        "confidence": 0.94
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:39.784Z"
+}

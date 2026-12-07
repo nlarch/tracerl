@@ -1,0 +1,79 @@
+{
+  "cache_key": "b4bf3dde960a5e7b249a1f8617d48407abfa52b43f0da9519361445a1818af55",
+  "window_id": "007-w070",
+  "t_start_ms": 3150000,
+  "t_end_ms": 3210000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w070\",\n  \"t_start_ms\": 3150000,\n  \"t_end_ms\": 3210000,\n  \"caption\": \"The scrub nurse organizes instruments at the instrument table and Mayo stand while primary and assistant surgeons attend to the patient site and configure the Mako robot.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 3150000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical procedure ongoing with surgeons at patient site and scrub nurse organizing instruments.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3158000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizing tools on the instrument table.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3180000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon performing exposure or positioning at the patient site.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3191000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"drill\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picking up drill from the instrument table.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3205000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon working at the patient operating table.\",\n      \"confidence\": 0.90\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w070",
+    "t_start_ms": 3150000,
+    "t_end_ms": 3210000,
+    "caption": "The scrub nurse organizes instruments at the instrument table and Mayo stand while primary and assistant surgeons attend to the patient site and configure the Mako robot.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 3150000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical procedure ongoing with surgeons at patient site and scrub nurse organizing instruments.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3158000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizing tools on the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3180000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon performing exposure or positioning at the patient site.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3191000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "drill"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picking up drill from the instrument table.",
+        "confidence": 0.91
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3205000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon working at the patient operating table.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:19:27.770Z"
+}

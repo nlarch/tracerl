@@ -1,0 +1,94 @@
+{
+  "cache_key": "dea195f042df4a062c1d095ca53c99cfe7ac4409732602362eda33c845073c97",
+  "window_id": "008-w058",
+  "t_start_ms": 2610000,
+  "t_end_ms": 2670000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w058\",\n  \"t_start_ms\": 2610000,\n  \"t_end_ms\": 2670000,\n  \"caption\": \"The surgical team performs setup and instrument management at the sterile table while surgical staff attend to the patient site and robotic navigation.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 2610000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\",\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical team continues robotic-assisted knee arthroplasty setup and navigation.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2613000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse stands at instrument table managing sterile surgical instruments.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2625000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\",\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon maintains position at patient site near Mako robotic arm.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2637000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\",\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse adjusts instruments on the Mayo stand and instrument table.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2650000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulating nurse operates the Mako system console and navigation display.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2665000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon attends to the draped patient surgical site.\",\n      \"confidence\": 0.91\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w058",
+    "t_start_ms": 2610000,
+    "t_end_ms": 2670000,
+    "caption": "The surgical team performs setup and instrument management at the sterile table while surgical staff attend to the patient site and robotic navigation.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 2610000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site",
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical team continues robotic-assisted knee arthroplasty setup and navigation.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2613000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse stands at instrument table managing sterile surgical instruments.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2625000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site",
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon maintains position at patient site near Mako robotic arm.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2637000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand",
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse adjusts instruments on the Mayo stand and instrument table.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2650000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulating nurse operates the Mako system console and navigation display.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2665000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon attends to the draped patient surgical site.",
+        "confidence": 0.91
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:22:32.915Z"
+}

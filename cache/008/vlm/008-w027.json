@@ -1,0 +1,79 @@
+{
+  "cache_key": "58727984e3bffc9130319888981deda7cdf241f3197f97a37981f9c5f73daad5",
+  "window_id": "008-w027",
+  "t_start_ms": 1215000,
+  "t_end_ms": 1275000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w027\",\n  \"t_start_ms\": 1215000,\n  \"t_end_ms\": 1275000,\n  \"caption\": \"The scrub nurse prepares and holds suction tubing and instruments near the instrument table while surgeons and team coordinate around the patient table and robotic arm.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1215000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Preparation and setup phase continuing around patient and robotic arm.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1222000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"suction_tube\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up and coils suction tubing near the back instrument table.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1230000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"suction_tube\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse holds and manages sterile suction tubing.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1242000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse adjusts sterile towels/drapes on the Mayo stand.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 1258000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"suction_tube\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places instrument down on the Mayo stand.\",\n      \"confidence\": 0.89\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w027",
+    "t_start_ms": 1215000,
+    "t_end_ms": 1275000,
+    "caption": "The scrub nurse prepares and holds suction tubing and instruments near the instrument table while surgeons and team coordinate around the patient table and robotic arm.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 1215000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Preparation and setup phase continuing around patient and robotic arm.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1222000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "suction_tube"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up and coils suction tubing near the back instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1230000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "suction_tube"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse holds and manages sterile suction tubing.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1242000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse adjusts sterile towels/drapes on the Mayo stand.",
+        "confidence": 0.88
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 1258000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "suction_tube"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places instrument down on the Mayo stand.",
+        "confidence": 0.89
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:53.159Z"
+}

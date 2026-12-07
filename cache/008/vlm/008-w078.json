@@ -1,0 +1,67 @@
+{
+  "cache_key": "9e01a1d8797834f88711a39b5b1d82093df17904d2040b95d416c7da4698be3f",
+  "window_id": "008-w078",
+  "t_start_ms": 3510000,
+  "t_end_ms": 3570000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w078\",\n  \"t_start_ms\": 3510000,\n  \"t_end_ms\": 3570000,\n  \"caption\": \"The surgical team continues preparations around the operating table and instrument table while the C-arm is maneuvered.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 3510000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical preparation phase continues with positioning and equipment setup.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3522000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon adjusts positioning at the patient operating table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 3530000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical team positions patient's lower extremity.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3542000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizing instrument tray on Mayo stand.\",\n      \"confidence\": 0.92\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w078",
+    "t_start_ms": 3510000,
+    "t_end_ms": 3570000,
+    "caption": "The surgical team continues preparations around the operating table and instrument table while the C-arm is maneuvered.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 3510000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical preparation phase continues with positioning and equipment setup.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3522000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon adjusts positioning at the patient operating table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 3530000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical team positions patient's lower extremity.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3542000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizing instrument tray on Mayo stand.",
+        "confidence": 0.92
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:23:01.573Z"
+}

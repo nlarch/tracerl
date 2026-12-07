@@ -1,0 +1,79 @@
+{
+  "cache_key": "b14756308bd1998da2e4c44e48423d4d3c1f7dd01e21fffd2a23d29f303755da",
+  "window_id": "007-w013",
+  "t_start_ms": 585000,
+  "t_end_ms": 645000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w013\",\n  \"t_start_ms\": 585000,\n  \"t_end_ms\": 645000,\n  \"caption\": \"Scrub nurse organizes instruments on the Mayo stand and instrument table while surgeon repositions and adjusts the Mako robotic arm.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 585000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical preparation phase continuing with robotic arm positioning and instrument setup.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 588000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"suction_tube\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up suction tubing from Mayo stand.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 594000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"suction_tube\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places suction tubing back down on Mayo stand tray.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 615000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Surgeon main moves and articulates the Mako robotic arm.\",\n      \"confidence\": 0.96\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 624000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse reorganizes instruments and trays on the back instrument table.\",\n      \"confidence\": 0.94\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w013",
+    "t_start_ms": 585000,
+    "t_end_ms": 645000,
+    "caption": "Scrub nurse organizes instruments on the Mayo stand and instrument table while surgeon repositions and adjusts the Mako robotic arm.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 585000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical preparation phase continuing with robotic arm positioning and instrument setup.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 588000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "suction_tube"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up suction tubing from Mayo stand.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 594000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "suction_tube"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places suction tubing back down on Mayo stand tray.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 615000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Surgeon main moves and articulates the Mako robotic arm.",
+        "confidence": 0.96
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 624000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse reorganizes instruments and trays on the back instrument table.",
+        "confidence": 0.94
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:07.995Z"
+}

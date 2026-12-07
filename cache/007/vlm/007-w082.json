@@ -1,0 +1,91 @@
+{
+  "cache_key": "450a6a7be6a3d2b1b5466cb9b7a0230ac702fa94085bb2e601548b353d66218a",
+  "window_id": "007-w082",
+  "t_start_ms": 3690000,
+  "t_end_ms": 3749000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w082\",\n  \"t_start_ms\": 3690000,\n  \"t_end_ms\": 3749000,\n  \"caption\": \"Scrub nurse and surgical staff organize and handle orthopedic implant trays and surgical instruments at the instrument table.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 3690000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Surgical preparation and instrument organization phase.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3695000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handles implant trays on instrument table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3708000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up an instrument tray.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 3718000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places instrument tray on table.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3735000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse adjusts components on the instrument table.\",\n      \"confidence\": 0.89\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3745000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse continues organizing surgical tools.\",\n      \"confidence\": 0.90\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w082",
+    "t_start_ms": 3690000,
+    "t_end_ms": 3749000,
+    "caption": "Scrub nurse and surgical staff organize and handle orthopedic implant trays and surgical instruments at the instrument table.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 3690000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Surgical preparation and instrument organization phase.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3695000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handles implant trays on instrument table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3708000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up an instrument tray.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 3718000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places instrument tray on table.",
+        "confidence": 0.91
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3735000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse adjusts components on the instrument table.",
+        "confidence": 0.89
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3745000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse continues organizing surgical tools.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:19:45.696Z"
+}

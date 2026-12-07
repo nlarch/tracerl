@@ -1,5 +1,14 @@
 # Sync Notes (`SYNC_NOTES.md`)
 
+## [Synchro 3 Merged to `main`] All 3 Full Surgeries (`038`, `007`, `008`) Verified & Pushed
+- **Date:** 2026-12-08
+- **Status:** `cartridges/007/` (62m29s) and `cartridges/008/` (60m49s) + `cache/{007,008}/vlm/` are now compiled from raw `.mp4`, verified 6/6 (`video2relate verify`), and merged to `main` alongside `038` and `038-4min`.
+- **Measured `007` (`mmor_chirurgie_007_temps_reel_62min.mp4`):** `350,844,206` B -> `.rl` `10,526,720` B (`33.33x`), `.seed.json` `738,567` B, `83` windows, `454` events, `373` contacts, `4` P5 fixes (`4->0`), `41` breaches, `155` protocol breaches, `37` resets.
+- **Measured `008` (`mmor_chirurgie_008_temps_reel_61min.mp4`):** `345,242,868` B -> `.rl` `10,850,304` B (`31.82x`), `.seed.json` `760,550` B, `81` windows, `468` events, `397` contacts, `0` anomalies, `27` breaches, `242` protocol breaches, `36` resets.
+- **Next:** 18-question quantitative benchmark on `038` (`bench/results/summary.md`) + final `README.md`.
+
+---
+
 ## [Synchro 2 Merged to `main`] Real `038` (47m) & `038-4min` Cartridges Verified & Pushed
 - **Date:** 2026-12-08
 - **Status:** `cartridges/038/` (and `cartridges/038-4min/`) + `cache/{038,038-4min}/vlm/` are compiled from raw MM-OR `.mp4` files, verified 6/6 (`video2relate verify`), and merged to `main`.

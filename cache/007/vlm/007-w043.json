@@ -1,0 +1,91 @@
+{
+  "cache_key": "beeb4d903e290e6354dbdd22b23b369a1fd89adefac87b5293b0b14051036ee6",
+  "window_id": "007-w043",
+  "t_start_ms": 1935000,
+  "t_end_ms": 1995000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w043\",\n  \"t_start_ms\": 1935000,\n  \"t_end_ms\": 1995000,\n  \"caption\": \"The surgical team performs procedures at the patient site and manages sterile instruments at the back table and Mayo stand.\",\n  \"events\": [\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1935500,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main interacts with the surgical site at the operating table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1938500,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon assistant assists at the patient site.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1947500,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up instruments from the Mayo stand.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1953500,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes instruments on the Mayo stand.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1968500,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main continues working on the patient site.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1985500,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse arranges instruments at the back table.\",\n      \"confidence\": 0.93\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w043",
+    "t_start_ms": 1935000,
+    "t_end_ms": 1995000,
+    "caption": "The surgical team performs procedures at the patient site and manages sterile instruments at the back table and Mayo stand.",
+    "events": [
+      {
+        "type": "CONTACT",
+        "t_ms": 1935500,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main interacts with the surgical site at the operating table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1938500,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon assistant assists at the patient site.",
+        "confidence": 0.93
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1947500,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up instruments from the Mayo stand.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1953500,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes instruments on the Mayo stand.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1968500,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main continues working on the patient site.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1985500,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse arranges instruments at the back table.",
+        "confidence": 0.93
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:48.897Z"
+}

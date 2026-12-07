@@ -1,0 +1,91 @@
+{
+  "cache_key": "39cbb4eaa2761a41c5c8a30629bd3fa25a1f3b5faee1b40d9ec5205398142bf5",
+  "window_id": "007-w015",
+  "t_start_ms": 675000,
+  "t_end_ms": 735000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w015\",\n  \"t_start_ms\": 675000,\n  \"t_end_ms\": 735000,\n  \"caption\": \"Scrub nurse organizes surgical instruments on the instrument table and Mayo stand while primary surgeon and circulating staff monitor preparation and equipment setup in the operating room.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 675000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizing surgical instruments on the instrument table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 681000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse arranging items on the Mayo stand and instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 693000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Surgeon main moves to position and test the Mako robotic arm.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 702000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Surgeon main articulates the Mako robotic arm joints.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 713000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse continues sorting instruments from a tray.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 725000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Surgeon main maneuvers the Mako robotic arm into position.\",\n      \"confidence\": 0.93\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w015",
+    "t_start_ms": 675000,
+    "t_end_ms": 735000,
+    "caption": "Scrub nurse organizes surgical instruments on the instrument table and Mayo stand while primary surgeon and circulating staff monitor preparation and equipment setup in the operating room.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 675000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizing surgical instruments on the instrument table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 681000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse arranging items on the Mayo stand and instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 693000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Surgeon main moves to position and test the Mako robotic arm.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 702000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Surgeon main articulates the Mako robotic arm joints.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 713000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse continues sorting instruments from a tray.",
+        "confidence": 0.91
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 725000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Surgeon main maneuvers the Mako robotic arm into position.",
+        "confidence": 0.93
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:11.941Z"
+}

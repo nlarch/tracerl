@@ -1,0 +1,20 @@
+{
+  "cartridge_id": "007",
+  "video_file": "mmor_chirurgie_007_temps_reel_62min.mp4",
+  "video_sha256": "9e2bb704fa5c828e385dcda500c109a05c559389254477d30cb377af5b36fd2e",
+  "video_size_bytes": 350844206,
+  "duration_ms": 3749000,
+  "graph_sha256": "521a4481e492b7e760c53e784d9bbe9b0716d5ae865bae95d844127b940c2e94",
+  "seed_size_bytes": 738567,
+  "rl_size_bytes": 10526720,
+  "compression_ratio": 33.33,
+  "counts": {
+    "entities": 16,
+    "zones": 4,
+    "windows": 83,
+    "events": 454,
+    "contacts": 373,
+    "corrections": 4
+  },
+  "compiled_at": "2026-12-07T23:19:45.702Z"
+}

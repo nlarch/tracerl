@@ -1,0 +1,93 @@
+{
+  "cache_key": "5c55f6cb61a5d79094ab02bc82155b048250022d244aa1efef66bd9932632857",
+  "window_id": "008-w052",
+  "t_start_ms": 2340000,
+  "t_end_ms": 2400000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w052\",\n  \"t_start_ms\": 2340000,\n  \"t_end_ms\": 2400000,\n  \"caption\": \"The surgical team performs robotic-assisted knee resection while the scrub nurse attends to the instrument table and circulating staff monitor equipment.\",\n  \"events\": [\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2340450,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\", \"mako_robot\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon manipulates the Mako robotic arm and patient site during bone resection.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2345000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon retracts and assists at the patient site.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2355200,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse stands ready by the Mayo stand managing instruments.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2368000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulating nurse interacts with the Mako computer terminal.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2382000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon guides the robotic arm during active cutting phase.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 2340000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\", \"mako_robot\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Robotic bone resection phase continues.\",\n      \"confidence\": 0.96\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w052",
+    "t_start_ms": 2340000,
+    "t_end_ms": 2400000,
+    "caption": "The surgical team performs robotic-assisted knee resection while the scrub nurse attends to the instrument table and circulating staff monitor equipment.",
+    "events": [
+      {
+        "type": "CONTACT",
+        "t_ms": 2340450,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site",
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon manipulates the Mako robotic arm and patient site during bone resection.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2345000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon retracts and assists at the patient site.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2355200,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse stands ready by the Mayo stand managing instruments.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2368000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulating nurse interacts with the Mako computer terminal.",
+        "confidence": 0.91
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2382000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon guides the robotic arm during active cutting phase.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PHASE",
+        "t_ms": 2340000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site",
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Robotic bone resection phase continues.",
+        "confidence": 0.96
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:22:24.731Z"
+}

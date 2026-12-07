@@ -1,0 +1,91 @@
+{
+  "cache_key": "a2b2586baa325ce6a12d7c7d1b8c81eb60c839702a80cb9cae24b19b15ec70d5",
+  "window_id": "007-w076",
+  "t_start_ms": 3420000,
+  "t_end_ms": 3480000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w076\",\n  \"t_start_ms\": 3420000,\n  \"t_end_ms\": 3480000,\n  \"caption\": \"Surgeons organize surgical drapes and tools while scrub nurse prepares instruments on the back table.\",\n  \"events\": [\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 3421000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon adjusts sterile drapes over the patient site.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3427000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handles instrument trays on back table.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3435000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon interacts with Mako robotic arm positioning.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3444000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon touches lower extremities near patient site.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3450000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse retrieves surgical components from instrument tray.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3458000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"suction_tube\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon adjusts surgical suction tubing.\",\n      \"confidence\": 0.89\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w076",
+    "t_start_ms": 3420000,
+    "t_end_ms": 3480000,
+    "caption": "Surgeons organize surgical drapes and tools while scrub nurse prepares instruments on the back table.",
+    "events": [
+      {
+        "type": "DRAPE",
+        "t_ms": 3421000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon adjusts sterile drapes over the patient site.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3427000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handles instrument trays on back table.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3435000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon interacts with Mako robotic arm positioning.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3444000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon touches lower extremities near patient site.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3450000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse retrieves surgical components from instrument tray.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3458000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "suction_tube"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon adjusts surgical suction tubing.",
+        "confidence": 0.89
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:19:37.125Z"
+}

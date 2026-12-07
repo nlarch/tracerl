@@ -1,0 +1,117 @@
+{
+  "cache_key": "41c542f990c25443f18469bd87d2d6415d3218cb0277450773e4588e04d93e38",
+  "window_id": "007-w071",
+  "t_start_ms": 3195000,
+  "t_end_ms": 3255000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w071\",\n  \"t_start_ms\": 3195000,\n  \"t_end_ms\": 3255000,\n  \"caption\": \"The scrub nurse organizes instruments at the instrument table and Mayo stand while primary and assistant surgeons attend to the patient site.\",\n  \"events\": [\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3195000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\", \"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizing instruments on the instrument table and Mayo stand.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3201000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main attending to patient site at operating table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3208000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picking up and organizing items from the implant tray.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3218000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\"non_sterile_perimeter\"],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulating nurse moving around outer perimeter.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3225000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse sorting surgical instruments.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3235000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon assisting at the patient site.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3245000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [\"non_sterile_perimeter\"],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator fetching equipment supplies in the perimeter.\",\n      \"confidence\": 0.89\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3252000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\", \"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handling instrument and implant trays.\",\n      \"confidence\": 0.93\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w071",
+    "t_start_ms": 3195000,
+    "t_end_ms": 3255000,
+    "caption": "The scrub nurse organizes instruments at the instrument table and Mayo stand while primary and assistant surgeons attend to the patient site.",
+    "events": [
+      {
+        "type": "CONTACT",
+        "t_ms": 3195000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand",
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizing instruments on the instrument table and Mayo stand.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3201000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main attending to patient site at operating table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3208000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picking up and organizing items from the implant tray.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3218000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "non_sterile_perimeter"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulating nurse moving around outer perimeter.",
+        "confidence": 0.88
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3225000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse sorting surgical instruments.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3235000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon assisting at the patient site.",
+        "confidence": 0.91
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3245000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [
+          "non_sterile_perimeter"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator fetching equipment supplies in the perimeter.",
+        "confidence": 0.89
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3252000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray",
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handling instrument and implant trays.",
+        "confidence": 0.93
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:19:29.107Z"
+}

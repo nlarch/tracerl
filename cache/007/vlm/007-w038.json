@@ -1,0 +1,91 @@
+{
+  "cache_key": "5eac2b2ddc5a836e775c8a0128e12897a9d108711ec9b135152756b1380db42a",
+  "window_id": "007-w038",
+  "t_start_ms": 1710000,
+  "t_end_ms": 1770000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w038\",\n  \"t_start_ms\": 1710000,\n  \"t_end_ms\": 1770000,\n  \"caption\": \"The surgical team continues preparations and instrument organization at the Mayo stand and back table, with the patient draped and the surgical site ready.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1710000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical preparation and instrument organization phase ongoing.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1716000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up instruments from the instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 1728000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places instruments down on the instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1740000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main maintains contact and readiness near the patient site.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1749000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"retractor\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up a retractor from the instrument table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 1756000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places instrument onto the Mayo stand.\",\n      \"confidence\": 0.91\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w038",
+    "t_start_ms": 1710000,
+    "t_end_ms": 1770000,
+    "caption": "The surgical team continues preparations and instrument organization at the Mayo stand and back table, with the patient draped and the surgical site ready.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 1710000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical preparation and instrument organization phase ongoing.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1716000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up instruments from the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 1728000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places instruments down on the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1740000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main maintains contact and readiness near the patient site.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1749000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up a retractor from the instrument table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 1756000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places instrument onto the Mayo stand.",
+        "confidence": 0.91
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:41.617Z"
+}

@@ -1,0 +1,91 @@
+{
+  "cache_key": "b1700df422db408c880e4be92b8408495609e3f4fbca7be868d04afb0a8dd36d",
+  "window_id": "008-w005",
+  "t_start_ms": 225000,
+  "t_end_ms": 285000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w005\",\n  \"t_start_ms\": 225000,\n  \"t_end_ms\": 285000,\n  \"caption\": \"The surgical team continues preparations between 225000 ms and 285000 ms, organizing instrument tables, handling sterile supplies, and draping equipment.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 225000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Surgical preparation phase continues in the operating room.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 228000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handles sterile draping materials on the instrument table.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 234000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Circulating nurse unboxes and presents sterile items to the sterile field.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 240000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes implant trays and instruments on the mayo stand.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 248000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Surgeon places sterile drapes over the Mako robotic arm.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 258000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse arranges surgical instruments on the Mayo stand.\",\n      \"confidence\": 0.91\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w005",
+    "t_start_ms": 225000,
+    "t_end_ms": 285000,
+    "caption": "The surgical team continues preparations between 225000 ms and 285000 ms, organizing instrument tables, handling sterile supplies, and draping equipment.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 225000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Surgical preparation phase continues in the operating room.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 228000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handles sterile draping materials on the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 234000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Circulating nurse unboxes and presents sterile items to the sterile field.",
+        "confidence": 0.88
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 240000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes implant trays and instruments on the mayo stand.",
+        "confidence": 0.92
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 248000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Surgeon places sterile drapes over the Mako robotic arm.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 258000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse arranges surgical instruments on the Mayo stand.",
+        "confidence": 0.91
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:19.147Z"
+}

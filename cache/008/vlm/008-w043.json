@@ -1,0 +1,67 @@
+{
+  "cache_key": "85d7db4779ef45991612a4076f6ca05dbcf26d8d2495506a91ec9dc321183150",
+  "window_id": "008-w043",
+  "t_start_ms": 1935000,
+  "t_end_ms": 1995000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w043\",\n  \"t_start_ms\": 1935000,\n  \"t_end_ms\": 1995000,\n  \"caption\": \"The surgical team performs setup and instrument management at the sterile table while surgical staff attend to the patient site.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1935000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical team continues preparation and instrument management at the sterile field and instrument table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1941000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up instruments from the Mayo stand/instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1955000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeons actively working at the patient site.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 1978000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places instruments back onto the instrument table.\",\n      \"confidence\": 0.88\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w043",
+    "t_start_ms": 1935000,
+    "t_end_ms": 1995000,
+    "caption": "The surgical team performs setup and instrument management at the sterile table while surgical staff attend to the patient site.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 1935000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical team continues preparation and instrument management at the sterile field and instrument table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1941000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up instruments from the Mayo stand/instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1955000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeons actively working at the patient site.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 1978000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places instruments back onto the instrument table.",
+        "confidence": 0.88
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:22:12.703Z"
+}

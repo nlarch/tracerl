@@ -1,0 +1,117 @@
+{
+  "cache_key": "5453064a34ac07cdbdb0b719efc72254bc0f86a036d3ae390499ca3d76b35475",
+  "window_id": "008-w025",
+  "t_start_ms": 1125000,
+  "t_end_ms": 1185000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w025\",\n  \"t_start_ms\": 1125000,\n  \"t_end_ms\": 1185000,\n  \"caption\": \"The scrub nurse prepares and handles instruments at the instrument table and Mayo stand, while the primary and assistant surgeons prepare the robotic arm and surgical site.\",\n  \"events\": [\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 1125000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"patient_site\",\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Patient site and Mako robot remain sterile draped from previous setup.\",\n      \"confidence\": 0.99\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1131000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"retractor\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up a retractor from the Mayo stand.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1138000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\",\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes implant trays on the Mayo stand.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1145000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"suction_tube\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up suction tubing from the instrument table.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 1152000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"drill\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places surgical drill back onto the Mayo stand.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1161000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon positions the Mako robotic arm.\",\n      \"confidence\": 0.96\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1170000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"saw_handpiece\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up the bone saw handpiece from the instrument table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1185000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Transitioning between instrumentation setup and bone resection.\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w025",
+    "t_start_ms": 1125000,
+    "t_end_ms": 1185000,
+    "caption": "The scrub nurse prepares and handles instruments at the instrument table and Mayo stand, while the primary and assistant surgeons prepare the robotic arm and surgical site.",
+    "events": [
+      {
+        "type": "DRAPE",
+        "t_ms": 1125000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "patient_site",
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Patient site and Mako robot remain sterile draped from previous setup.",
+        "confidence": 0.99
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1131000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up a retractor from the Mayo stand.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1138000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand",
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes implant trays on the Mayo stand.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1145000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "suction_tube"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up suction tubing from the instrument table.",
+        "confidence": 0.94
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 1152000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "drill"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places surgical drill back onto the Mayo stand.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1161000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon positions the Mako robotic arm.",
+        "confidence": 0.96
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1170000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "saw_handpiece"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up the bone saw handpiece from the instrument table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PHASE",
+        "t_ms": 1185000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Transitioning between instrumentation setup and bone resection.",
+        "confidence": 0.97
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:48.389Z"
+}

@@ -1,0 +1,91 @@
+{
+  "cache_key": "6a94475bf70d94c3a24c4d1225b9ceed815389920060ca32df514170d960d46c",
+  "window_id": "008-w019",
+  "t_start_ms": 855000,
+  "t_end_ms": 915000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w019\",\n  \"t_start_ms\": 855000,\n  \"t_end_ms\": 915000,\n  \"caption\": \"The scrub nurse assists surgeons with sterile gowns and hood draping while organizing the instrument table and preparing the surgical team.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 855000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Surgical preparation and team gowning phase continues\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"REGOWN\",\n      \"t_ms\": 861000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"surgeon_main\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon puts on sterile surgical gown\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 875000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"surgeon_assist\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Scrub nurse assists assistant surgeon with sterile hood placement\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 882000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"surgeon_assist\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Scrub nurse helps adjust sterile hood on assistant surgeon\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 900000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"surgeon_assist\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon puts on sterile surgical gown\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 907000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"surgeon_assist\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Circulating staff assists with tying assistant surgeon sterile gown\",\n      \"confidence\": 0.90\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w019",
+    "t_start_ms": 855000,
+    "t_end_ms": 915000,
+    "caption": "The scrub nurse assists surgeons with sterile gowns and hood draping while organizing the instrument table and preparing the surgical team.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 855000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Surgical preparation and team gowning phase continues",
+        "confidence": 0.95
+      },
+      {
+        "type": "REGOWN",
+        "t_ms": 861000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "surgeon_main"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon puts on sterile surgical gown",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 875000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "surgeon_assist"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Scrub nurse assists assistant surgeon with sterile hood placement",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 882000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "surgeon_assist"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Scrub nurse helps adjust sterile hood on assistant surgeon",
+        "confidence": 0.93
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 900000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "surgeon_assist"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon puts on sterile surgical gown",
+        "confidence": 0.91
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 907000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "surgeon_assist"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Circulating staff assists with tying assistant surgeon sterile gown",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:40.100Z"
+}

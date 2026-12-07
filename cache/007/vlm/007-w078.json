@@ -1,0 +1,55 @@
+{
+  "cache_key": "15306e521454fc822f7051f51d5f9c4b6b53d09f15c21f3e669f9d4f917502f0",
+  "window_id": "007-w078",
+  "t_start_ms": 3510000,
+  "t_end_ms": 3570000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w078\",\n  \"t_start_ms\": 3510000,\n  \"t_end_ms\": 3570000,\n  \"caption\": \"Scrub nurse monitors the sterile table while surgical team members position the patient and adjust equipment around the operating table.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 3510000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical team positioning patient and preparing for setup phase.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3529000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main contacts the patient site to adjust leg positioning.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3548000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon adjusts the operating table and patient limb.\",\n      \"confidence\": 0.90\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w078",
+    "t_start_ms": 3510000,
+    "t_end_ms": 3570000,
+    "caption": "Scrub nurse monitors the sterile table while surgical team members position the patient and adjust equipment around the operating table.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 3510000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical team positioning patient and preparing for setup phase.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3529000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main contacts the patient site to adjust leg positioning.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3548000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon adjusts the operating table and patient limb.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:19:40.377Z"
+}

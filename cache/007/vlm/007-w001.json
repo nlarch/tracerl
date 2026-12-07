@@ -1,0 +1,44 @@
+{
+  "cache_key": "21ad6cdf851b85ee42fe39709c4bbe170b23188ef79ff62c8e5285f0424d95b1",
+  "window_id": "007-w001",
+  "t_start_ms": 45000,
+  "t_end_ms": 105000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w001\",\n  \"t_start_ms\": 45000,\n  \"t_end_ms\": 105000,\n  \"caption\": \"The operating room is prepared for surgery with the patient site and Mayo stand already draped; staff members move around the non-sterile perimeter and sterile zones.\",\n  \"events\": [\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 45000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"patient_site\",\n        \"mayo_stand\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Patient site and Mayo stand are visibly pre-draped in sterile surgical covers at start of window.\",\n      \"confidence\": 0.99\n    },\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 45000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical preparation and room setup phase.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w001",
+    "t_start_ms": 45000,
+    "t_end_ms": 105000,
+    "caption": "The operating room is prepared for surgery with the patient site and Mayo stand already draped; staff members move around the non-sterile perimeter and sterile zones.",
+    "events": [
+      {
+        "type": "DRAPE",
+        "t_ms": 45000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "patient_site",
+          "mayo_stand"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Patient site and Mayo stand are visibly pre-draped in sterile surgical covers at start of window.",
+        "confidence": 0.99
+      },
+      {
+        "type": "PHASE",
+        "t_ms": 45000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical preparation and room setup phase.",
+        "confidence": 0.95
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:17:51.320Z"
+}

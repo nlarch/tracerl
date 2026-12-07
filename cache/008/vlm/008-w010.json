@@ -1,0 +1,80 @@
+{
+  "cache_key": "460f11ba28b4b4764d902e60f3f5e16e1ab1bf14b71e35d42dd651094067ac84",
+  "window_id": "008-w010",
+  "t_start_ms": 450000,
+  "t_end_ms": 510000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w010\",\n  \"t_start_ms\": 450000,\n  \"t_end_ms\": 510000,\n  \"caption\": \"The scrub nurse organizes instruments on the Mayo stand and instrument table while the surgeon and assistant continue preparations in the operating room.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 450000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\",\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Surgical preparation and instrument organization phase continues.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 453000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up and organizes items on the instrument table.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 465000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places surgical components neatly onto the instrument table.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 480000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"drill\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handles surgical drill on the Mayo stand.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 495000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"drill\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse positions surgical drill on the Mayo stand tray.\",\n      \"confidence\": 0.91\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w010",
+    "t_start_ms": 450000,
+    "t_end_ms": 510000,
+    "caption": "The scrub nurse organizes instruments on the Mayo stand and instrument table while the surgeon and assistant continue preparations in the operating room.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 450000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand",
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Surgical preparation and instrument organization phase continues.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 453000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up and organizes items on the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 465000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places surgical components neatly onto the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 480000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "drill"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handles surgical drill on the Mayo stand.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 495000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "drill"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse positions surgical drill on the Mayo stand tray.",
+        "confidence": 0.91
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:27.541Z"
+}

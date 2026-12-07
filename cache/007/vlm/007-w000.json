@@ -1,0 +1,42 @@
+{
+  "cache_key": "f7cd716d31cb45e1218806f6302781bf31c40b188f793b52ed6b627c4ca2b0a6",
+  "window_id": "007-w000",
+  "t_start_ms": 0,
+  "t_end_ms": 60000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w000\",\n  \"t_start_ms\": 0,\n  \"t_end_ms\": 60000,\n  \"caption\": \"The operating room is prepared before surgery, with the circulator present near the supply cabinets and operating staff preparing around the sterile field and instrument table.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 0,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Surgery preparation phase begins in the operating room.\",\n      \"confidence\": 0.99\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 1000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\", \"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Instrument table and Mayo stand are covered with sterile blue drapes.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w000",
+    "t_start_ms": 0,
+    "t_end_ms": 60000,
+    "caption": "The operating room is prepared before surgery, with the circulator present near the supply cabinets and operating staff preparing around the sterile field and instrument table.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 0,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "Surgery preparation phase begins in the operating room.",
+        "confidence": 0.99
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 1000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand",
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Instrument table and Mayo stand are covered with sterile blue drapes.",
+        "confidence": 0.95
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:17:51.232Z"
+}

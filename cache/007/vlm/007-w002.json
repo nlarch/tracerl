@@ -1,0 +1,55 @@
+{
+  "cache_key": "dae69a9f6349b69ad7e8a278abf36636636e35a177bece063a9a843f799a1299",
+  "window_id": "007-w002",
+  "t_start_ms": 90000,
+  "t_end_ms": 150000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w002\",\n  \"t_start_ms\": 90000,\n  \"t_end_ms\": 150000,\n  \"caption\": \"Surgical staff enter the OR and prepare around the patient site and instrument table.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 90000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Preparation phase continues in the operating room.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 96000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulating staff member walks through the room perimeter.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 121000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon adjusts position near the patient site.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w002",
+    "t_start_ms": 90000,
+    "t_end_ms": 150000,
+    "caption": "Surgical staff enter the OR and prepare around the patient site and instrument table.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 90000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Preparation phase continues in the operating room.",
+        "confidence": 0.95
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 96000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulating staff member walks through the room perimeter.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 121000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon adjusts position near the patient site.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:17:51.920Z"
+}

@@ -1,0 +1,92 @@
+{
+  "cache_key": "35e300eb287ff926f1e933a13fa4b66ecca5c752764c73962d9b2a5253717509",
+  "window_id": "007-w010",
+  "t_start_ms": 450000,
+  "t_end_ms": 510000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w010\",\n  \"t_start_ms\": 450000,\n  \"t_end_ms\": 510000,\n  \"caption\": \"Scrub nurse organizes orthopedic instruments on the back instrument table while the circulator moves around the room perimeter and checks equipment.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 450000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\", \"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Surgical preparation phase continuing with instrument organization.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 452000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"drill\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up surgical drill from instrument case.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 456000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"drill\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places surgical drill onto Mayo stand.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 465000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Circulator walks past Mako robot in non-sterile perimeter.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 472000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse retrieves additional component from container.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 490000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator interacts with equipment console near Mako robot.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w010",
+    "t_start_ms": 450000,
+    "t_end_ms": 510000,
+    "caption": "Scrub nurse organizes orthopedic instruments on the back instrument table while the circulator moves around the room perimeter and checks equipment.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 450000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand",
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Surgical preparation phase continuing with instrument organization.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 452000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "drill"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up surgical drill from instrument case.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 456000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "drill"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places surgical drill onto Mayo stand.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 465000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Circulator walks past Mako robot in non-sterile perimeter.",
+        "confidence": 0.85
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 472000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse retrieves additional component from container.",
+        "confidence": 0.88
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 490000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator interacts with equipment console near Mako robot.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:03.466Z"
+}

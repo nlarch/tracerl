@@ -1,0 +1,67 @@
+{
+  "cache_key": "40c99c8e8ccf0b32814c47aa4c8892c5cc4d1860c8818ab29cc66934c7f05dcb",
+  "window_id": "008-w031",
+  "t_start_ms": 1395000,
+  "t_end_ms": 1455000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w031\",\n  \"t_start_ms\": 1395000,\n  \"t_end_ms\": 1455000,\n  \"caption\": \"The surgical team continues draping the patient and patient site while preparing surgical equipment and handling sterile drapes.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1395000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical draping and preparation phase continuing.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1416000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon positions and adjusts sterile drapes around the patient's leg.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 1443000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon unfolds and places surgical drapes over the patient site.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1447000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulating nurse handles unsterile drape components around the perimeter.\",\n      \"confidence\": 0.88\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w031",
+    "t_start_ms": 1395000,
+    "t_end_ms": 1455000,
+    "caption": "The surgical team continues draping the patient and patient site while preparing surgical equipment and handling sterile drapes.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 1395000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical draping and preparation phase continuing.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1416000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon positions and adjusts sterile drapes around the patient's leg.",
+        "confidence": 0.9
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 1443000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon unfolds and places surgical drapes over the patient site.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1447000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulating nurse handles unsterile drape components around the perimeter.",
+        "confidence": 0.88
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:56.688Z"
+}

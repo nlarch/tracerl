@@ -1,0 +1,79 @@
+{
+  "cache_key": "2759c92554096a8ee1c430285122b88dfe7d94c4dd28ed7fa53cf25984ecf448",
+  "window_id": "007-w004",
+  "t_start_ms": 180000,
+  "t_end_ms": 240000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w004\",\n  \"t_start_ms\": 180000,\n  \"t_end_ms\": 240000,\n  \"caption\": \"Surgical staff don sterile gowns and prepare equipment around the instrument table, patient site, and Mako robot.\",\n  \"events\": [\n    {\n      \"type\": \"REGOWN\",\n      \"t_ms\": 182200,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"surgeon_main\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Primary surgeon putting on sterile surgical gown.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"REGOWN\",\n      \"t_ms\": 184500,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"surgeon_assist\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Assistant surgeon donning sterile surgical gown.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 189000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizing instruments on Mayo stand.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 213000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"suction_tube\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handling suction tubing.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 236000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Staff adjusting position near Mako robot arm.\",\n      \"confidence\": 0.85\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w004",
+    "t_start_ms": 180000,
+    "t_end_ms": 240000,
+    "caption": "Surgical staff don sterile gowns and prepare equipment around the instrument table, patient site, and Mako robot.",
+    "events": [
+      {
+        "type": "REGOWN",
+        "t_ms": 182200,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "surgeon_main"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Primary surgeon putting on sterile surgical gown.",
+        "confidence": 0.95
+      },
+      {
+        "type": "REGOWN",
+        "t_ms": 184500,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "surgeon_assist"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Assistant surgeon donning sterile surgical gown.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 189000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizing instruments on Mayo stand.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 213000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "suction_tube"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handling suction tubing.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 236000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Staff adjusting position near Mako robot arm.",
+        "confidence": 0.85
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:17:55.567Z"
+}
