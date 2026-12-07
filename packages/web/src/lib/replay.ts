@@ -38,6 +38,10 @@ export function checkVideoFile(file: { name: string; size: number; type: string 
     out.push({ level: "warn", message: "This cartridge has no source video in manifest.json: timestamps are synthetic, sync is best-effort." });
     return out;
   }
+  if (ref.bytes === null) {
+    out.push({ level: "warn", message: `manifest.json does not record the size of ${ref.file}: only the duration will be checked.` });
+    return out;
+  }
   const rel = Math.abs(file.size - ref.bytes) / ref.bytes;
   if (rel <= SIZE_TOLERANCE) out.push({ level: "ok", message: `Size matches ${ref.file}.` });
   else out.push({ level: "warn", message: `Size differs from ${ref.file} by ${(rel * 100).toFixed(1)}%: is this the same video?` });

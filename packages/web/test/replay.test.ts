@@ -5,7 +5,7 @@ import type { Manifest } from "../src/domain/schema";
 const real: Manifest = {
   id: "038", title: "038", synthetic: false,
   video: { file: "surgery_038.mp4", bytes: 1_000_000_000, duration_ms: 2_820_000 },
-  artifacts: { seed_bytes: 1, rl_bytes: 1 }, counts: { nodes: 1, edges: 1, events: 1, entities: 1 },
+  artifacts: { seed_bytes: 1, rl_bytes: 1 }, compression_ratio: null, healing: null, counts: { nodes: 1, edges: 1, events: 1, entities: 1 },
   healing_fixes_count: 0, generated_by: "test",
 };
 const synthetic: Manifest = { ...real, id: "toy", synthetic: true, video: null };

@@ -112,10 +112,11 @@ export function oracleQ3(
     ];
     for (const c of seed.contacts) {
       const other = c.from === ce.entity ? c.to : c.to === ce.entity ? c.from : null;
-      if (!other || !critical.includes(other) || c.t_ms <= ce.t_ms || sc.cut.includes(c.event_id)) continue;
+      if (!other || other === ce.entity || !critical.includes(other) || c.t_ms <= ce.t_ms || sc.cut.includes(c.event_id)) continue;
+      if (!isSterileAt(ent.get(other), c.t_ms)) continue;
       if (rs.some((rt) => ce.t_ms < rt && rt < c.t_ms)) continue;
       out.push({ contaminated: ce.entity, critical_target: other, t_ms: c.t_ms, event_id: c.event_id });
     }
   }
-  return out.sort((a, b) => a.t_ms - b.t_ms || a.event_id.localeCompare(b.event_id));
+  return out.sort((a, b) => a.t_ms - b.t_ms || a.critical_target.localeCompare(b.critical_target) || a.event_id.localeCompare(b.event_id));
 }

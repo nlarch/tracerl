@@ -14,11 +14,11 @@ export function MetricsBar() {
   const { cartridge, boot } = useApp();
   if (!cartridge || !boot) return null;
   const m = cartridge.manifest;
-  const ratio =
-    m.video && m.artifacts.rl_bytes ? `${Math.round(m.video.bytes / m.artifacts.rl_bytes).toLocaleString("en-US")}×` : "n/a";
-  const ratioHint = m.video
-    ? `video ${fmtBytes(m.video.bytes)} → cartridge ${m.artifacts.rl_bytes ? fmtBytes(m.artifacts.rl_bytes) : "?"} (manifest.json)`
-    : "Synthetic fixture: no source video, so no compression ratio";
+  const ratio = m.compression_ratio !== null ? `${Math.round(m.compression_ratio).toLocaleString("en-US")}×` : "n/a";
+  const ratioHint =
+    m.video && m.video.bytes !== null && m.compression_ratio !== null
+      ? `video ${fmtBytes(m.video.bytes)} → scene.rl ${m.artifacts.rl_bytes ? fmtBytes(m.artifacts.rl_bytes) : "?"} (manifest.json compression_ratio)`
+      : "No source video size in manifest.json, so no compression ratio";
   return (
     <div
       className="flex flex-wrap items-center divide-x divide-slate-800 rounded-lg border border-slate-800 bg-slate-900/70"
@@ -27,7 +27,12 @@ export function MetricsBar() {
       <Metric label="Graph" value={`${m.counts.nodes} nodes · ${m.counts.edges} edges`} hint="Measured by hydrating the cartridge (manifest.json)" />
       <Metric label="Video → graph" value={ratio} hint={ratioHint} />
       <Metric label="Seed" value={fmtBytes(m.artifacts.seed_bytes)} hint="scene.seed.json size (manifest.json)" />
-      <Metric label="Self-healing fixes" value={String(m.healing_fixes_count)} />
+      <Metric
+        label="Self-healing"
+        value={m.healing ? `${m.healing.corrections} fixes · ${m.healing.anomalies_before}→${m.healing.anomalies_after} anomalies` : `${m.healing_fixes_count} fixes`}
+        hint={m.healing ? `healing_report.json: ${m.healing.passes} pass(es)` : "Cartridge metadata healing_fixes_count"}
+        testId="metric-healing"
+      />
       <Metric label="WASM boot" value={fmtMs(boot.wasmInitMs)} hint="Relate WASM init, measured live in this browser" testId="metric-wasm-init" />
       <Metric
         label="Hydrate :memory:"

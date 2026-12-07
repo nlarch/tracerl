@@ -26,9 +26,8 @@ export function runCausal(engine: RelateEngine, seed: SeedPayload, sc: Scenario)
   const p = propagate(engine, seed, sc);
   const q3 = engine.run(Q3, {
     cut: sc.cut,
-    virtual_resets: sc.virtual_resets,
-    critical: [...CRITICAL_TARGETS],
-    contaminated: p.arrivals.map((a) => ({ entity: a.entity, t_ms: a.t_ms })),
+    critical_targets: [...CRITICAL_TARGETS],
+    contaminated: p.states.map((s) => ({ entity: s.entity, t_ms: s.t_ms, until: s.until })),
   });
   const seen = new Set<string>();
   const protocol = z

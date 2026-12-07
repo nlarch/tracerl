@@ -16,8 +16,9 @@ const METRICS: Metric[] = [
   { key: "maxHops", label: "Longest chain (hops)", higherIsWorse: true },
   { key: "protocol", label: "Protocol breaches (Q3)", higherIsWorse: true },
   { key: "circulator_sterile_degree", label: "Circulator ↔ sterile contacts", higherIsWorse: true },
-  { key: "resets", label: "Resets (reglove, swap…)" },
+  { key: "total_resets", label: "Resets (reglove, swap…)" },
   { key: "healing_fixes", label: "Self-healing fixes" },
+  { key: "healed_events", label: "Healed events" },
 ];
 
 /** Q5 signatures side by side; each cartridge lives in its own :memory: RelateDb. */
