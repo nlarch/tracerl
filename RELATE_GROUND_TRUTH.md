@@ -203,3 +203,24 @@ relate serve --database ./graph.rl --mcp stdio --read-only --safe --query-timeou
   - One OPFS handle per `opfs://<name>` across the origin (even read-only); a second open rejects with `storage locked: opfs://<name>`.
 - **Traversal & safety caps:** Default explicit hop bound `*1..N` is **500** (`--max-traversal-depth`, max 2000; unbounded `*` uses stack-safe GPM walk). Query text max **4 MiB**, value nesting max **500**, per-expression allocation cap **256 MiB**, process-wide concurrent in-flight statements **256** (snapshot-pin table).
 - **Bolt network exposure:** `relate serve --bolt PORT` ignores Bolt auth in v1 and has no TLS — keep bound to `127.0.0.1` unless behind an authenticating TLS proxy.
+
+---
+
+## 6. Empirical J0 Spikes Verification (`scripts/spikes_j0.ts` — U1–U7)
+
+Executed via `npx tsx scripts/spikes_j0.ts` against `/Users/nico/.local/bin/relate` (`v1.5.0`), `@relate/relate@1.5.0`, and `@relate/relate-wasm@1.5.0` on `darwin/arm64`:
+
+| Spike | Verification | Empirical Result |
+|---|---|---|
+| **U1** | 384-dim cosine `VECTOR INDEX` + `FULLTEXT INDEX` + `SEARCH` in Node (`.rl`) & CLI | **PASS** — `CREATE VECTOR INDEX ... OPTIONS {indexConfig: {\`vector.dimensions\`: 384, \`vector.similarity_function\`: 'cosine'}}` and `SEARCH e IN (VECTOR/FULLTEXT INDEX ...)` work identically via `@relate/relate` and `relate query --read-only --mode envelope`. |
+| **U2** | Portable WRRF (`k = 60`) via two `CALL () { MATCH ... SEARCH ... }` subqueries | **PASS** — returns exact WRRF scores (`0.6/61 + 0.4/61 = 0.016393`); native `COMBINE (... USING WRRF)` is confirmed blocked without preview flag. |
+| **U3** | WASM (`:memory:`) `VECTOR INDEX`, `FULLTEXT INDEX`, `SEARCH`, and Portable WRRF | **PASS** — identical top result and WRRF score (`0.016393`) to Node `.rl`. |
+| **U4** | Path predicate performance on 5,000 dense edges (20 entities, avg degree 500) | **PASS (with frontier-pruned Cypher 25)** — naive `[:CONTACT*1..N]` explodes on dense graphs (`deg^N` paths before `WHERE`); frontier-pruned hop-by-hop Cypher (`WITH e, min(r.t_ms)` + per-hop `r.t_ms >= t_prev` and `reset_ms` checks) executes in **~127 ms (Node)** and **~332 ms (WASM)** with exact row-by-row parity. |
+| **U5** | `DATETIME` creation (`datetime('2000-01-01T00:00:01Z')`) and `<=` / `<` in WASM | **PASS** — native `DATETIME` comparisons and `toString()` work identically in WASM and Node. |
+| **U6** | COOP/COEP header requirement for `@relate/relate-wasm@1.5.0` | **PASS** — `relate.js` does **not** use `SharedArrayBuffer` or `Atomics`; COOP/COEP headers are **not required** for `:memory:` browser deployment. |
+| **U7** | Concurrent multi-MCP `--read-only` instances (2 `.rl` files + 2 readers on same `.rl`) | **PASS** — all 3 concurrent stdio servers expose `read_cypher` + `get_schema`, serve reads concurrently, and reject `CREATE` mutations. |
+
+### Additional Empirical SDK Findings (v1.5.0)
+- **No `Database.close()` in `@relate/relate@1.5.0`:** `Database` only exposes `static open(uri, options?)`, `connect(namespace?)`, and `checkpoint()`. A writable `Database` holds the `.rl` writer lock until process exit. When writing a `.rl` bundle before opening it read-only or spawning `relate serve --read-only`, call `db.checkpoint()` in an isolated writer process (or query on the same connection).
+- **Row shape parity across Node, WASM, and CLI `--mode envelope`:** All three return `rows` as `Array<Record<string, unknown>>` (objects keyed by column alias), not positional arrays.
+
