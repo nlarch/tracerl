@@ -28,7 +28,13 @@ check: guard typecheck lint test
 	@echo "[check] All offline checks passed."
 
 demo:
-	@echo "Demo runner placeholder (wired in Track 1/2)."
+	@TARGET="$$( [ -f cartridges/038/scene.rl ] && echo cartridges/038 || echo fixtures/toy-or )"; \
+	echo "[demo] Running offline Relate verification & causal queries on $$TARGET (0 API keys)..."; \
+	npx tsx packages/compiler/src/cli.ts verify "$$TARGET" --registry registry/mmor-or.yaml; \
+	npx tsx packages/compiler/src/cli.ts query "$$TARGET" q0; \
+	npx tsx packages/compiler/src/cli.ts query "$$TARGET" q5
 
 bench:
-	@echo "Benchmark runner placeholder (wired in T1.7)."
+	@TARGET="$$( [ -f cartridges/038/scene.rl ] && echo cartridges/038 || echo fixtures/toy-or )"; \
+	echo "[bench] Running benchmark harness on $$TARGET..."; \
+	npx tsx bench/src/cli.ts --cartridge "$$TARGET" --questions bench/questions.yaml

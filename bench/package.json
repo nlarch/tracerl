@@ -9,6 +9,7 @@
     "build": "tsc"
   },
   "dependencies": {
+    "@google/genai": "^1.52.0",
     "@relate/relate": "1.5.0",
     "@v2r/core": "*",
     "yaml": "^2.7.0",
