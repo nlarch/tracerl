@@ -10,3 +10,5 @@ export * from "./db/cypherIngest.js";
 export * from "./db/ingestNode.js";
 export * from "./db/seedExport.js";
 export * from "./db/hydrateWasm.js";
+export * from "./db/runner.js";
+export * from "./verify/verifyCartridge.js";
