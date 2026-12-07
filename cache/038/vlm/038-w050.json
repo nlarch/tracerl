@@ -1,0 +1,137 @@
+{
+  "cache_key": "898cefc5e6bf85c4260970eb9df96de64ead44236e9b80575308448498e6d69e",
+  "window_id": "038-w050",
+  "t_start_ms": 2250000,
+  "t_end_ms": 2310000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w050\",\n  \"t_start_ms\": 2250000,\n  \"t_end_ms\": 2310000,\n  \"caption\": \"The surgical team transitions to the postoperative phase. The primary and assistant surgeons step back as the non-sterile circulator and anesthesiologist remove the sterile drapes from the patient. The scrub nurse remains at the instrument table, organizing and cleaning the surgical instruments, while the circulator and anesthesiologist attend to the patient.\",\n  \"events\": [\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2251000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The assistant surgeon maintains contact with the patient site prior to undraping.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2253000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse organizes instruments on the main instrument table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2261000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The circulator assists in removing the sterile drapes from the patient.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2261500,\n      \"camera\": \"A\",\n      \"actor\": \"anesthesiologist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The anesthesiologist assists in pulling the sterile drapes off the patient.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 2262000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The surgical phase transitions to postoperative as the patient is undraped.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 2266000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"The circulator discards the removed surgical drapes.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2278000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse continues sorting and cleaning instruments on the instrument table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2285000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The primary surgeon stands near and touches the instrument table while interacting with the scrub nurse.\",\n      \"confidence\": 0.8\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2292000,\n      \"camera\": \"A\",\n      \"actor\": \"anesthesiologist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The anesthesiologist checks on the patient at the head of the operating table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2301000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The circulator touches the patient to clean the leg and prepare for transfer.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w050",
+    "t_start_ms": 2250000,
+    "t_end_ms": 2310000,
+    "caption": "The surgical team transitions to the postoperative phase. The primary and assistant surgeons step back as the non-sterile circulator and anesthesiologist remove the sterile drapes from the patient. The scrub nurse remains at the instrument table, organizing and cleaning the surgical instruments, while the circulator and anesthesiologist attend to the patient.",
+    "events": [
+      {
+        "type": "CONTACT",
+        "t_ms": 2251000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The assistant surgeon maintains contact with the patient site prior to undraping.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2253000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse organizes instruments on the main instrument table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2261000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The circulator assists in removing the sterile drapes from the patient.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2261500,
+        "camera": "A",
+        "actor": "anesthesiologist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The anesthesiologist assists in pulling the sterile drapes off the patient.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PHASE",
+        "t_ms": 2262000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "The surgical phase transitions to postoperative as the patient is undraped.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 2266000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "The circulator discards the removed surgical drapes.",
+        "confidence": 0.85
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2278000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse continues sorting and cleaning instruments on the instrument table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2285000,
+        "camera": "B",
+        "actor": "surgeon_main",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The primary surgeon stands near and touches the instrument table while interacting with the scrub nurse.",
+        "confidence": 0.8
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2292000,
+        "camera": "A",
+        "actor": "anesthesiologist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The anesthesiologist checks on the patient at the head of the operating table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2301000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The circulator touches the patient to clean the leg and prepare for transfer.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:13:12.530Z"
+}

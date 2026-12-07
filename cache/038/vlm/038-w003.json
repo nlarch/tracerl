@@ -1,0 +1,89 @@
+{
+  "cache_key": "7703f4e65947d43c495d6655db6536ce08d7b0895660600dff913b828f6416fe",
+  "window_id": "038-w003",
+  "t_start_ms": 135000,
+  "t_end_ms": 195000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w003\",\n  \"t_start_ms\": 135000,\n  \"t_end_ms\": 195000,\n  \"caption\": \"During the preparation phase, the scrub nurse organizes the sterile instrument table before moving to the Mako robot to carefully apply and adjust its sterile plastic drape, with the circulator assisting at the non-sterile base.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 135000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Preparation phase: Draping the Mako robot and preparing the sterile instrument table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 150000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes sterile instruments on the instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 160000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Scrub nurse begins sterile draping of the Mako robotic arm.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 172000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator assists with securing the non-sterile base of the Mako robot drape.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 176000,\n      \"camera\": \"A\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Scrub nurse performs final adjustments on the sterile Mako robot drape.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 185000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse returns to the instrument table to continue setup.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w003",
+    "t_start_ms": 135000,
+    "t_end_ms": 195000,
+    "caption": "During the preparation phase, the scrub nurse organizes the sterile instrument table before moving to the Mako robot to carefully apply and adjust its sterile plastic drape, with the circulator assisting at the non-sterile base.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 135000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Preparation phase: Draping the Mako robot and preparing the sterile instrument table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 150000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes sterile instruments on the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 160000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Scrub nurse begins sterile draping of the Mako robotic arm.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 172000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator assists with securing the non-sterile base of the Mako robot drape.",
+        "confidence": 0.85
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 176000,
+        "camera": "A",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Scrub nurse performs final adjustments on the sterile Mako robot drape.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 185000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse returns to the instrument table to continue setup.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:04:34.812Z"
+}

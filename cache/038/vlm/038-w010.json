@@ -1,0 +1,121 @@
+{
+  "cache_key": "c2102ca1f0796e7db79114d17c47dbade1f4f17e6368d6186547ee2bc69700ae",
+  "window_id": "038-w010",
+  "t_start_ms": 450000,
+  "t_end_ms": 510000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w010\",\n  \"t_start_ms\": 450000,\n  \"t_end_ms\": 510000,\n  \"caption\": \"The sterile scrub nurse and non-sterile circulating nurse complete the draping of the Stryker Mako robotic arm. Once the robot is fully draped and sterile, the scrub nurse returns to the instrument table to organize surgical tools, while the main surgeon remains at the patient's side preparing the draped leg for the procedure.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 450000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical preparation and draping phase continues.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 452000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The scrub nurse finishes securing the sterile drape over the Mako robotic arm.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 455000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The scrub nurse adjusts the sterile plastic sleeve on the robotic arm.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 458000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"The circulator assists by touching the non-sterile base of the robot to stabilize it during draping.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 468000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The scrub nurse steps away from the draped Mako robot.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 470000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse returns to the instrument table zone.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 472000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse touches the instrument table to organize surgical instruments.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 485000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The main surgeon touches the draped patient site to assess positioning.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 502000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The main surgeon continues holding and adjusting the patient's draped leg.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w010",
+    "t_start_ms": 450000,
+    "t_end_ms": 510000,
+    "caption": "The sterile scrub nurse and non-sterile circulating nurse complete the draping of the Stryker Mako robotic arm. Once the robot is fully draped and sterile, the scrub nurse returns to the instrument table to organize surgical tools, while the main surgeon remains at the patient's side preparing the draped leg for the procedure.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 450000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Surgical preparation and draping phase continues.",
+        "confidence": 0.95
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 452000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The scrub nurse finishes securing the sterile drape over the Mako robotic arm.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 455000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The scrub nurse adjusts the sterile plastic sleeve on the robotic arm.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 458000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "The circulator assists by touching the non-sterile base of the robot to stabilize it during draping.",
+        "confidence": 0.85
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 468000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "The scrub nurse steps away from the draped Mako robot.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 470000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse returns to the instrument table zone.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 472000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse touches the instrument table to organize surgical instruments.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 485000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The main surgeon touches the draped patient site to assess positioning.",
+        "confidence": 0.85
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 502000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The main surgeon continues holding and adjusting the patient's draped leg.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:04:49.679Z"
+}

@@ -1,0 +1,107 @@
+{
+  "cache_key": "3e3bd16e3e0aee79b07832ccf8d3f7b22204285ba44aeba420f237b7f844d62c",
+  "window_id": "038-w024",
+  "t_start_ms": 1080000,
+  "t_end_ms": 1140000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w024\",\n  \"t_start_ms\": 1080000,\n  \"t_end_ms\": 1140000,\n  \"caption\": \"The main surgeon and assistant surgeon remain positioned at the draped patient operating table, actively preparing the surgical site. Meanwhile, the scrub nurse organizes instruments at the back instrument table, and the non-sterile circulator adjusts the Stryker Mako robot's monitor console from the perimeter.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1080000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical phase: PREPARATION\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1083000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"retractor\",\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse picks up a retractor from the back instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 1091000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"surgeon_assist\",\n        \"retractor\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The scrub nurse hands over the retractor to the assistant surgeon.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1093000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\",\n        \"retractor\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The assistant surgeon uses the retractor at the patient site.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1122000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"retractor\",\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse picks up another retractor from the back instrument table.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 1131000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"surgeon_main\",\n        \"retractor\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The scrub nurse hands over the retractor to the main surgeon.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1133000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\",\n        \"retractor\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The main surgeon applies the retractor to the patient site.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w024",
+    "t_start_ms": 1080000,
+    "t_end_ms": 1140000,
+    "caption": "The main surgeon and assistant surgeon remain positioned at the draped patient operating table, actively preparing the surgical site. Meanwhile, the scrub nurse organizes instruments at the back instrument table, and the non-sterile circulator adjusts the Stryker Mako robot's monitor console from the perimeter.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 1080000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Surgical phase: PREPARATION",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1083000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor",
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse picks up a retractor from the back instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 1091000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "surgeon_assist",
+          "retractor"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The scrub nurse hands over the retractor to the assistant surgeon.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1093000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site",
+          "retractor"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The assistant surgeon uses the retractor at the patient site.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1122000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor",
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse picks up another retractor from the back instrument table.",
+        "confidence": 0.88
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 1131000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "surgeon_main",
+          "retractor"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The scrub nurse hands over the retractor to the main surgeon.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1133000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site",
+          "retractor"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The main surgeon applies the retractor to the patient site.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:07:46.926Z"
+}

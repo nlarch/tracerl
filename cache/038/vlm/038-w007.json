@@ -1,0 +1,109 @@
+{
+  "cache_key": "7d8496d0a482d069b7d4ce562e67efc5f3b18d6eb1a79c4fb1928b8ec233c1fa",
+  "window_id": "038-w007",
+  "t_start_ms": 315000,
+  "t_end_ms": 375000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w007\",\n  \"t_start_ms\": 315000,\n  \"t_end_ms\": 375000,\n  \"caption\": \"The sterile scrub nurse finishes draping the Stryker Mako robotic arm and returns to the instrument table. After a brief transition, the primary surgeon and assistant surgeon enter the sterile field to begin draping the patient on the operating table, with the non-sterile circulating nurse assisting from the non-sterile perimeter.\",\n  \"events\": [\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 315000,\n      \"camera\": \"A\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Scrub nurse continues adjusting the sterile drape on the Mako robot.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 321000,\n      \"camera\": \"A\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Scrub nurse completes the draping process for the Mako robot.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 327000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse returns to the instrument table zone.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 332000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse touches the instrument table to organize tools.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 359000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main enters the sterile field zone around the patient table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 359000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon assist enters the sterile field zone.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 362000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeons begin draping the patient site.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 368000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulating nurse assists in pulling the patient drape from the non-sterile side.\",\n      \"confidence\": 0.85\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w007",
+    "t_start_ms": 315000,
+    "t_end_ms": 375000,
+    "caption": "The sterile scrub nurse finishes draping the Stryker Mako robotic arm and returns to the instrument table. After a brief transition, the primary surgeon and assistant surgeon enter the sterile field to begin draping the patient on the operating table, with the non-sterile circulating nurse assisting from the non-sterile perimeter.",
+    "events": [
+      {
+        "type": "CONTACT",
+        "t_ms": 315000,
+        "camera": "A",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Scrub nurse continues adjusting the sterile drape on the Mako robot.",
+        "confidence": 0.9
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 321000,
+        "camera": "A",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Scrub nurse completes the draping process for the Mako robot.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 327000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse returns to the instrument table zone.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 332000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse touches the instrument table to organize tools.",
+        "confidence": 0.85
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 359000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main enters the sterile field zone around the patient table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 359000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon assist enters the sterile field zone.",
+        "confidence": 0.9
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 362000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeons begin draping the patient site.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 368000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulating nurse assists in pulling the patient drape from the non-sterile side.",
+        "confidence": 0.85
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:05:03.232Z"
+}

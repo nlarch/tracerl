@@ -248,7 +248,8 @@ function parseWhatIfRows(rows: Array<Record<string, unknown>>): {
   protocolBreaches.sort((a, b) => {
     if (a.t_ms !== b.t_ms) return a.t_ms - b.t_ms;
     if (a.entity !== b.entity) return a.entity.localeCompare(b.entity);
-    return a.event_id.localeCompare(b.event_id);
+    if (a.event_id !== b.event_id) return a.event_id.localeCompare(b.event_id);
+    return a.critical_target.localeCompare(b.critical_target);
   });
 
   return {

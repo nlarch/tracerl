@@ -1,0 +1,123 @@
+{
+  "cache_key": "5a204e9c8d03ac945f5115d0e054054b18cfa16781b5d397df5507ab5d7a36a2",
+  "window_id": "038-w052",
+  "t_start_ms": 2340000,
+  "t_end_ms": 2400000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w052\",\n  \"t_start_ms\": 2340000,\n  \"t_end_ms\": 2400000,\n  \"caption\": \"The surgical team continues the postoperative phase. The primary and assistant surgeons have stepped away from the sterile field to remove their gowns and hoods. The scrub nurse remains at the instrument table, meticulously organizing, cleaning, and counting the surgical instruments, while the non-sterile circulator and anesthesiologist monitor and attend to the patient.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 2340000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The surgical team is in the postoperative phase.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2341500,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse touches the instrument table to organize instruments.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 2344000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The assistant surgeon exits the instrument table zone.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2348200,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse touches the instrument table while sorting surgical tools.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2355000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse touches the instrument table to clean up.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2363500,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse touches the instrument table to arrange trays.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2375000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse touches the instrument table to organize instruments.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2388000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse touches the instrument table to clean up.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2396500,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse touches the instrument table to arrange trays.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w052",
+    "t_start_ms": 2340000,
+    "t_end_ms": 2400000,
+    "caption": "The surgical team continues the postoperative phase. The primary and assistant surgeons have stepped away from the sterile field to remove their gowns and hoods. The scrub nurse remains at the instrument table, meticulously organizing, cleaning, and counting the surgical instruments, while the non-sterile circulator and anesthesiologist monitor and attend to the patient.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 2340000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "The surgical team is in the postoperative phase.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2341500,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse touches the instrument table to organize instruments.",
+        "confidence": 0.9
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 2344000,
+        "camera": "B",
+        "actor": "surgeon_assist",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "The assistant surgeon exits the instrument table zone.",
+        "confidence": 0.85
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2348200,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse touches the instrument table while sorting surgical tools.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2355000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse touches the instrument table to clean up.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2363500,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse touches the instrument table to arrange trays.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2375000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse touches the instrument table to organize instruments.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2388000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse touches the instrument table to clean up.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2396500,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse touches the instrument table to arrange trays.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:13:27.844Z"
+}

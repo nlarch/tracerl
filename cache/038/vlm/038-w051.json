@@ -1,0 +1,112 @@
+{
+  "cache_key": "2cbc369b4b1e2977e9ac7bf77ec85b08e573debd18b75bb424ee9a80f8fbffe6",
+  "window_id": "038-w051",
+  "t_start_ms": 2295000,
+  "t_end_ms": 2355000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w051\",\n  \"t_start_ms\": 2295000,\n  \"t_end_ms\": 2355000,\n  \"caption\": \"The surgical team continues the postoperative phase. The primary surgeon applies a sterile dressing to the patient's knee incision, while the assistant surgeon stands by. Meanwhile, the scrub nurse remains at the instrument table, organizing and cleaning the surgical instruments and trays. The non-sterile circulator assists around the operating table, and the anesthesiologist monitors the patient from the head of the bed.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 2295000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The postoperative phase is ongoing as the surgical procedure has concluded.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2296000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse contacts the instrument table while organizing surgical instruments.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2315000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The primary surgeon contacts the patient's knee site to apply a postoperative dressing.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 2318000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\",\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse places a plastic tray onto the instrument table.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 2322000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse picks up an instrument from the instrument table to clean and organize it.\",\n      \"confidence\": 0.8\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2335000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The primary surgeon continues securing the dressing on the patient's knee.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2342000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The non-sterile circulator assists near the patient's leg during the postoperative cleanup.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 2348000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The primary surgeon steps away from the operating table after completing the dressing.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w051",
+    "t_start_ms": 2295000,
+    "t_end_ms": 2355000,
+    "caption": "The surgical team continues the postoperative phase. The primary surgeon applies a sterile dressing to the patient's knee incision, while the assistant surgeon stands by. Meanwhile, the scrub nurse remains at the instrument table, organizing and cleaning the surgical instruments and trays. The non-sterile circulator assists around the operating table, and the anesthesiologist monitors the patient from the head of the bed.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 2295000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "The postoperative phase is ongoing as the surgical procedure has concluded.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2296000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse contacts the instrument table while organizing surgical instruments.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2315000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The primary surgeon contacts the patient's knee site to apply a postoperative dressing.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 2318000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray",
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse places a plastic tray onto the instrument table.",
+        "confidence": 0.85
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 2322000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse picks up an instrument from the instrument table to clean and organize it.",
+        "confidence": 0.8
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2335000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The primary surgeon continues securing the dressing on the patient's knee.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2342000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The non-sterile circulator assists near the patient's leg during the postoperative cleanup.",
+        "confidence": 0.85
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 2348000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "The primary surgeon steps away from the operating table after completing the dressing.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:13:30.871Z"
+}

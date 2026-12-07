@@ -1,0 +1,118 @@
+{
+  "cache_key": "91566613d394e91d45b383d951d091e198c848057c896bf6278c51211fc950c3",
+  "window_id": "038-w042",
+  "t_start_ms": 1890000,
+  "t_end_ms": 1950000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w042\",\n  \"t_start_ms\": 1890000,\n  \"t_end_ms\": 1950000,\n  \"caption\": \"The primary surgeon and assistant surgeon perform manual bone preparation and trial assessment at the patient site. The scrub nurse prepares manual instruments at the instrument table and hands a retractor to the primary surgeon. The non-sterile circulator remains near the Mako console in the non-sterile perimeter, occasionally adjusting the console screen.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1890000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Manual bone preparation and trial assessment phase is active at the patient site.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1891000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon performs manual assessment and bone preparation at the patient site.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1892000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon assists at the patient site, maintaining exposure.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1894000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"retractor\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up a retractor from the instrument table.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 1897000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"surgeon_main\", \"retractor\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Scrub nurse hands over the retractor to the primary surgeon at the sterile field boundary.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1899000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"retractor\", \"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon uses the retractor at the patient site.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1932000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator interacts with the Mako console screen in the non-sterile perimeter.\",\n      \"confidence\": 0.8\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1945000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\"retractor\", \"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon holds the retractor to maintain exposure at the patient site.\",\n      \"confidence\": 0.85\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w042",
+    "t_start_ms": 1890000,
+    "t_end_ms": 1950000,
+    "caption": "The primary surgeon and assistant surgeon perform manual bone preparation and trial assessment at the patient site. The scrub nurse prepares manual instruments at the instrument table and hands a retractor to the primary surgeon. The non-sterile circulator remains near the Mako console in the non-sterile perimeter, occasionally adjusting the console screen.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 1890000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Manual bone preparation and trial assessment phase is active at the patient site.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1891000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon performs manual assessment and bone preparation at the patient site.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1892000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon assists at the patient site, maintaining exposure.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1894000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up a retractor from the instrument table.",
+        "confidence": 0.85
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 1897000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "surgeon_main",
+          "retractor"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Scrub nurse hands over the retractor to the primary surgeon at the sterile field boundary.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1899000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "retractor",
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon uses the retractor at the patient site.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1932000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator interacts with the Mako console screen in the non-sterile perimeter.",
+        "confidence": 0.8
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1945000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "retractor",
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon holds the retractor to maintain exposure at the patient site.",
+        "confidence": 0.85
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:12:25.757Z"
+}

@@ -1,0 +1,169 @@
+{
+  "cache_key": "68e44452745c8518d34b1d6fe926e6a9a3256b86ca5a875e86452d7b6c299b09",
+  "window_id": "038-w061",
+  "t_start_ms": 2745000,
+  "t_end_ms": 2805000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w061\",\n  \"t_start_ms\": 2745000,\n  \"t_end_ms\": 2805000,\n  \"caption\": \"During the postoperative phase, the scrub nurse remains at the instrument table, meticulously organizing and sorting the surgical instruments. The circulator moves around the non-sterile perimeter of the operating room, assisting with cleanup and post-surgery tasks.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 2745000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The surgical team is in the postoperative phase, cleaning up and organizing the instrument table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2746000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse is organizing items on the instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 2748000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse picks up sterile packaging material from the instrument table.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 2761000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The circulator enters the instrument table zone to assist the scrub nurse with waste disposal.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 2763000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse hands over discarded packaging material to the circulator.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 2766000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The circulator exits the instrument table zone with the discarded material.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 2771000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The circulator returns to the instrument table zone.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 2773000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse hands over more packaging material to the circulator.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 2775000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The circulator exits the instrument table zone.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 2779000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The circulator approaches the instrument table again.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 2781000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse hands over the final pieces of waste to the circulator.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 2785000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse leaves the instrument table zone after clearing the table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 2797000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"The circulator walks across the non-sterile perimeter of the operating room.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 2801000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Another circulator enters the non-sterile perimeter near the cabinets.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w061",
+    "t_start_ms": 2745000,
+    "t_end_ms": 2805000,
+    "caption": "During the postoperative phase, the scrub nurse remains at the instrument table, meticulously organizing and sorting the surgical instruments. The circulator moves around the non-sterile perimeter of the operating room, assisting with cleanup and post-surgery tasks.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 2745000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "The surgical team is in the postoperative phase, cleaning up and organizing the instrument table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2746000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse is organizing items on the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 2748000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse picks up sterile packaging material from the instrument table.",
+        "confidence": 0.85
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 2761000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "The circulator enters the instrument table zone to assist the scrub nurse with waste disposal.",
+        "confidence": 0.9
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 2763000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse hands over discarded packaging material to the circulator.",
+        "confidence": 0.85
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 2766000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "The circulator exits the instrument table zone with the discarded material.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 2771000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "The circulator returns to the instrument table zone.",
+        "confidence": 0.9
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 2773000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse hands over more packaging material to the circulator.",
+        "confidence": 0.85
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 2775000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "The circulator exits the instrument table zone.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 2779000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "The circulator approaches the instrument table again.",
+        "confidence": 0.9
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 2781000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse hands over the final pieces of waste to the circulator.",
+        "confidence": 0.85
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 2785000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse leaves the instrument table zone after clearing the table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 2797000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "The circulator walks across the non-sterile perimeter of the operating room.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 2801000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "Another circulator enters the non-sterile perimeter near the cabinets.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:14:16.394Z"
+}

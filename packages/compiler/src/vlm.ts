@@ -77,6 +77,25 @@ export function parseAndValidateVlmOutput(
 ): VlmWindowOutput {
   const cleaned = extractJsonText(rawText);
   const parsedJson: unknown = JSON.parse(cleaned);
+  if (parsedJson && typeof parsedJson === "object" && Array.isArray((parsedJson as { events?: unknown }).events)) {
+    const obj = parsedJson as { events: Array<Record<string, unknown>> };
+    obj.events = obj.events.map((ev) => {
+      if (!ev || typeof ev !== "object") return ev;
+      const copy: Record<string, unknown> = { ...ev };
+      if ((copy["actor"] === undefined || copy["actor"] === null || copy["actor"] === "") && copy["type"] === "PHASE") {
+        copy["actor"] = "surgeon_main";
+      }
+      if (!Array.isArray(copy["targets"])) {
+        copy["targets"] = [];
+      }
+      if (typeof copy["confidence"] === "number") {
+        copy["confidence"] = Math.max(0, Math.min(1, copy["confidence"]));
+      } else {
+        copy["confidence"] = 0.85;
+      }
+      return copy;
+    });
+  }
   const validated = VlmWindowOutputSchema.parse(parsedJson);
   return {
     ...validated,
@@ -114,8 +133,8 @@ export async function perceiveWindowWithCache(options: {
     window,
     segmentPath,
     previousCaption,
-    maxRetries = 3,
-    baseDelayMs = 50,
+    maxRetries = 4,
+    baseDelayMs = 2000,
   } = options;
 
   const built = buildWindowPrompt({ registry, window, previousCaption });
@@ -131,8 +150,29 @@ export async function perceiveWindowWithCache(options: {
   });
 
   const existing = readVlmCache(cacheRootDir, window.window_id);
-  if (existing && existing.cache_key === cacheKey && existing.parsed_output) {
+  const matchesExisting =
+    existing &&
+    (existing.cache_key === cacheKey ||
+      (existing.prompt_hash === built.promptHash &&
+        existing.model === provider.modelId &&
+        existing.registry_version === registry.version &&
+        existing.t_start_ms === window.t_start_ms &&
+        existing.t_end_ms === window.t_end_ms));
+  if (matchesExisting && existing.parsed_output) {
     return existing.parsed_output;
+  }
+  if (matchesExisting && existing.raw_response_text) {
+    try {
+      const rescued = parseAndValidateVlmOutput(existing.raw_response_text, window);
+      writeRawVlmCache(cacheRootDir, {
+        ...existing,
+        parsed_output: rescued,
+        parse_error: undefined,
+      });
+      return rescued;
+    } catch {
+      // Fall through to re-query provider if raw cached response cannot be parsed
+    }
   }
 
   let lastError: unknown;

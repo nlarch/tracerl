@@ -1,0 +1,109 @@
+{
+  "cache_key": "50b8f24e98ebac9d0f7b8b82f18e3f1be32eab3e616093fd8050a7f78f9c653a",
+  "window_id": "038-w000",
+  "t_start_ms": 0,
+  "t_end_ms": 60000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w000\",\n  \"t_start_ms\": 0,\n  \"t_end_ms\": 60000,\n  \"caption\": \"During the pre-operative setup phase, the scrub nurse is positioned at the instrument table, organizing and preparing surgical instruments. A non-sterile circulator moves around the non-sterile perimeter of the operating room.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 0,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Pre-operative setup phase is active as the scrub nurse prepares the sterile instrument table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse is organizing surgical instruments on the sterile instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 5000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator enters the non-sterile perimeter of the operating room.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 14000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse continues sorting and preparing instruments on the instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 26000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse arranges sterile items on the instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 39000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handles sterile instruments on the instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 52000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse finalizes the arrangement of instruments on the instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 58000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator exits the non-sterile perimeter area.\",\n      \"confidence\": 0.8\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w000",
+    "t_start_ms": 0,
+    "t_end_ms": 60000,
+    "caption": "During the pre-operative setup phase, the scrub nurse is positioned at the instrument table, organizing and preparing surgical instruments. A non-sterile circulator moves around the non-sterile perimeter of the operating room.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 0,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "Pre-operative setup phase is active as the scrub nurse prepares the sterile instrument table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse is organizing surgical instruments on the sterile instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 5000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator enters the non-sterile perimeter of the operating room.",
+        "confidence": 0.85
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 14000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse continues sorting and preparing instruments on the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 26000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse arranges sterile items on the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 39000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handles sterile instruments on the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 52000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse finalizes the arrangement of instruments on the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 58000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator exits the non-sterile perimeter area.",
+        "confidence": 0.8
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:04:34.806Z"
+}

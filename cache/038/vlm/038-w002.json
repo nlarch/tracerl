@@ -1,0 +1,73 @@
+{
+  "cache_key": "a965945679f5ea8cd0e323942ad5ad9cfa6be37c7b6d7f512ff06614de582549",
+  "window_id": "038-w002",
+  "t_start_ms": 90000,
+  "t_end_ms": 150000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w002\",\n  \"t_start_ms\": 90000,\n  \"t_end_ms\": 150000,\n  \"caption\": \"During this preparation phase, the non-sterile circulating staff are seen moving around the operating room. A circulator is observed unfolding and applying the sterile clear plastic drape over the Stryker Mako robotic arm to prepare it for the sterile field.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 90000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Preparation and draping phase is underway.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 91000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator walks across the room in the non-sterile perimeter.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 120000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Circulator begins draping the Mako robotic arm with a sterile clear plastic cover.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 125000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Circulator adjusts the sterile drape over the robotic arm.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 141000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Another circulator enters the view near the instrument table zone.\",\n      \"confidence\": 0.85\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w002",
+    "t_start_ms": 90000,
+    "t_end_ms": 150000,
+    "caption": "During this preparation phase, the non-sterile circulating staff are seen moving around the operating room. A circulator is observed unfolding and applying the sterile clear plastic drape over the Stryker Mako robotic arm to prepare it for the sterile field.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 90000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "Preparation and draping phase is underway.",
+        "confidence": 0.95
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 91000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator walks across the room in the non-sterile perimeter.",
+        "confidence": 0.9
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 120000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Circulator begins draping the Mako robotic arm with a sterile clear plastic cover.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 125000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Circulator adjusts the sterile drape over the robotic arm.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 141000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "Another circulator enters the view near the instrument table zone.",
+        "confidence": 0.85
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:04:27.245Z"
+}

@@ -1,0 +1,20 @@
+{
+  "cartridge_id": "038",
+  "video_file": "mmor_chirurgie_038_temps_reel_47min.mp4",
+  "video_sha256": "b7fe4d14a1aa2f3359b80bd9849f448109af9559fcc4c7de477e9ab4dbd5ba23",
+  "video_size_bytes": 277596672,
+  "duration_ms": 2833000,
+  "graph_sha256": "507e04a1950ddf4e671ab1fd47cc50e0823587c0c3f8886b2a2b8b4ce7ef6aed",
+  "seed_size_bytes": 847362,
+  "rl_size_bytes": 12029952,
+  "compression_ratio": 23.08,
+  "counts": {
+    "entities": 16,
+    "zones": 4,
+    "windows": 63,
+    "events": 519,
+    "contacts": 411,
+    "corrections": 25
+  },
+  "compiled_at": "2026-12-07T23:14:16.396Z"
+}

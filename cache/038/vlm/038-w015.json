@@ -1,0 +1,113 @@
+{
+  "cache_key": "e8770131da6b15fb181583c7be1a65e39387e5cda5e3544796b1637894f34661",
+  "window_id": "038-w015",
+  "t_start_ms": 675000,
+  "t_end_ms": 735000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w015\",\n  \"t_start_ms\": 675000,\n  \"t_end_ms\": 735000,\n  \"caption\": \"The sterile scrub nurse assists the main surgeon with sterile regloving at the instrument table. A non-sterile circulating nurse then presents a sterile drape pack to the scrub nurse, who unfolds it to continue draping. Meanwhile, the assistant surgeon enters the sterile field and is assisted with sterile gowning and hood placement.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 675000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The surgical phase is preparation and draping.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 681000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse organizes instruments on the sterile instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"REGLOVE\",\n      \"t_ms\": 691000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"scrub_nurse\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse assists the main surgeon with putting on a sterile glove.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"REGLOVE\",\n      \"t_ms\": 695000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"scrub_nurse\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse assists the main surgeon with putting on the second sterile glove.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 710000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"scrub_nurse\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The non-sterile circulating nurse presents a sterile drape pack to the sterile scrub nurse.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 711000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse extracts the sterile drape from the packaging held by the circulator.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 716000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse unfolds a sterile drape to prepare for further robotic arm draping.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"REGOWN\",\n      \"t_ms\": 720000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"scrub_nurse\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse assists the assistant surgeon with sterile gowning and hood placement.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w015",
+    "t_start_ms": 675000,
+    "t_end_ms": 735000,
+    "caption": "The sterile scrub nurse assists the main surgeon with sterile regloving at the instrument table. A non-sterile circulating nurse then presents a sterile drape pack to the scrub nurse, who unfolds it to continue draping. Meanwhile, the assistant surgeon enters the sterile field and is assisted with sterile gowning and hood placement.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 675000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "The surgical phase is preparation and draping.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 681000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse organizes instruments on the sterile instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "REGLOVE",
+        "t_ms": 691000,
+        "camera": "B",
+        "actor": "surgeon_main",
+        "targets": [
+          "scrub_nurse"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse assists the main surgeon with putting on a sterile glove.",
+        "confidence": 0.95
+      },
+      {
+        "type": "REGLOVE",
+        "t_ms": 695000,
+        "camera": "B",
+        "actor": "surgeon_main",
+        "targets": [
+          "scrub_nurse"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse assists the main surgeon with putting on the second sterile glove.",
+        "confidence": 0.95
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 710000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [
+          "scrub_nurse"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The non-sterile circulating nurse presents a sterile drape pack to the sterile scrub nurse.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 711000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse extracts the sterile drape from the packaging held by the circulator.",
+        "confidence": 0.9
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 716000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse unfolds a sterile drape to prepare for further robotic arm draping.",
+        "confidence": 0.85
+      },
+      {
+        "type": "REGOWN",
+        "t_ms": 720000,
+        "camera": "B",
+        "actor": "surgeon_assist",
+        "targets": [
+          "scrub_nurse"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse assists the assistant surgeon with sterile gowning and hood placement.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:05:16.374Z"
+}

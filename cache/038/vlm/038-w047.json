@@ -1,0 +1,141 @@
+{
+  "cache_key": "b2affc5a7b64a6d0e23a30b142cc8a679b822c2cc5b16ddaf45cd9f7a0587c6e",
+  "window_id": "038-w047",
+  "t_start_ms": 2115000,
+  "t_end_ms": 2175000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w047\",\n  \"t_start_ms\": 2115000,\n  \"t_end_ms\": 2175000,\n  \"caption\": \"The assistant surgeon continues manual bone preparation at the patient site while the primary surgeon assists. The primary surgeon then transitions to the instrument table zone, where the scrub nurse hands over a retractor. After receiving the instrument, the primary surgeon returns to the sterile field to continue assisting at the patient site.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 2115000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical phase: bone_preparation\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2115000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"surgeon_assist is in continuous contact with the patient_site, performing manual bone preparation\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 2124000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"surgeon_main enters the sterile_field_zone to assist at the patient site\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2127000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"surgeon_main contacts the patient_site to assist the assistant surgeon\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 2161000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"surgeon_main exits the sterile_field_zone, moving towards the instrument table\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 2163000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_main\",\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"surgeon_main enters the instrument_table_zone\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 2164000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"retractor\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"scrub_nurse picks up a retractor from the instrument_table\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 2166000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"surgeon_main\",\n        \"retractor\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"scrub_nurse hands over the retractor to surgeon_main\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 2169000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"surgeon_main exits the instrument_table_zone with the retractor\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 2171000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"surgeon_main returns to the sterile_field_zone\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2173000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\",\n        \"retractor\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"surgeon_main contacts the patient_site with the retractor to assist in the procedure\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w047",
+    "t_start_ms": 2115000,
+    "t_end_ms": 2175000,
+    "caption": "The assistant surgeon continues manual bone preparation at the patient site while the primary surgeon assists. The primary surgeon then transitions to the instrument table zone, where the scrub nurse hands over a retractor. After receiving the instrument, the primary surgeon returns to the sterile field to continue assisting at the patient site.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 2115000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Surgical phase: bone_preparation",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2115000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "surgeon_assist is in continuous contact with the patient_site, performing manual bone preparation",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 2124000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "surgeon_main enters the sterile_field_zone to assist at the patient site",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2127000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "surgeon_main contacts the patient_site to assist the assistant surgeon",
+        "confidence": 0.9
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 2161000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "surgeon_main exits the sterile_field_zone, moving towards the instrument table",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 2163000,
+        "camera": "B",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "surgeon_main enters the instrument_table_zone",
+        "confidence": 0.9
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 2164000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "scrub_nurse picks up a retractor from the instrument_table",
+        "confidence": 0.85
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 2166000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "surgeon_main",
+          "retractor"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "scrub_nurse hands over the retractor to surgeon_main",
+        "confidence": 0.9
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 2169000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "surgeon_main exits the instrument_table_zone with the retractor",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 2171000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "surgeon_main returns to the sterile_field_zone",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2173000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site",
+          "retractor"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "surgeon_main contacts the patient_site with the retractor to assist in the procedure",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:12:50.896Z"
+}

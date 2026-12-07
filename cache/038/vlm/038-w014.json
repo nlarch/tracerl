@@ -1,0 +1,125 @@
+{
+  "cache_key": "7eb249203937e21e0cae75124791680c33594b543655a2c21e32bf9cf27d8194",
+  "window_id": "038-w014",
+  "t_start_ms": 630000,
+  "t_end_ms": 690000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w014\",\n  \"t_start_ms\": 630000,\n  \"t_end_ms\": 690000,\n  \"caption\": \"The sterile scrub nurse assists the main surgeon with sterile gowning and gloving at the instrument table. The assistant surgeon remains stationed at the draped patient operating table, while the non-sterile circulating nurse assists with securing the main surgeon's gown from behind.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 630000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Surgical phase: Preparation and gowning\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 634000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The assistant surgeon maintains contact with the draped patient operating table\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 639000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse picks up a sterile gown from the instrument table\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 640000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"surgeon_main\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse hands the sterile gown to the main surgeon\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"REGOWN\",\n      \"t_ms\": 641000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"surgeon_main\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The main surgeon begins donning the sterile gown\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"REGOWN\",\n      \"t_ms\": 648000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"surgeon_main\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse assists the main surgeon with adjusting the sterile gown\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"REGLOVE\",\n      \"t_ms\": 651000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"surgeon_main\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The main surgeon dons sterile gloves with assistance from the scrub nurse\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 655000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"surgeon_main\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"The non-sterile circulating nurse secures the back of the main surgeon's gown\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 678000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse organizes instruments on the sterile instrument table\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w014",
+    "t_start_ms": 630000,
+    "t_end_ms": 690000,
+    "caption": "The sterile scrub nurse assists the main surgeon with sterile gowning and gloving at the instrument table. The assistant surgeon remains stationed at the draped patient operating table, while the non-sterile circulating nurse assists with securing the main surgeon's gown from behind.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 630000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "Surgical phase: Preparation and gowning",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 634000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The assistant surgeon maintains contact with the draped patient operating table",
+        "confidence": 0.9
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 639000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse picks up a sterile gown from the instrument table",
+        "confidence": 0.95
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 640000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "surgeon_main"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse hands the sterile gown to the main surgeon",
+        "confidence": 0.95
+      },
+      {
+        "type": "REGOWN",
+        "t_ms": 641000,
+        "camera": "B",
+        "actor": "surgeon_main",
+        "targets": [
+          "surgeon_main"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The main surgeon begins donning the sterile gown",
+        "confidence": 0.95
+      },
+      {
+        "type": "REGOWN",
+        "t_ms": 648000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "surgeon_main"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse assists the main surgeon with adjusting the sterile gown",
+        "confidence": 0.9
+      },
+      {
+        "type": "REGLOVE",
+        "t_ms": 651000,
+        "camera": "B",
+        "actor": "surgeon_main",
+        "targets": [
+          "surgeon_main"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The main surgeon dons sterile gloves with assistance from the scrub nurse",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 655000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [
+          "surgeon_main"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "The non-sterile circulating nurse secures the back of the main surgeon's gown",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 678000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse organizes instruments on the sterile instrument table",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:05:28.392Z"
+}

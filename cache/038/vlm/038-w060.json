@@ -1,0 +1,137 @@
+{
+  "cache_key": "36393f1292c7c701247c32c316775ce15b16ba3ae88c87bedce6c3a097095d7c",
+  "window_id": "038-w060",
+  "t_start_ms": 2700000,
+  "t_end_ms": 2760000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w060\",\n  \"t_start_ms\": 2700000,\n  \"t_end_ms\": 2760000,\n  \"caption\": \"During the postoperative phase, the scrub nurse remains at the instrument table, meticulously organizing and sorting the surgical instruments. The circulator moves around the non-sterile perimeter of the operating room, assisting with cleanup and post-surgery tasks.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 2700000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical phase: postoperative\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2701000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse stands at the instrument table, organizing the surgical instruments.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 2715000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"saw_handpiece\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse picks up the saw handpiece from the instrument table.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 2717000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"saw_handpiece\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse places the saw handpiece into the instrument basket.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 2723000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"drill\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse picks up the surgical drill from the instrument table.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 2725000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"drill\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse places the surgical drill into the instrument basket.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 2733000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"retractor\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse picks up a retractor from the instrument table.\",\n      \"confidence\": 0.8\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 2735000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"retractor\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse places the retractor into the instrument basket.\",\n      \"confidence\": 0.8\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 2744000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The circulator opens a sterile package, handing over the sterile contents to the scrub nurse.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 2748000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse places the newly received sterile item onto the instrument table.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w060",
+    "t_start_ms": 2700000,
+    "t_end_ms": 2760000,
+    "caption": "During the postoperative phase, the scrub nurse remains at the instrument table, meticulously organizing and sorting the surgical instruments. The circulator moves around the non-sterile perimeter of the operating room, assisting with cleanup and post-surgery tasks.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 2700000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Surgical phase: postoperative",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2701000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse stands at the instrument table, organizing the surgical instruments.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 2715000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "saw_handpiece"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse picks up the saw handpiece from the instrument table.",
+        "confidence": 0.85
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 2717000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "saw_handpiece"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse places the saw handpiece into the instrument basket.",
+        "confidence": 0.85
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 2723000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "drill"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse picks up the surgical drill from the instrument table.",
+        "confidence": 0.85
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 2725000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "drill"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse places the surgical drill into the instrument basket.",
+        "confidence": 0.85
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 2733000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse picks up a retractor from the instrument table.",
+        "confidence": 0.8
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 2735000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse places the retractor into the instrument basket.",
+        "confidence": 0.8
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 2744000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The circulator opens a sterile package, handing over the sterile contents to the scrub nurse.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 2748000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse places the newly received sterile item onto the instrument table.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:14:12.040Z"
+}
