@@ -3,6 +3,8 @@ import { useApp } from "./store/appStore";
 import { MetricsBar } from "./components/MetricsBar";
 import { Headline } from "./components/Headline";
 import { Footer } from "./components/Footer";
+import { SwimlaneView } from "./components/SwimlaneView";
+import { ProvenancePanel } from "./components/ProvenancePanel";
 
 export function App() {
   const { status, error, init, cartridge } = useApp();
@@ -44,7 +46,15 @@ export function App() {
             <b>Could not load the cartridge.</b> {error}
           </div>
         )}
-        {cartridge && <Headline />}
+        {cartridge && (
+          <>
+            <Headline />
+            <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
+              <SwimlaneView />
+              <ProvenancePanel />
+            </div>
+          </>
+        )}
       </main>
       <Footer />
     </div>
