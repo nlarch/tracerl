@@ -1,0 +1,104 @@
+{
+  "cache_key": "8d9a3d9cf99652357e75bd21efa9276c3c0c896741678082eaea90b0f80a1dfa",
+  "window_id": "007-w031",
+  "t_start_ms": 1395000,
+  "t_end_ms": 1455000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w031\",\n  \"t_start_ms\": 1395000,\n  \"t_end_ms\": 1455000,\n  \"caption\": \"The scrub nurse organizes instruments on the Mayo stand and instrument table while surgical staff prepare the patient and sterile field.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1395000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\",\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Preparation and instrument organization phase on back table and Mayo stand\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1403000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizing instruments on the Mayo stand\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1418000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"drill\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon inspecting or handling surgical drill near instrument table\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 1423000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeons adjust sterile surgical drapes around the patient operating site\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 1433000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulating nurse places additional sterile drapes or items near the sterile perimeter\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1445000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizing tools on the main instrument table\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1452000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon positions patient's leg for upcoming surgical steps\",\n      \"confidence\": 0.91\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w031",
+    "t_start_ms": 1395000,
+    "t_end_ms": 1455000,
+    "caption": "The scrub nurse organizes instruments on the Mayo stand and instrument table while surgical staff prepare the patient and sterile field.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 1395000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table",
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Preparation and instrument organization phase on back table and Mayo stand",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1403000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizing instruments on the Mayo stand",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1418000,
+        "camera": "B",
+        "actor": "surgeon_assist",
+        "targets": [
+          "drill"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon inspecting or handling surgical drill near instrument table",
+        "confidence": 0.88
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 1423000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeons adjust sterile surgical drapes around the patient operating site",
+        "confidence": 0.92
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 1433000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulating nurse places additional sterile drapes or items near the sterile perimeter",
+        "confidence": 0.85
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1445000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizing tools on the main instrument table",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1452000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon positions patient's leg for upcoming surgical steps",
+        "confidence": 0.91
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:33.396Z"
+}

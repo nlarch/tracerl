@@ -1,0 +1,69 @@
+{
+  "cache_key": "7bc3e40253de559f27e75342a19b6ced3be029291342ae83645c67545b8c90e8",
+  "window_id": "008-w000",
+  "t_start_ms": 0,
+  "t_end_ms": 60000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w000\",\n  \"t_start_ms\": 0,\n  \"t_end_ms\": 60000,\n  \"caption\": \"Initial setup phase: Operating room preparation, staff moving around the room, patient site and Mayo stand draped, Mako robot positioned in the bay.\",\n  \"events\": [\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 0,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"patient_site\",\n        \"mayo_stand\",\n        \"instrument_table\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Patient operating site and instrument tables are pre-draped with sterile surgical drapes at the start of the procedure.\",\n      \"confidence\": 0.99\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 6000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"non_sterile_perimeter\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulating staff member walks across the non-sterile perimeter.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 31000,\n      \"camera\": \"A\",\n      \"actor\": \"anesthesiologist\",\n      \"targets\": [\n        \"non_sterile_perimeter\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Anesthesiologist adjusts equipment at the anesthesia workstation.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 52000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Staff member interacts with the Mako robotic arm base during setup.\",\n      \"confidence\": 0.94\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w000",
+    "t_start_ms": 0,
+    "t_end_ms": 60000,
+    "caption": "Initial setup phase: Operating room preparation, staff moving around the room, patient site and Mayo stand draped, Mako robot positioned in the bay.",
+    "events": [
+      {
+        "type": "DRAPE",
+        "t_ms": 0,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "patient_site",
+          "mayo_stand",
+          "instrument_table"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Patient operating site and instrument tables are pre-draped with sterile surgical drapes at the start of the procedure.",
+        "confidence": 0.99
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 6000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "non_sterile_perimeter"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulating staff member walks across the non-sterile perimeter.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 31000,
+        "camera": "A",
+        "actor": "anesthesiologist",
+        "targets": [
+          "non_sterile_perimeter"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Anesthesiologist adjusts equipment at the anesthesia workstation.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 52000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Staff member interacts with the Mako robotic arm base during setup.",
+        "confidence": 0.94
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:14.791Z"
+}

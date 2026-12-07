@@ -1,0 +1,115 @@
+{
+  "cache_key": "62ac1dbb6cda365901d8fc6e189cbd2410bd14b514917af4fa4d7c7e9ccb1491",
+  "window_id": "007-w030",
+  "t_start_ms": 1350000,
+  "t_end_ms": 1410000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w030\",\n  \"t_start_ms\": 1350000,\n  \"t_end_ms\": 1410000,\n  \"caption\": \"Scrub nurse organizes and counts instruments on the Mayo stand and instrument table while surgical staff continue preparation around the operating room.\",\n  \"events\": [\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1350030,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up surgical items from instrument table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 1352500,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places instruments onto the Mayo stand.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1355000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes instruments on the Mayo stand.\",\n      \"confidence\": 0.96\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1362000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up components from instrument table.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1370000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse adjusts sterile setup on Mayo stand.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 1380000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places surgical tool back onto Mayo stand.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1395000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handles instruments on back table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1350000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Surgical preparation and instrument organization phase.\",\n      \"confidence\": 0.97\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w030",
+    "t_start_ms": 1350000,
+    "t_end_ms": 1410000,
+    "caption": "Scrub nurse organizes and counts instruments on the Mayo stand and instrument table while surgical staff continue preparation around the operating room.",
+    "events": [
+      {
+        "type": "PICKUP",
+        "t_ms": 1350030,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up surgical items from instrument table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 1352500,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places instruments onto the Mayo stand.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1355000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes instruments on the Mayo stand.",
+        "confidence": 0.96
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1362000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up components from instrument table.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1370000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse adjusts sterile setup on Mayo stand.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 1380000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places surgical tool back onto Mayo stand.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1395000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handles instruments on back table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PHASE",
+        "t_ms": 1350000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Surgical preparation and instrument organization phase.",
+        "confidence": 0.97
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:33.664Z"
+}

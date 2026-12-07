@@ -1,0 +1,55 @@
+{
+  "cache_key": "3fd5f9e9cc1c7d36b34a2711f3b12dd412b76cf3fba6ae980db23c4ba139a415",
+  "window_id": "008-w016",
+  "t_start_ms": 720000,
+  "t_end_ms": 780000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w016\",\n  \"t_start_ms\": 720000,\n  \"t_end_ms\": 780000,\n  \"caption\": \"The scrub nurse continues unwrapping and organizing sterile drapes and instruments at the back table, while the surgeon and assistant sterile-drape the Mako robotic arm and patient site.\",\n  \"events\": [\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 724000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon and assistant apply sterile plastic drape over the Mako robot arm.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 745000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Continuing to pull and secure the sterile plastic drape over the Mako robotic arm components.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 756000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon adjusts and fastens the sterile plastic cover around the Mako robot.\",\n      \"confidence\": 0.93\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w016",
+    "t_start_ms": 720000,
+    "t_end_ms": 780000,
+    "caption": "The scrub nurse continues unwrapping and organizing sterile drapes and instruments at the back table, while the surgeon and assistant sterile-drape the Mako robotic arm and patient site.",
+    "events": [
+      {
+        "type": "DRAPE",
+        "t_ms": 724000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon and assistant apply sterile plastic drape over the Mako robot arm.",
+        "confidence": 0.95
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 745000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Continuing to pull and secure the sterile plastic drape over the Mako robotic arm components.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 756000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon adjusts and fastens the sterile plastic cover around the Mako robot.",
+        "confidence": 0.93
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:35.753Z"
+}

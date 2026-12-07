@@ -1,0 +1,91 @@
+{
+  "cache_key": "69c6690e9e3de1ffffeeee0afdb9421b76edf2844f28dd7a3fb494d8e358de24",
+  "window_id": "007-w018",
+  "t_start_ms": 810000,
+  "t_end_ms": 870000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w018\",\n  \"t_start_ms\": 810000,\n  \"t_end_ms\": 870000,\n  \"caption\": \"Scrub nurse organizes and prepares surgical instruments on the instrument table and Mayo stand while primary surgeon reviews equipment setup.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 810000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Instrument table preparation and organization phase.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 815000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up surgical component from the instrument table.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 825000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places instrument down on the instrument table.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 835000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes items on the Mayo stand.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 845000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"retractor\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up retractor from instrument table.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 855000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"retractor\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places retractor onto the Mayo stand.\",\n      \"confidence\": 0.89\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w018",
+    "t_start_ms": 810000,
+    "t_end_ms": 870000,
+    "caption": "Scrub nurse organizes and prepares surgical instruments on the instrument table and Mayo stand while primary surgeon reviews equipment setup.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 810000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Instrument table preparation and organization phase.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 815000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up surgical component from the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 825000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places instrument down on the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 835000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes items on the Mayo stand.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 845000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up retractor from instrument table.",
+        "confidence": 0.88
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 855000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places retractor onto the Mayo stand.",
+        "confidence": 0.89
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:15.684Z"
+}

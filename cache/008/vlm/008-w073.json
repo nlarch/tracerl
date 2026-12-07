@@ -1,0 +1,139 @@
+{
+  "cache_key": "49ab91b39958825183b6c0873296249e8783c2ecc472779ab246eedf8bf61ced",
+  "window_id": "008-w073",
+  "t_start_ms": 3285000,
+  "t_end_ms": 3345000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w073\",\n  \"t_start_ms\": 3285000,\n  \"t_end_ms\": 3345000,\n  \"caption\": \"The surgical team performs procedures at the operating table while the scrub nurse attends to instruments at the back table and Mayo stand, and the circulator moves about the room perimeter.\",\n  \"events\": [\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3285200,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizing instruments on the instrument table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3287500,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picking up instruments from the back table.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3292100,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon attending to the patient site.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 3297800,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse placing instruments back on the mayo stand/instrument table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3302000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"non_sterile_perimeter\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator moving around the non-sterile room perimeter.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3308400,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handling orthopedic tray components.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3315600,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon working at the patient operating table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 3324100,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse placing instrument on the back table.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3332000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"non_sterile_perimeter\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator handling equipment in the outer perimeter.\",\n      \"confidence\": 0.89\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3340500,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse interacting with the Mayo stand instruments.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w073",
+    "t_start_ms": 3285000,
+    "t_end_ms": 3345000,
+    "caption": "The surgical team performs procedures at the operating table while the scrub nurse attends to instruments at the back table and Mayo stand, and the circulator moves about the room perimeter.",
+    "events": [
+      {
+        "type": "CONTACT",
+        "t_ms": 3285200,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizing instruments on the instrument table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3287500,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picking up instruments from the back table.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3292100,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon attending to the patient site.",
+        "confidence": 0.91
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 3297800,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse placing instruments back on the mayo stand/instrument table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3302000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "non_sterile_perimeter"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator moving around the non-sterile room perimeter.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3308400,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handling orthopedic tray components.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3315600,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon working at the patient operating table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 3324100,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse placing instrument on the back table.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3332000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "non_sterile_perimeter"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator handling equipment in the outer perimeter.",
+        "confidence": 0.89
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3340500,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse interacting with the Mayo stand instruments.",
+        "confidence": 0.95
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:22:54.335Z"
+}

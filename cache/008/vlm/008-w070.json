@@ -1,0 +1,67 @@
+{
+  "cache_key": "73d41553c6c61ff1baaf9d73b5c645857d748aa7f5b14f60812db0d9ddaf7f35",
+  "window_id": "008-w070",
+  "t_start_ms": 3150000,
+  "t_end_ms": 3210000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w070\",\n  \"t_start_ms\": 3150000,\n  \"t_end_ms\": 3210000,\n  \"caption\": \"The surgical team performs knee arthroplasty around the operating table while the scrub nurse manages instruments at the back instrument table.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 3150000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical team continues knee arthroplasty procedure.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3156200,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up instrument from back table.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3171400,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main interacts with patient site at the operating table.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3190100,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handles instruments on the instrument table.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w070",
+    "t_start_ms": 3150000,
+    "t_end_ms": 3210000,
+    "caption": "The surgical team performs knee arthroplasty around the operating table while the scrub nurse manages instruments at the back instrument table.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 3150000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical team continues knee arthroplasty procedure.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3156200,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up instrument from back table.",
+        "confidence": 0.91
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3171400,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main interacts with patient site at the operating table.",
+        "confidence": 0.93
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3190100,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handles instruments on the instrument table.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:22:49.084Z"
+}

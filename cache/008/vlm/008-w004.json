@@ -1,0 +1,103 @@
+{
+  "cache_key": "2b8614d821c338302bd95b0ff9302ab3b9600974b3357f539048ffd1cee8bedd",
+  "window_id": "008-w004",
+  "t_start_ms": 180000,
+  "t_end_ms": 240000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w004\",\n  \"t_start_ms\": 180000,\n  \"t_end_ms\": 240000,\n  \"caption\": \"The surgical team continues preparations between 180000 ms and 240000 ms, with the surgeon positioning the Mako robot arm, the scrub nurse organizing the Mayo stand and instrument table, and final sterile draping adjustments.\",\n  \"events\": [\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 180000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Patient site and surgical drapes are maintained in sterile position.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 183000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Surgeon assistant continues sterile draping of the Mako robot arm.\",\n      \"confidence\": 0.96\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 193000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse adjusts sterile instruments on the Mayo stand.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 200000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Surgeon assistant positions the Mako robot arm console.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 210000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes tools on Mayo stand.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 222000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main inspects operating table drapes.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 238000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up instrument tray from Mayo stand.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w004",
+    "t_start_ms": 180000,
+    "t_end_ms": 240000,
+    "caption": "The surgical team continues preparations between 180000 ms and 240000 ms, with the surgeon positioning the Mako robot arm, the scrub nurse organizing the Mayo stand and instrument table, and final sterile draping adjustments.",
+    "events": [
+      {
+        "type": "DRAPE",
+        "t_ms": 180000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Patient site and surgical drapes are maintained in sterile position.",
+        "confidence": 0.95
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 183000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Surgeon assistant continues sterile draping of the Mako robot arm.",
+        "confidence": 0.96
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 193000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse adjusts sterile instruments on the Mayo stand.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 200000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Surgeon assistant positions the Mako robot arm console.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 210000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes tools on Mayo stand.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 222000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main inspects operating table drapes.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 238000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up instrument tray from Mayo stand.",
+        "confidence": 0.95
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:19.337Z"
+}

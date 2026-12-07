@@ -1,0 +1,106 @@
+{
+  "cache_key": "b6b1b584ffbede18db8d9f4f4fc94bd21b0d1be2e67409fc376417f52dbbfdc5",
+  "window_id": "007-w014",
+  "t_start_ms": 630000,
+  "t_end_ms": 690000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w014\",\n  \"t_start_ms\": 630000,\n  \"t_end_ms\": 690000,\n  \"caption\": \"Scrub nurse organizes surgical instruments on the instrument table and Mayo stand while primary surgeon and circulating staff monitor preparation and equipment setup in the operating room.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 630000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"instrument_table\",\n        \"mayo_stand\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Pre-incision setup and instrument organization phase.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 632000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator handles and positions an implant tray near the supply area.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 634000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator places the implant tray down on the unsterile table cart.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 642000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\",\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes and arranges instruments on the Mayo stand.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 651000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator picks up another instrument/implant tray from the lower shelf.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 657000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator places the tray back down onto the shelf.\",\n      \"confidence\": 0.89\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 665000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\",\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse sorts components on the instrument table.\",\n      \"confidence\": 0.93\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w014",
+    "t_start_ms": 630000,
+    "t_end_ms": 690000,
+    "caption": "Scrub nurse organizes surgical instruments on the instrument table and Mayo stand while primary surgeon and circulating staff monitor preparation and equipment setup in the operating room.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 630000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "instrument_table",
+          "mayo_stand"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Pre-incision setup and instrument organization phase.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 632000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator handles and positions an implant tray near the supply area.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 634000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator places the implant tray down on the unsterile table cart.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 642000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand",
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes and arranges instruments on the Mayo stand.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 651000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator picks up another instrument/implant tray from the lower shelf.",
+        "confidence": 0.88
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 657000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator places the tray back down onto the shelf.",
+        "confidence": 0.89
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 665000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray",
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse sorts components on the instrument table.",
+        "confidence": 0.93
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:08.253Z"
+}

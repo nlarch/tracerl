@@ -1,0 +1,79 @@
+{
+  "cache_key": "d79da64f86e9cf5b64140200e83af2789ab3204d1bb4bc360922aca16e4039fe",
+  "window_id": "007-w063",
+  "t_start_ms": 2835000,
+  "t_end_ms": 2895000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w063\",\n  \"t_start_ms\": 2835000,\n  \"t_end_ms\": 2895000,\n  \"caption\": \"The scrub nurse organizes and picks up instruments from the instrument table, while surgeons operate around the patient site and Mako robot.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 2835000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical procedure ongoing at the patient site with robotic assistance.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 2838000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up surgical instruments from the instrument table.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2845000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main interacts with the patient site during operation.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 2853000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places instruments back on the instrument table.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 2877000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up another tool from the instrument table.\",\n      \"confidence\": 0.89\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w063",
+    "t_start_ms": 2835000,
+    "t_end_ms": 2895000,
+    "caption": "The scrub nurse organizes and picks up instruments from the instrument table, while surgeons operate around the patient site and Mako robot.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 2835000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical procedure ongoing at the patient site with robotic assistance.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 2838000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up surgical instruments from the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2845000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main interacts with the patient site during operation.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 2853000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places instruments back on the instrument table.",
+        "confidence": 0.88
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 2877000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up another tool from the instrument table.",
+        "confidence": 0.89
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:19:15.353Z"
+}

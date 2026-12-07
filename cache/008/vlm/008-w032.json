@@ -1,0 +1,91 @@
+{
+  "cache_key": "19b82b464bb13d14e653b9fa4c719bf4ca51df63a161318cc5c6108ef1f3f75d",
+  "window_id": "008-w032",
+  "t_start_ms": 1440000,
+  "t_end_ms": 1500000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w032\",\n  \"t_start_ms\": 1440000,\n  \"t_end_ms\": 1500000,\n  \"caption\": \"The surgical team continues sterile draping of the patient site and sets up instruments at the back table.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1440000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical draping phase ongoing around the patient site.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 1442000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon positions sterile surgical drapes over the patient operating table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1448000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon assistant adjusts the surgical drapes around the patient site.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1455000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handles surgical equipment at the back instrument table.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 1467000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes instruments on the sterile back table.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1485000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse prepares items on the Mayo stand.\",\n      \"confidence\": 0.89\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w032",
+    "t_start_ms": 1440000,
+    "t_end_ms": 1500000,
+    "caption": "The surgical team continues sterile draping of the patient site and sets up instruments at the back table.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 1440000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical draping phase ongoing around the patient site.",
+        "confidence": 0.95
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 1442000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon positions sterile surgical drapes over the patient operating table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1448000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon assistant adjusts the surgical drapes around the patient site.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1455000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handles surgical equipment at the back instrument table.",
+        "confidence": 0.88
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 1467000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes instruments on the sterile back table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1485000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse prepares items on the Mayo stand.",
+        "confidence": 0.89
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:57.240Z"
+}

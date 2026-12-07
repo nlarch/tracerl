@@ -1,0 +1,67 @@
+{
+  "cache_key": "412ee563faa5ef5409eceb94ed492d7cf372e4c2940f7b4aaa5bb55a8e964a0c",
+  "window_id": "007-w021",
+  "t_start_ms": 945000,
+  "t_end_ms": 1005000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w021\",\n  \"t_start_ms\": 945000,\n  \"t_end_ms\": 1005000,\n  \"caption\": \"Scrub nurse and surgeon prepare sterile drapes and proceed to drape the Mako robot arm while assistant surgeon assists.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 945000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Surgical team prepares sterile equipment and drapes for the Mako robot.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 951000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up the sterile robotic arm drape from the instrument table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 978000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Scrub nurse and assistant surgeon apply the sterile plastic drape over the Mako robot arm.\",\n      \"confidence\": 0.96\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 990000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Primary surgeon positions and secures the sterile drape around the Mako robotic arm joint.\",\n      \"confidence\": 0.94\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w021",
+    "t_start_ms": 945000,
+    "t_end_ms": 1005000,
+    "caption": "Scrub nurse and surgeon prepare sterile drapes and proceed to drape the Mako robot arm while assistant surgeon assists.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 945000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Surgical team prepares sterile equipment and drapes for the Mako robot.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 951000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up the sterile robotic arm drape from the instrument table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 978000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Scrub nurse and assistant surgeon apply the sterile plastic drape over the Mako robot arm.",
+        "confidence": 0.96
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 990000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Primary surgeon positions and secures the sterile drape around the Mako robotic arm joint.",
+        "confidence": 0.94
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:20.050Z"
+}

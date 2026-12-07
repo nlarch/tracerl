@@ -1,0 +1,69 @@
+{
+  "cache_key": "3c9877008aa0f57b5b7aaba775387e96d5a5761e735f02c788f63a738a07925d",
+  "window_id": "007-w046",
+  "t_start_ms": 2070000,
+  "t_end_ms": 2130000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w046\",\n  \"t_start_ms\": 2070000,\n  \"t_end_ms\": 2130000,\n  \"caption\": \"The surgical team continues preparations and instrument organization at the back table and Mayo stand while surgeons work around the draped patient site and Mako robot.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 2070000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\",\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical team continues robotic-assisted preparation and positioning around the draped patient site and Mako robot.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2075000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon maintains contact with the draped patient site during setup.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2090000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\",\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse stands ready at the instrument table and Mayo stand.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2110000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon interacts with the Mako robotic arm console and positioning.\",\n      \"confidence\": 0.90\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w046",
+    "t_start_ms": 2070000,
+    "t_end_ms": 2130000,
+    "caption": "The surgical team continues preparations and instrument organization at the back table and Mayo stand while surgeons work around the draped patient site and Mako robot.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 2070000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site",
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical team continues robotic-assisted preparation and positioning around the draped patient site and Mako robot.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2075000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon maintains contact with the draped patient site during setup.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2090000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand",
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse stands ready at the instrument table and Mayo stand.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2110000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon interacts with the Mako robotic arm console and positioning.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:52.305Z"
+}

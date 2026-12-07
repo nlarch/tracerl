@@ -1,0 +1,103 @@
+{
+  "cache_key": "d68c51092ff4d71ede5c6c8c74ce77eb7b3e12e1eb6df1add747295dc591ffc1",
+  "window_id": "007-w026",
+  "t_start_ms": 1170000,
+  "t_end_ms": 1230000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w026\",\n  \"t_start_ms\": 1170000,\n  \"t_end_ms\": 1230000,\n  \"caption\": \"Scrub nurse organizes instruments on the Mayo stand and instrument table while surgeons prepare and interact with the Mako robot and surgical site.\",\n  \"events\": [\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1173000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse arranges instruments on the Mayo stand.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1175000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon assistant gets gowned/hooded with the assistance of circulator.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1185000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"scalpel\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up surgical instrument from the Mayo stand.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1195000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"surgeon_assist\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon assistant adjusts sterile hood and gown components.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1205000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon positions and inspects the Mako robotic arm.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1215000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handles instrument/implant tray on the back table.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1222000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon interacts with the Mako robotic arm console/arm.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w026",
+    "t_start_ms": 1170000,
+    "t_end_ms": 1230000,
+    "caption": "Scrub nurse organizes instruments on the Mayo stand and instrument table while surgeons prepare and interact with the Mako robot and surgical site.",
+    "events": [
+      {
+        "type": "CONTACT",
+        "t_ms": 1173000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse arranges instruments on the Mayo stand.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1175000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon assistant gets gowned/hooded with the assistance of circulator.",
+        "confidence": 0.93
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1185000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "scalpel"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up surgical instrument from the Mayo stand.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1195000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "surgeon_assist"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon assistant adjusts sterile hood and gown components.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1205000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon positions and inspects the Mako robotic arm.",
+        "confidence": 0.94
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1215000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handles instrument/implant tray on the back table.",
+        "confidence": 0.91
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1222000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon interacts with the Mako robotic arm console/arm.",
+        "confidence": 0.95
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:25.556Z"
+}

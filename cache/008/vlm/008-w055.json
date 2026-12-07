@@ -1,0 +1,79 @@
+{
+  "cache_key": "a9c22cda544ecdb7b7d586a3db254ce3c6ddb6300ba9280d87abcdcf4c51a95d",
+  "window_id": "008-w055",
+  "t_start_ms": 2475000,
+  "t_end_ms": 2535000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w055\",\n  \"t_start_ms\": 2475000,\n  \"t_end_ms\": 2535000,\n  \"caption\": \"The surgical team performs setup and instrument management at the sterile table while surgical staff attend to the patient site and robotic navigation.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 2475000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical team active in robotic knee arthroplasty setup and patient site navigation.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2478000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main maintains contact near the sterile patient site.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2490000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse stands ready by the Mayo stand managing instruments.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2505000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon assistant positions near the Mako robotic arm console and patient site.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2520000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulating nurse monitors room supplies near the periphery.\",\n      \"confidence\": 0.94\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w055",
+    "t_start_ms": 2475000,
+    "t_end_ms": 2535000,
+    "caption": "The surgical team performs setup and instrument management at the sterile table while surgical staff attend to the patient site and robotic navigation.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 2475000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical team active in robotic knee arthroplasty setup and patient site navigation.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2478000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main maintains contact near the sterile patient site.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2490000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse stands ready by the Mayo stand managing instruments.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2505000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon assistant positions near the Mako robotic arm console and patient site.",
+        "confidence": 0.91
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2520000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulating nurse monitors room supplies near the periphery.",
+        "confidence": 0.94
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:22:29.123Z"
+}

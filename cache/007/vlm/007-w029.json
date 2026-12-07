@@ -1,0 +1,75 @@
+{
+  "cache_key": "b4238277f4ad970a7cd9313f2fd63acf55964faf2954a37003dc57b86cfd2259",
+  "window_id": "007-w029",
+  "t_start_ms": 1305000,
+  "t_end_ms": 1365000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w029\",\n  \"t_start_ms\": 1305000,\n  \"t_end_ms\": 1365000,\n  \"caption\": \"Scrub nurse organizes instruments on the Mayo stand and instrument table while surgical staff and surgeons prepare and gown around the operating room.\",\n  \"events\": [\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 1306500,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Scrub nurse adjusting sterile surgical drapes over the patient site.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"REGOWN\",\n      \"t_ms\": 1342000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Surgeon assistant donning sterile surgical gown with assistance from circulator.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1344000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"surgeon_assist\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator ties and adjusts sterile surgical gown for assistant surgeon.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1350000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picking up items from the Mayo stand to organize instruments.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"REGLOVE\",\n      \"t_ms\": 1358000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Surgeon assistant putting on sterile surgical gloves.\",\n      \"confidence\": 0.91\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w029",
+    "t_start_ms": 1305000,
+    "t_end_ms": 1365000,
+    "caption": "Scrub nurse organizes instruments on the Mayo stand and instrument table while surgical staff and surgeons prepare and gown around the operating room.",
+    "events": [
+      {
+        "type": "DRAPE",
+        "t_ms": 1306500,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Scrub nurse adjusting sterile surgical drapes over the patient site.",
+        "confidence": 0.95
+      },
+      {
+        "type": "REGOWN",
+        "t_ms": 1342000,
+        "camera": "B",
+        "actor": "surgeon_assist",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "Surgeon assistant donning sterile surgical gown with assistance from circulator.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1344000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [
+          "surgeon_assist"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator ties and adjusts sterile surgical gown for assistant surgeon.",
+        "confidence": 0.94
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1350000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picking up items from the Mayo stand to organize instruments.",
+        "confidence": 0.93
+      },
+      {
+        "type": "REGLOVE",
+        "t_ms": 1358000,
+        "camera": "B",
+        "actor": "surgeon_assist",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "Surgeon assistant putting on sterile surgical gloves.",
+        "confidence": 0.91
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:29.501Z"
+}

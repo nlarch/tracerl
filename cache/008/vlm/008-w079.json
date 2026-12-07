@@ -1,0 +1,127 @@
+{
+  "cache_key": "60908d91c5f0b97007c95d1cd9e8def4f4424da1b85014b6a2149f9e92b65217",
+  "window_id": "008-w079",
+  "t_start_ms": 3555000,
+  "t_end_ms": 3615000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w079\",\n  \"t_start_ms\": 3555000,\n  \"t_end_ms\": 3615000,\n  \"caption\": \"The scrub nurse organizes the instrument table while surgical staff members move around the operating room and interact with equipment and workstations.\",\n  \"events\": [\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3556850,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizing implant tray on instrument table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3559850,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Circulating staff member checks or repositions Mako robot near bay.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3564020,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"suction_tube\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon handles tubing/equipment near surgical field.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 3569100,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places instruments on Mayo stand.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3574500,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Non-sterile staff member approaches Mako robot.\",\n      \"confidence\": 0.87\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3582100,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Primary surgeon performs initial setup tasks at patient site.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3591400,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Circulator interacts with Mako robotic arm console.\",\n      \"confidence\": 0.86\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 3597250,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places instruments down on back table.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3603100,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"c_arm\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon adjusts positioning of C-arm over table.\",\n      \"confidence\": 0.89\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w079",
+    "t_start_ms": 3555000,
+    "t_end_ms": 3615000,
+    "caption": "The scrub nurse organizes the instrument table while surgical staff members move around the operating room and interact with equipment and workstations.",
+    "events": [
+      {
+        "type": "PICKUP",
+        "t_ms": 3556850,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizing implant tray on instrument table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3559850,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Circulating staff member checks or repositions Mako robot near bay.",
+        "confidence": 0.88
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3564020,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "suction_tube"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon handles tubing/equipment near surgical field.",
+        "confidence": 0.85
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 3569100,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places instruments on Mayo stand.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3574500,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Non-sterile staff member approaches Mako robot.",
+        "confidence": 0.87
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3582100,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Primary surgeon performs initial setup tasks at patient site.",
+        "confidence": 0.91
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3591400,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Circulator interacts with Mako robotic arm console.",
+        "confidence": 0.86
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 3597250,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places instruments down on back table.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3603100,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "c_arm"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon adjusts positioning of C-arm over table.",
+        "confidence": 0.89
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:23:02.623Z"
+}

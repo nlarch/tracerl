@@ -1,0 +1,103 @@
+{
+  "cache_key": "ff56095731497ed6f07d27287cb38815c56426072ca1939086d097e40843c19d",
+  "window_id": "008-w074",
+  "t_start_ms": 3330000,
+  "t_end_ms": 3390000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w074\",\n  \"t_start_ms\": 3330000,\n  \"t_end_ms\": 3390000,\n  \"caption\": \"The surgical team continues preparations and draping around the operating table while the scrub nurse manages instruments at the back table and Mayo stand, and the circulator moves about the room.\",\n  \"events\": [\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 3332000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon adjusts sterile surgical drapes over the patient site.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3335000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up instruments from the back instrument tray.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 3342000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places instruments onto the Mayo stand.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3350000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon adjusts surgical drapes around the patient table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3365000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Circulating nurse interacts with the Mako robotic arm positioning.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3375000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse retrieves surgical components from the instrument tray.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 3388000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon finalizes surgical draping layout around the operative leg.\",\n      \"confidence\": 0.94\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w074",
+    "t_start_ms": 3330000,
+    "t_end_ms": 3390000,
+    "caption": "The surgical team continues preparations and draping around the operating table while the scrub nurse manages instruments at the back table and Mayo stand, and the circulator moves about the room.",
+    "events": [
+      {
+        "type": "DRAPE",
+        "t_ms": 3332000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon adjusts sterile surgical drapes over the patient site.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3335000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up instruments from the back instrument tray.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 3342000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places instruments onto the Mayo stand.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3350000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon adjusts surgical drapes around the patient table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3365000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Circulating nurse interacts with the Mako robotic arm positioning.",
+        "confidence": 0.88
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3375000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse retrieves surgical components from the instrument tray.",
+        "confidence": 0.91
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 3388000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon finalizes surgical draping layout around the operative leg.",
+        "confidence": 0.94
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:22:53.894Z"
+}

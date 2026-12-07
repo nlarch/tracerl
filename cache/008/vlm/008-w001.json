@@ -1,0 +1,55 @@
+{
+  "cache_key": "fd629f889879e56f950732386b40ddd3dfe306b280c8cac7e316897b48527817",
+  "window_id": "008-w001",
+  "t_start_ms": 45000,
+  "t_end_ms": 105000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w001\",\n  \"t_start_ms\": 45000,\n  \"t_end_ms\": 105000,\n  \"caption\": \"Surgeons prepare and organize surgical equipment in the OR while circulating staff manage cables and non-sterile areas.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 45000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical preparation and setup phase continuing in the OR.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 48000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"suction_tube\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulating nurse adjusts suction tubing along the floor.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 51000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Circulating nurse interacts with or positions the Mako robot base.\",\n      \"confidence\": 0.88\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w001",
+    "t_start_ms": 45000,
+    "t_end_ms": 105000,
+    "caption": "Surgeons prepare and organize surgical equipment in the OR while circulating staff manage cables and non-sterile areas.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 45000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical preparation and setup phase continuing in the OR.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 48000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "suction_tube"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulating nurse adjusts suction tubing along the floor.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 51000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Circulating nurse interacts with or positions the Mako robot base.",
+        "confidence": 0.88
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:14.807Z"
+}

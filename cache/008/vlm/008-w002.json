@@ -1,0 +1,89 @@
+{
+  "cache_key": "d4220e730a6c9703f7084be52a34f1f7e827aec198d1e3c5534287f6c294305c",
+  "window_id": "008-w002",
+  "t_start_ms": 90000,
+  "t_end_ms": 150000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w002\",\n  \"t_start_ms\": 90000,\n  \"t_end_ms\": 150000,\n  \"caption\": \"The surgical team prepares the operating room between 90000 ms and 150000 ms. The scrub nurse and surgeon organize the instrument table,Mayo stand,and sterile drapes while the Mako robot is positioned in the background.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 90000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical setup and instrument table preparation phase in progress.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 93000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse adjusts sterile blue surgical drapes over the main instrument table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"REGLOVE\",\n      \"t_ms\": 105000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main adjusts and checks sterile surgical gloves.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 120000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes instruments and drapes on the Mayo stand.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 135000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places additional sterile covers on the back instrument table.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 145000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main positions hands near the draped patient operating site.\",\n      \"confidence\": 0.89\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w002",
+    "t_start_ms": 90000,
+    "t_end_ms": 150000,
+    "caption": "The surgical team prepares the operating room between 90000 ms and 150000 ms. The scrub nurse and surgeon organize the instrument table,Mayo stand,and sterile drapes while the Mako robot is positioned in the background.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 90000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical setup and instrument table preparation phase in progress.",
+        "confidence": 0.95
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 93000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse adjusts sterile blue surgical drapes over the main instrument table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "REGLOVE",
+        "t_ms": 105000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main adjusts and checks sterile surgical gloves.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 120000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes instruments and drapes on the Mayo stand.",
+        "confidence": 0.93
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 135000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places additional sterile covers on the back instrument table.",
+        "confidence": 0.91
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 145000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main positions hands near the draped patient operating site.",
+        "confidence": 0.89
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:15.398Z"
+}

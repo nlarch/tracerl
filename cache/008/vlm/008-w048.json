@@ -1,0 +1,58 @@
+{
+  "cache_key": "52a6a3a2f0c4d830d880cb4f8ffc5172bb44c41e7b50e0c6f0238e0f276a7c44",
+  "window_id": "008-w048",
+  "t_start_ms": 2160000,
+  "t_end_ms": 2220000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w048\",\n  \"t_start_ms\": 2160000,\n  \"t_end_ms\": 2220000,\n  \"caption\": \"The surgical team performs setup and instrument management at the sterile table while surgical staff attend to the patient site and robotic navigation.\",\n  \"events\": [\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2160000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\",\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizing instruments on the Mayo stand.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2160012,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\",\n        \"retractor\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main interacting with the surgical incision site.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2160032,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\",\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse repositioning instruments on the Mayo stand.\",\n      \"confidence\": 0.92\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w048",
+    "t_start_ms": 2160000,
+    "t_end_ms": 2220000,
+    "caption": "The surgical team performs setup and instrument management at the sterile table while surgical staff attend to the patient site and robotic navigation.",
+    "events": [
+      {
+        "type": "CONTACT",
+        "t_ms": 2160000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand",
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizing instruments on the Mayo stand.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2160012,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site",
+          "retractor"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main interacting with the surgical incision site.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2160032,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand",
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse repositioning instruments on the Mayo stand.",
+        "confidence": 0.92
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:22:20.484Z"
+}

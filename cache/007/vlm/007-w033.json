@@ -1,0 +1,91 @@
+{
+  "cache_key": "d1be6dd39516d56d46031ffd56fa5df95ab6a45448567f54edc34ce6e0f0c880",
+  "window_id": "007-w033",
+  "t_start_ms": 1485000,
+  "t_end_ms": 1545000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w033\",\n  \"t_start_ms\": 1485000,\n  \"t_end_ms\": 1545000,\n  \"caption\": \"The surgical team places sterile drapes over the patient and operating table, while the scrub nurse organizes instruments on the back table.\",\n  \"events\": [\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 1485000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical field is draped around the patient's knee site.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1492000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"drill\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handles instruments on the instrument table.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1502000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulating nurse moves near the table to adjust drapes.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 1512000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon spreads sterile drapes over the patient.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 1525000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes instruments and trays on the back table.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 1538000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeons finalize surgical draping around the operating site.\",\n      \"confidence\": 0.95\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w033",
+    "t_start_ms": 1485000,
+    "t_end_ms": 1545000,
+    "caption": "The surgical team places sterile drapes over the patient and operating table, while the scrub nurse organizes instruments on the back table.",
+    "events": [
+      {
+        "type": "DRAPE",
+        "t_ms": 1485000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical field is draped around the patient's knee site.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1492000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "drill"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handles instruments on the instrument table.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1502000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulating nurse moves near the table to adjust drapes.",
+        "confidence": 0.88
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 1512000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon spreads sterile drapes over the patient.",
+        "confidence": 0.94
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 1525000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes instruments and trays on the back table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 1538000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeons finalize surgical draping around the operating site.",
+        "confidence": 0.95
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:37.334Z"
+}

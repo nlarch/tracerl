@@ -1,0 +1,127 @@
+{
+  "cache_key": "be5150e8538a5828da41a012394c1c48d31c07c27966cf2d790058fe0465dc53",
+  "window_id": "008-w003",
+  "t_start_ms": 135000,
+  "t_end_ms": 195000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"008-w003\",\n  \"t_start_ms\": 135000,\n  \"t_end_ms\": 195000,\n  \"caption\": \"The scrub nurse and surgeon continue organizing the instrument table and Mayo stand, preparing sterile equipment while the Mako robot is positioned and checked.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 135000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Room preparation and instrument table setup phase ongoing.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 138000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse adjusts sterile covers on Mayo stand.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 144000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places surgical accessory onto the Mayo stand.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 150000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Surgeon main interacts with the Mako robotic arm console.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 159000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"suction_tube\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up suction tubing on the instrument table.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 165000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places items neatly on Mayo stand.\",\n      \"confidence\": 0.89\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 174000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"retractor\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse prepares instruments for handover to assistant.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 183000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon assistant approaches Mayo stand to inspect instruments.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 192000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse continues organizing instrument trays.\",\n      \"confidence\": 0.93\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "008-w003",
+    "t_start_ms": 135000,
+    "t_end_ms": 195000,
+    "caption": "The scrub nurse and surgeon continue organizing the instrument table and Mayo stand, preparing sterile equipment while the Mako robot is positioned and checked.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 135000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Room preparation and instrument table setup phase ongoing.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 138000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse adjusts sterile covers on Mayo stand.",
+        "confidence": 0.9
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 144000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places surgical accessory onto the Mayo stand.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 150000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Surgeon main interacts with the Mako robotic arm console.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 159000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "suction_tube"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up suction tubing on the instrument table.",
+        "confidence": 0.88
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 165000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places items neatly on Mayo stand.",
+        "confidence": 0.89
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 174000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse prepares instruments for handover to assistant.",
+        "confidence": 0.91
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 183000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon assistant approaches Mayo stand to inspect instruments.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 192000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse continues organizing instrument trays.",
+        "confidence": 0.93
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:21:19.761Z"
+}

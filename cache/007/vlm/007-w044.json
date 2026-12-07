@@ -1,0 +1,56 @@
+{
+  "cache_key": "a97208becc815f65298db31ff435e4c53b854a4994ba2fe984afd9879ba5666c",
+  "window_id": "007-w044",
+  "t_start_ms": 1980000,
+  "t_end_ms": 2040000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w044\",\n  \"t_start_ms\": 1980000,\n  \"t_end_ms\": 2040000,\n  \"caption\": \"The surgical team continues preparations and instrument organization at the back table and Mayo stand while surgeons work around the draped patient site and Mako robot.\",\n  \"events\": [\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 1980000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\",\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Patient site and Mako robot remain sterile-draped throughout the window.\",\n      \"confidence\": 0.99\n    },\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1980000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical preparation and setup phase around the operative site.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 2019000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse adjusts instruments on the instrument table.\",\n      \"confidence\": 0.92\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w044",
+    "t_start_ms": 1980000,
+    "t_end_ms": 2040000,
+    "caption": "The surgical team continues preparations and instrument organization at the back table and Mayo stand while surgeons work around the draped patient site and Mako robot.",
+    "events": [
+      {
+        "type": "DRAPE",
+        "t_ms": 1980000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site",
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Patient site and Mako robot remain sterile-draped throughout the window.",
+        "confidence": 0.99
+      },
+      {
+        "type": "PHASE",
+        "t_ms": 1980000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical preparation and setup phase around the operative site.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 2019000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse adjusts instruments on the instrument table.",
+        "confidence": 0.92
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:48.947Z"
+}

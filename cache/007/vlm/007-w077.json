@@ -1,0 +1,104 @@
+{
+  "cache_key": "6ab7374b3dc01f6ec5509dc303ef30489dbc839a1360d8a085e95feebf5a7974",
+  "window_id": "007-w077",
+  "t_start_ms": 3465000,
+  "t_end_ms": 3525000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w077\",\n  \"t_start_ms\": 3465000,\n  \"t_end_ms\": 3525000,\n  \"caption\": \"Scrub nurse organizes instruments on the back table while the C-arm is maneuvered into position over the patient site by the surgical team.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 3465000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Intraoperative workflow continuing with instrument preparation and C-arm positioning.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3468000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse handles and organizes tools from the instrument tray.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 3474000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places instruments back onto the Mayo stand/instrument table.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3485000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon prepares the patient site for imaging or further procedure steps.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3496000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\"c_arm\"],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator rolls the C-arm mobile fluoroscopy unit towards the operating table.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 3508000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\"c_arm\", \"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"C-arm positioned into place over the patient surgical site.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3518000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse reorganizes instruments on the Mayo stand.\",\n      \"confidence\": 0.91\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w077",
+    "t_start_ms": 3465000,
+    "t_end_ms": 3525000,
+    "caption": "Scrub nurse organizes instruments on the back table while the C-arm is maneuvered into position over the patient site by the surgical team.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 3465000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Intraoperative workflow continuing with instrument preparation and C-arm positioning.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3468000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse handles and organizes tools from the instrument tray.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 3474000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places instruments back onto the Mayo stand/instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3485000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon prepares the patient site for imaging or further procedure steps.",
+        "confidence": 0.88
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3496000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "c_arm"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator rolls the C-arm mobile fluoroscopy unit towards the operating table.",
+        "confidence": 0.94
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 3508000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "c_arm",
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "C-arm positioned into place over the patient surgical site.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3518000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse reorganizes instruments on the Mayo stand.",
+        "confidence": 0.91
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:19:37.379Z"
+}

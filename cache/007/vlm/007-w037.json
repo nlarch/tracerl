@@ -1,0 +1,91 @@
+{
+  "cache_key": "a1af0267f9ecd8c897f2c808d6196a29355d95cc11eb3678e02adf6e6811fad5",
+  "window_id": "007-w037",
+  "t_start_ms": 1665000,
+  "t_end_ms": 1725000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w037\",\n  \"t_start_ms\": 1665000,\n  \"t_end_ms\": 1725000,\n  \"caption\": \"The surgical team continues preparations and instrument organization at the back instrument table and Mayo stand, with the patient draped and the surgical site ready.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1665000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical preparation and instrument organization phase.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 1665000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Patient site remains fully covered in sterile drapes.\",\n      \"confidence\": 0.99\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 1665000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"mako_robot\"],\n      \"zone\": \"mako_bay\",\n      \"description\": \"Mako robotic arm remains draped in sterile plastic.\",\n      \"confidence\": 0.98\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1675000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizing surgical instruments on the back table.\",\n      \"confidence\": 0.90\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1695000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"implant_tray\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse inspecting instrument trays.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1715000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"instrument_table\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse arranging tools on the instrument table.\",\n      \"confidence\": 0.91\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w037",
+    "t_start_ms": 1665000,
+    "t_end_ms": 1725000,
+    "caption": "The surgical team continues preparations and instrument organization at the back instrument table and Mayo stand, with the patient draped and the surgical site ready.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 1665000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical preparation and instrument organization phase.",
+        "confidence": 0.95
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 1665000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Patient site remains fully covered in sterile drapes.",
+        "confidence": 0.99
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 1665000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "mako_bay",
+        "description": "Mako robotic arm remains draped in sterile plastic.",
+        "confidence": 0.98
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1675000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizing surgical instruments on the back table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1695000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse inspecting instrument trays.",
+        "confidence": 0.92
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1715000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse arranging tools on the instrument table.",
+        "confidence": 0.91
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:41.652Z"
+}

@@ -1,0 +1,79 @@
+{
+  "cache_key": "3a59b517a9ab38204999ff1e9f118770c0aeb01cf7fe2cdfac9c1ce9c3541ba5",
+  "window_id": "007-w079",
+  "t_start_ms": 3555000,
+  "t_end_ms": 3615000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w079\",\n  \"t_start_ms\": 3555000,\n  \"t_end_ms\": 3615000,\n  \"caption\": \"Scrub nurse organizes implant trays on the back instrument table while surgical staff prepare equipment and position the Mako robot in the operating room.\",\n  \"events\": [\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3557000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator adjusts and positions cables near the Mako robot base.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 3572000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up an implant tray from the back instrument table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 3578000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse places the implant tray onto the instrument table.\",\n      \"confidence\": 0.94\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3594000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes orthopedic components on the implant tray.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 3612000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Circulator attends to the Mako robotic arm positioning and connections.\",\n      \"confidence\": 0.91\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w079",
+    "t_start_ms": 3555000,
+    "t_end_ms": 3615000,
+    "caption": "Scrub nurse organizes implant trays on the back instrument table while surgical staff prepare equipment and position the Mako robot in the operating room.",
+    "events": [
+      {
+        "type": "CONTACT",
+        "t_ms": 3557000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator adjusts and positions cables near the Mako robot base.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 3572000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up an implant tray from the back instrument table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 3578000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse places the implant tray onto the instrument table.",
+        "confidence": 0.94
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3594000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes orthopedic components on the implant tray.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 3612000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "non_sterile_perimeter",
+        "description": "Circulator attends to the Mako robotic arm positioning and connections.",
+        "confidence": 0.91
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:19:41.072Z"
+}

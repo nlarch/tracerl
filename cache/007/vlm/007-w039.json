@@ -1,0 +1,67 @@
+{
+  "cache_key": "92abe26489cfce1511848b0cb498e5bcfd6e7fcef97f942060204b166d84addb",
+  "window_id": "007-w039",
+  "t_start_ms": 1755000,
+  "t_end_ms": 1815000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w039\",\n  \"t_start_ms\": 1755000,\n  \"t_end_ms\": 1815000,\n  \"caption\": \"The surgical team organizes instruments and surgical supplies at the back instrument table and Mayo stand, with the patient and Mako robot fully draped and positioned for the procedure.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1755000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical preparation and instrument organization phase.\",\n      \"confidence\": 0.98\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1757000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizing surgical instruments on the instrument table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1775000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse arranging implant tray on the back table.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1795000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mayo_stand\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse adjusting tools on the Mayo stand.\",\n      \"confidence\": 0.94\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w039",
+    "t_start_ms": 1755000,
+    "t_end_ms": 1815000,
+    "caption": "The surgical team organizes instruments and surgical supplies at the back instrument table and Mayo stand, with the patient and Mako robot fully draped and positioned for the procedure.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 1755000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical preparation and instrument organization phase.",
+        "confidence": 0.98
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1757000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizing surgical instruments on the instrument table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1775000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse arranging implant tray on the back table.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1795000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse adjusting tools on the Mayo stand.",
+        "confidence": 0.94
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:45.086Z"
+}

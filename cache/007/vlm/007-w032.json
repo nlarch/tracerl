@@ -1,0 +1,79 @@
+{
+  "cache_key": "35a8335c67d2d8f1ebd05efc5bcc306999533fac621e4f43e4319b45d0113167",
+  "window_id": "007-w032",
+  "t_start_ms": 1440000,
+  "t_end_ms": 1500000,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"007-w032\",\n  \"t_start_ms\": 1440000,\n  \"t_end_ms\": 1500000,\n  \"caption\": \"The surgical team prepares the patient's knee and drapes the surgical field, while the scrub nurse organizes instruments on the back table and Mayo stand.\",\n  \"events\": [\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 1445000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Scrub nurse and surgical assistants apply sterile surgical drapes around the patient site.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1452000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"retractor\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse picks up a retractor from the instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1464000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgeon main positions and prepares the patient's leg at the surgical site.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PLACE\",\n      \"t_ms\": 1475000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\"mayo_stand\"],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes instruments on the Mayo stand.\",\n      \"confidence\": 0.91\n    },\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1485000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\"patient_site\"],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical preparation phase continues with final positioning and draping verification.\",\n      \"confidence\": 0.94\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "007-w032",
+    "t_start_ms": 1440000,
+    "t_end_ms": 1500000,
+    "caption": "The surgical team prepares the patient's knee and drapes the surgical field, while the scrub nurse organizes instruments on the back table and Mayo stand.",
+    "events": [
+      {
+        "type": "DRAPE",
+        "t_ms": 1445000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Scrub nurse and surgical assistants apply sterile surgical drapes around the patient site.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1452000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse picks up a retractor from the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1464000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgeon main positions and prepares the patient's leg at the surgical site.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PLACE",
+        "t_ms": 1475000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mayo_stand"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes instruments on the Mayo stand.",
+        "confidence": 0.91
+      },
+      {
+        "type": "PHASE",
+        "t_ms": 1485000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Surgical preparation phase continues with final positioning and draping verification.",
+        "confidence": 0.94
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:18:32.993Z"
+}
