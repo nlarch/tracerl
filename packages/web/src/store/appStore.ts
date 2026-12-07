@@ -52,7 +52,7 @@ export const useApp = create<AppState>((set, get) => ({
   boot: null,
   analysis: null,
   loaded: {},
-  tab: "replay",
+  tab: "lab",
   selectedEventId: null,
   highlight: new Set(),
   scenario: EMPTY,

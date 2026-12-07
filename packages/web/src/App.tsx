@@ -5,6 +5,7 @@ import { Headline } from "./components/Headline";
 import { Footer } from "./components/Footer";
 import { SwimlaneView } from "./components/SwimlaneView";
 import { ProvenancePanel } from "./components/ProvenancePanel";
+import { Workbench } from "./components/Workbench";
 
 export function App() {
   const { status, error, init, cartridge } = useApp();
@@ -53,6 +54,7 @@ export function App() {
               <SwimlaneView />
               <ProvenancePanel />
             </div>
+            <Workbench />
           </>
         )}
       </main>
