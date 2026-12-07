@@ -103,31 +103,55 @@ export function hasResetBetween(
   return false;
 }
 
+const ACTOR_RESET_TYPES: ReadonlySet<EventType> = new Set<EventType>(["REGLOVE", "REGOWN"]);
+
 /**
  * Extracts sorted, deduplicated reset timestamps (`REPLACE | STERILIZE | REGLOVE | REGOWN | DRAPE`)
  * per entity from canonical events and `INVOLVES` edges.
+ * - `REGLOVE` / `REGOWN` reset the `actor` entity.
+ * - `DRAPE` / `STERILIZE` / `REPLACE` reset `target` entities (or `actor` if no targets exist).
  */
 export function extractEntityResets(
   events: readonly Pick<EventNode, "id" | "type" | "t_ms">[],
   involves: readonly InvolvesEdge[],
 ): Map<string, number[]> {
-  const eventById = new Map<string, Pick<EventNode, "id" | "type" | "t_ms">>();
-  for (const ev of events) {
-    eventById.set(ev.id, ev);
+  const involvesByEvent = new Map<string, InvolvesEdge[]>();
+  for (const inv of involves) {
+    let list = involvesByEvent.get(inv.event_id);
+    if (!list) {
+      list = [];
+      involvesByEvent.set(inv.event_id, list);
+    }
+    list.push(inv);
   }
 
   const perEntity = new Map<string, Set<number>>();
-  for (const inv of involves) {
-    const ev = eventById.get(inv.event_id);
-    if (!ev || !RESET_EVENT_TYPES.has(ev.type)) {
-      continue;
-    }
-    let set = perEntity.get(inv.entity_id);
+  const addReset = (entityId: string, t_ms: number): void => {
+    let set = perEntity.get(entityId);
     if (!set) {
       set = new Set<number>();
-      perEntity.set(inv.entity_id, set);
+      perEntity.set(entityId, set);
     }
-    set.add(ev.t_ms);
+    set.add(t_ms);
+  };
+
+  for (const ev of events) {
+    if (!RESET_EVENT_TYPES.has(ev.type)) {
+      continue;
+    }
+    const edges = involvesByEvent.get(ev.id) ?? [];
+    const actors = edges.filter((e) => e.role === "actor");
+    const targets = edges.filter((e) => e.role === "target");
+
+    const recipients = ACTOR_RESET_TYPES.has(ev.type)
+      ? actors
+      : targets.length > 0
+        ? targets
+        : actors;
+
+    for (const edge of recipients) {
+      addReset(edge.entity_id, ev.t_ms);
+    }
   }
 
   const result = new Map<string, number[]>();

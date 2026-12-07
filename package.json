@@ -10,7 +10,7 @@
   "scripts": {
     "spikes": "tsx scripts/spikes_j0.ts",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "lint": "eslint packages bench scripts",
+    "lint": "eslint packages bench scripts fixtures",
     "format:check": "prettier --check \"packages/**/*.{ts,tsx,json}\" \"bench/**/*.{ts,json}\" \"scripts/**/*.ts\"",
     "test": "npm test --workspaces --if-present",
     "build": "npm run build --workspaces --if-present"

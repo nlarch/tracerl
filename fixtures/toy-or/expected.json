@@ -1,0 +1,175 @@
+{
+  "fixture": "toy-or",
+  "counts": {
+    "entities": 6,
+    "events": 16,
+    "contacts": 6
+  },
+  "q0_breaches": [
+    {
+      "event_id": "ev06",
+      "t_ms": 20000,
+      "non_sterile_entity": "circulator",
+      "sterile_entity": "mayo_stand",
+      "camera": "A",
+      "confidence": 0.97
+    }
+  ],
+  "q1_propagation_from_mayo_stand": [
+    {
+      "entity": "scrub_nurse",
+      "contaminated_at_ms": 30000,
+      "witness_chain": [
+        "ev08"
+      ]
+    },
+    {
+      "entity": "scalpel",
+      "contaminated_at_ms": 40000,
+      "witness_chain": [
+        "ev08",
+        "ev09"
+      ]
+    },
+    {
+      "entity": "surgeon_main",
+      "contaminated_at_ms": 50000,
+      "witness_chain": [
+        "ev08",
+        "ev09",
+        "ev11"
+      ]
+    }
+  ],
+  "q1_all_contaminated": [
+    {
+      "entity": "mayo_stand",
+      "contaminated_at_ms": 20000,
+      "witness_chain": [
+        "ev06"
+      ]
+    },
+    {
+      "entity": "scrub_nurse",
+      "contaminated_at_ms": 30000,
+      "witness_chain": [
+        "ev06",
+        "ev08"
+      ]
+    },
+    {
+      "entity": "scalpel",
+      "contaminated_at_ms": 40000,
+      "witness_chain": [
+        "ev06",
+        "ev08",
+        "ev09"
+      ]
+    },
+    {
+      "entity": "surgeon_main",
+      "contaminated_at_ms": 50000,
+      "witness_chain": [
+        "ev06",
+        "ev08",
+        "ev09",
+        "ev11"
+      ]
+    }
+  ],
+  "q2_preset_top_match": {
+    "query_text": "circulator brushes unsterile sleeve against sterile mayo stand",
+    "top_event_id": "ev06"
+  },
+  "q3_protocol_breaches_scalpel": [
+    {
+      "entity": "scalpel",
+      "critical_target": "surgeon_main",
+      "event_id": "ev11",
+      "t_ms": 50000
+    }
+  ],
+  "q4_whatif_cut_ev06": {
+    "baseline_contaminated": [
+      "mayo_stand",
+      "scalpel",
+      "scrub_nurse",
+      "surgeon_main"
+    ],
+    "counterfactual_contaminated": [],
+    "entities_saved": [
+      "mayo_stand",
+      "scalpel",
+      "scrub_nurse",
+      "surgeon_main"
+    ],
+    "baseline_protocol_breaches": [
+      {
+        "entity": "scalpel",
+        "critical_target": "surgeon_main",
+        "event_id": "ev11",
+        "t_ms": 50000
+      }
+    ],
+    "counterfactual_protocol_breaches": [],
+    "protocol_breaches_prevented": 1
+  },
+  "q4_whatif_virtual_reset_scalpel_45000": {
+    "baseline_contaminated": [
+      "mayo_stand",
+      "scalpel",
+      "scrub_nurse",
+      "surgeon_main"
+    ],
+    "counterfactual_contaminated": [
+      "mayo_stand",
+      "scalpel",
+      "scrub_nurse"
+    ],
+    "entities_saved": [
+      "surgeon_main"
+    ],
+    "baseline_protocol_breaches": [
+      {
+        "entity": "scalpel",
+        "critical_target": "surgeon_main",
+        "event_id": "ev11",
+        "t_ms": 50000
+      }
+    ],
+    "counterfactual_protocol_breaches": [],
+    "protocol_breaches_prevented": 1
+  },
+  "q5_signature": {
+    "cartridge_id": "toy-or",
+    "phases": [
+      {
+        "event_id": "ev01",
+        "t_ms": 0,
+        "description": "Pre-incision room setup and sterile draping phase begins"
+      },
+      {
+        "event_id": "ev12",
+        "t_ms": 55000,
+        "description": "Primary surgical incision phase begins"
+      },
+      {
+        "event_id": "ev16",
+        "t_ms": 75000,
+        "description": "Closure and post-procedure sterility audit phase"
+      }
+    ],
+    "breach_count": 1,
+    "time_to_first_breach_ms": 20000,
+    "contaminated_entities": [
+      "mayo_stand",
+      "scalpel",
+      "scrub_nurse",
+      "surgeon_main"
+    ],
+    "protocol_breaches_count": 1,
+    "circulator_sterile_boundary_degree": 1,
+    "total_resets": 2,
+    "healing_fixes_count": 0
+  }
+}
