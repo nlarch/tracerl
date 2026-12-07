@@ -1,0 +1,17 @@
+{
+  "question_id": "q038_13",
+  "runner_id": "frame_rag",
+  "answer_text": "scrub_nurse->instrument_table@2072000",
+  "cited_entities": [
+    "scrub_nurse",
+    "instrument_table"
+  ],
+  "cited_timestamps_ms": [
+    2072000
+  ],
+  "latency_ms": 648.166,
+  "input_tokens": 348,
+  "output_tokens": 76,
+  "usd_cost": 0.000294,
+  "cached": false
+}

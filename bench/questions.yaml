@@ -1,77 +1,437 @@
 version: "1.0"
-cartridge_id: "toy-or"
-description: "Offline dry-run validation questions for toy-or (18 frozen 038 questions added in T1.7)."
+cartridge_id: "038"
+description: 18 frozen graduated causal questions on real 47-min MM-OR surgery
+  038 (0 ground-truth MM-OR JSONs used).
 questions:
-  - id: "q_toy_01"
-    category: "Q0_BREACH"
-    prompt: "Which non-sterile entity caused the primary sterility breach and at what timestamp (ms)?"
-    query_kind: "q0"
+  - id: q038_01
+    category: Q0_BREACH
+    prompt: "List all non-sterile to sterile primary breach contacts across surgery
+      038 (format: non_sterile->sterile@t_ms, comma-separated)."
+    query_kind: q0
     params: {}
     expected_entities:
-      - "circulator"
-      - "mayo_stand"
+      - anesthesiologist
+      - c_arm
+      - circulator
+      - implant_tray
+      - mako_robot
+      - patient_site
+      - scrub_nurse
+      - surgeon_assist
+      - surgeon_main
     expected_timestamps_ms:
-      - 20000
-    expected_exact_answer: "circulator->mayo_stand@20000"
-
-  - id: "q_toy_02"
-    category: "Q1_PROPAGATION"
-    prompt: "Starting from mayo_stand at t=20000ms, which sterile entities are contaminated downstream?"
-    query_kind: "q1"
+      - 125000
+      - 172000
+      - 188000
+      - 248000
+      - 272500
+      - 360012
+      - 368000
+      - 408000
+      - 452000
+      - 458000
+      - 639000
+      - 655000
+      - 710000
+      - 745000
+      - 1051000
+      - 1712000
+      - 1932000
+      - 2014000
+      - 2053000
+      - 2235000
+      - 2261000
+      - 2261500
+      - 2266000
+      - 2292000
+      - 2301000
+      - 2342000
+      - 2438000
+      - 2443000
+      - 2522000
+      - 2528000
+      - 2612000
+      - 2620000
+      - 2744000
+    expected_exact_answer: circulator->mako_robot@125000,circulator->mako_robot@172000,circulator->mako_robot@188000,circulator->mako_robot@248000,circulator->mako_robot@272500,circulator->mako_robot@360012,circulator->patient_site@368000,circulator->mako_robot@408000,circulator->mako_robot@452000,circulator->mako_robot@458000,circulator->scrub_nurse@639000,circulator->surgeon_main@655000,circulator->scrub_nurse@710000,circulator->surgeon_assist@745000,circulator->mako_robot@1051000,circulator->mako_robot@1712000,circulator->mako_robot@1932000,circulator->mako_robot@2014000,circulator->mako_robot@2053000,circulator->implant_tray@2235000,circulator->patient_site@2261000,anesthesiologist->patient_site@2261500,circulator->patient_site@2266000,anesthesiologist->patient_site@2292000,circulator->patient_site@2301000,circulator->patient_site@2342000,circulator->patient_site@2438000,circulator->patient_site@2443000,circulator->patient_site@2522000,c_arm->surgeon_assist@2528000,circulator->patient_site@2612000,circulator->patient_site@2620000,circulator->implant_tray@2744000
+  - id: q038_02
+    category: Q0_BREACH
+    prompt: "If all circulator breach events are excluded, which non-sterile to
+      sterile breach contacts remain across surgery 038 (format:
+      non_sterile->sterile@t_ms, comma-separated)?"
+    query_kind: q0
     params:
-      src: "mayo_stand"
-      t0: 20000
+      cut: &a1
+        - 038-ev-0016
+        - 038-ev-0021
+        - 038-ev-0026
+        - 038-ev-0032
+        - 038-ev-0034
+        - 038-ev-0050
+        - 038-ev-0057
+        - 038-ev-0060
+        - 038-ev-0068
+        - 038-ev-0071
+        - 038-ev-0099
+        - 038-ev-0105
+        - 038-ev-0110
+        - 038-ev-0117
+        - 038-ev-0182
+        - 038-ev-0306
+        - 038-ev-0340
+        - 038-ev-0360
+        - 038-ev-0375
+        - 038-ev-0413
+        - 038-ev-0418
+        - 038-ev-0421
+        - 038-ev-0427
+        - 038-ev-0434
+        - 038-ev-0453
+        - 038-ev-0455
+        - 038-ev-0469
+        - 038-ev-0481
+        - 038-ev-0483
+        - 038-ev-0504
     expected_entities:
-      - "scrub_nurse"
-      - "scalpel"
-      - "surgeon_main"
+      - anesthesiologist
+      - c_arm
+      - patient_site
+      - surgeon_assist
     expected_timestamps_ms:
-      - 30000
-      - 40000
-      - 50000
-    expected_exact_answer: "scrub_nurse@30000,scalpel@40000,surgeon_main@50000"
-
-  - id: "q_toy_03"
-    category: "Q1_RESET_AND_MONOTONICITY"
-    prompt: "Does contamination propagate to patient_site?"
-    query_kind: "q1"
-    params:
-      src: "mayo_stand"
-      t0: 20000
-    expected_entities:
-      - "scrub_nurse"
-      - "scalpel"
-      - "surgeon_main"
-    expected_timestamps_ms:
-      - 30000
-      - 40000
-      - 50000
-    expected_exact_answer: "scrub_nurse@30000,scalpel@40000,surgeon_main@50000"
-
-  - id: "q_toy_04"
-    category: "Q3_PROTOCOL_BREACH"
-    prompt: "Which critical target did scalpel contact after contamination at t=40000ms without a reset?"
-    query_kind: "q3"
-    params:
-      entity: "scalpel"
-      t_contaminated: 40000
-    expected_entities:
-      - "surgeon_main"
-    expected_timestamps_ms:
-      - 50000
-    expected_exact_answer: "scalpel->surgeon_main@50000"
-
-  - id: "q_toy_05"
-    category: "Q4_WHATIF"
-    prompt: "If event ev06 is cut, how many entities are saved and how many protocol breaches prevented?"
-    query_kind: "q4"
+      - 2261500
+      - 2292000
+      - 2528000
+    expected_exact_answer: anesthesiologist->patient_site@2261500,anesthesiologist->patient_site@2292000,c_arm->surgeon_assist@2528000
+  - id: q038_03
+    category: Q0_BREACH
+    prompt: If all detected primary breach events are excluded, what breaches remain
+      (answer none if empty)?
+    query_kind: q0
     params:
       cut:
-        - "ev06"
-    expected_entities:
-      - "mayo_stand"
-      - "scalpel"
-      - "scrub_nurse"
-      - "surgeon_main"
+        - 038-ev-0016
+        - 038-ev-0021
+        - 038-ev-0026
+        - 038-ev-0032
+        - 038-ev-0034
+        - 038-ev-0050
+        - 038-ev-0057
+        - 038-ev-0060
+        - 038-ev-0068
+        - 038-ev-0071
+        - 038-ev-0099
+        - 038-ev-0105
+        - 038-ev-0110
+        - 038-ev-0117
+        - 038-ev-0182
+        - 038-ev-0306
+        - 038-ev-0340
+        - 038-ev-0360
+        - 038-ev-0375
+        - 038-ev-0413
+        - 038-ev-0418
+        - 038-ev-0419
+        - 038-ev-0421
+        - 038-ev-0424
+        - 038-ev-0427
+        - 038-ev-0434
+        - 038-ev-0453
+        - 038-ev-0455
+        - 038-ev-0469
+        - 038-ev-0470
+        - 038-ev-0481
+        - 038-ev-0483
+        - 038-ev-0504
+    expected_entities: []
     expected_timestamps_ms: []
-    expected_exact_answer: "saved=4;prevented=1"
+    expected_exact_answer: none
+  - id: q038_04
+    category: Q1_RESET_BLOCKED
+    prompt: Starting from mako_robot contamination at t=125000ms (before the DRAPE
+      reset at 160000ms), which sterile entities are contaminated downstream
+      (answer none if blocked)?
+    query_kind: q1
+    params:
+      src: mako_robot
+      t0: 125000
+    expected_entities: []
+    expected_timestamps_ms: []
+    expected_exact_answer: none
+  - id: q038_05
+    category: Q1_PROPAGATION_4HOP
+    prompt: "Starting from mako_robot contamination at t=172000ms, list all sterile
+      entities contaminated downstream with their earliest contamination
+      timestamp (format: entity@t_ms, comma-separated)."
+    query_kind: q1
+    params:
+      src: mako_robot
+      t0: 172000
+    expected_entities:
+      - drill
+      - implant_tray
+      - instrument_table
+      - mayo_stand
+      - patient_site
+      - retractor
+      - saw_handpiece
+      - scrub_nurse
+      - suction_tube
+      - surgeon_assist
+      - surgeon_main
+    expected_timestamps_ms:
+      - 176000
+      - 185000
+      - 360026
+      - 640000
+      - 1083000
+      - 1091000
+      - 1093000
+      - 1475000
+      - 1542000
+      - 1549000
+      - 2723000
+    expected_exact_answer: scrub_nurse@176000,instrument_table@185000,mayo_stand@360026,surgeon_main@640000,retractor@1083000,surgeon_assist@1091000,patient_site@1093000,suction_tube@1475000,implant_tray@1542000,saw_handpiece@1549000,drill@2723000
+  - id: q038_06
+    category: Q1_PROPAGATION_4HOP
+    prompt: "Starting from scrub_nurse contamination at t=176000ms, list all sterile
+      entities contaminated downstream with their earliest contamination
+      timestamp (format: entity@t_ms, comma-separated)."
+    query_kind: q1
+    params:
+      src: scrub_nurse
+      t0: 176000
+    expected_entities:
+      - implant_tray
+      - instrument_table
+      - mako_robot
+      - mayo_stand
+      - patient_site
+      - retractor
+      - saw_handpiece
+      - suction_tube
+      - surgeon_assist
+      - surgeon_main
+    expected_timestamps_ms:
+      - 176000
+      - 185000
+      - 318000
+      - 360026
+      - 485000
+      - 502000
+      - 1091000
+      - 1475000
+      - 1863000
+      - 1980000
+    expected_exact_answer: mako_robot@176000,instrument_table@185000,surgeon_main@318000,mayo_stand@360026,patient_site@485000,surgeon_assist@502000,retractor@1091000,suction_tube@1475000,saw_handpiece@1863000,implant_tray@1980000
+  - id: q038_07
+    category: Q1_PROPAGATION_4HOP
+    prompt: "Starting from patient_site contamination at t=368000ms, list all
+      sterile entities contaminated downstream with their earliest contamination
+      timestamp (format: entity@t_ms, comma-separated)."
+    query_kind: q1
+    params:
+      src: patient_site
+      t0: 368000
+    expected_entities:
+      - drill
+      - implant_tray
+      - instrument_table
+      - mako_robot
+      - mayo_stand
+      - retractor
+      - saw_handpiece
+      - scrub_nurse
+      - suction_tube
+      - surgeon_assist
+      - surgeon_main
+    expected_timestamps_ms:
+      - 485000
+      - 502000
+      - 640000
+      - 1006000
+      - 1091000
+      - 1122000
+      - 1475000
+      - 1542000
+      - 1549000
+      - 1609000
+      - 2723000
+    expected_exact_answer: surgeon_main@485000,surgeon_assist@502000,scrub_nurse@640000,mako_robot@1006000,retractor@1091000,instrument_table@1122000,suction_tube@1475000,implant_tray@1542000,saw_handpiece@1549000,mayo_stand@1609000,drill@2723000
+  - id: q038_08
+    category: Q2_HYBRID
+    prompt: Find the event ID where the non-sterile circulator touches the draped
+      Mako robot around 2053s.
+    query_kind: q2
+    params:
+      qtext: circulator touches mako robot
+      limit: 3
+    expected_entities: []
+    expected_timestamps_ms:
+      - 2053000
+    expected_exact_answer: 038-ev-0375
+  - id: q038_09
+    category: Q2_HYBRID
+    prompt: Find the event ID where the primary surgeon grabs the Mako robotic arm
+      during bone resection around 1625s.
+    query_kind: q2
+    params:
+      qtext: surgeon guides mako robotic arm resection
+      limit: 3
+    expected_entities: []
+    expected_timestamps_ms:
+      - 1625000
+    expected_exact_answer: 038-ev-0281
+  - id: q038_10
+    category: Q2_HYBRID
+    prompt: Find the event ID for postoperative cleanup and C-arm imaging
+      preparation around 2475s.
+    query_kind: q2
+    params:
+      qtext: patient undraped postoperative c-arm imaging
+      limit: 3
+    expected_entities: []
+    expected_timestamps_ms:
+      - 2475000
+    expected_exact_answer: 038-ev-0460
+  - id: q038_11
+    category: Q2_HYBRID
+    prompt: Find the event ID where the primary surgeon hands the robotic saw
+      handpiece back to the scrub nurse around 1863s.
+    query_kind: q2
+    params:
+      qtext: scrub nurse hands saw or retractor to surgeon
+      limit: 3
+    expected_entities: []
+    expected_timestamps_ms:
+      - 1863000
+    expected_exact_answer: 038-ev-0328
+  - id: q038_12
+    category: Q3_PROTOCOL_BREACH
+    prompt: "List all critical-target contacts made by scrub_nurse after
+      contamination at t=176000ms without an intervening reset (format:
+      entity->critical_target@t_ms, comma-separated)."
+    query_kind: q3
+    params:
+      entity: scrub_nurse
+      t_contaminated: 176000
+    expected_entities:
+      - mako_robot
+      - scrub_nurse
+      - surgeon_main
+    expected_timestamps_ms:
+      - 205000
+      - 220000
+      - 235000
+      - 315000
+      - 406000
+      - 435000
+      - 455000
+      - 515000
+      - 532000
+      - 550000
+      - 555000
+      - 588000
+      - 640000
+    expected_exact_answer: scrub_nurse->mako_robot@205000,scrub_nurse->mako_robot@220000,scrub_nurse->mako_robot@235000,scrub_nurse->mako_robot@315000,scrub_nurse->mako_robot@406000,scrub_nurse->mako_robot@435000,scrub_nurse->mako_robot@455000,scrub_nurse->mako_robot@515000,scrub_nurse->mako_robot@532000,scrub_nurse->mako_robot@550000,scrub_nurse->mako_robot@555000,scrub_nurse->mako_robot@588000,scrub_nurse->surgeon_main@640000
+  - id: q038_13
+    category: Q3_PROTOCOL_BREACH
+    prompt: "List all critical-target contacts involving instrument_table after
+      contamination at t=185000ms without an intervening reset (format:
+      entity->critical_target@t_ms, comma-separated)."
+    query_kind: q3
+    params:
+      entity: instrument_table
+      t_contaminated: 185000
+    expected_entities:
+      - instrument_table
+      - surgeon_main
+    expected_timestamps_ms:
+      - 1545000
+      - 1970000
+      - 2046000
+      - 2208000
+      - 2219000
+      - 2285000
+    expected_exact_answer: instrument_table->surgeon_main@1545000,instrument_table->surgeon_main@1970000,instrument_table->surgeon_main@2046000,instrument_table->surgeon_main@2208000,instrument_table->surgeon_main@2219000,instrument_table->surgeon_main@2285000
+  - id: q038_14
+    category: Q3_RESET_NEGATION
+    prompt: List critical-target contacts made by surgeon_main after t=640000ms
+      before any intervening reset (answer none if REGLOVE at 641000ms clears
+      it).
+    query_kind: q3
+    params:
+      entity: surgeon_main
+      t_contaminated: 640000
+    expected_entities: []
+    expected_timestamps_ms: []
+    expected_exact_answer: none
+  - id: q038_15
+    category: Q4_WHATIF
+    prompt: "If breach event 038-ev-0021 (t=172000ms) is cut, how many entities are
+      saved and how many protocol breaches prevented (format:
+      saved=N;prevented=M)?"
+    query_kind: q4
+    params:
+      cut:
+        - 038-ev-0021
+    expected_entities: []
+    expected_timestamps_ms: []
+    expected_exact_answer: saved=0;prevented=1
+  - id: q038_16
+    category: Q4_WHATIF
+    prompt: "If the first 6 early Mako breach events (038-ev-0016..038-ev-0050) are
+      cut, how many entities are saved and protocol breaches prevented (format:
+      saved=N;prevented=M)?"
+    query_kind: q4
+    params:
+      cut:
+        - 038-ev-0016
+        - 038-ev-0021
+        - 038-ev-0026
+        - 038-ev-0032
+        - 038-ev-0034
+        - 038-ev-0050
+    expected_entities: []
+    expected_timestamps_ms: []
+    expected_exact_answer: saved=0;prevented=22
+  - id: q038_17
+    category: Q4_WHATIF
+    prompt: "If all 30 circulator breach events are prevented, how many sterile
+      entities are saved and protocol breaches prevented (format:
+      saved=N;prevented=M)?"
+    query_kind: q4
+    params:
+      cut: *a1
+    expected_entities:
+      - drill
+      - implant_tray
+      - instrument_table
+      - mako_robot
+      - mayo_stand
+      - retractor
+      - saw_handpiece
+      - scrub_nurse
+      - suction_tube
+    expected_timestamps_ms: []
+    expected_exact_answer: saved=9;prevented=348
+  - id: q038_18
+    category: Q5_SIGNATURE
+    prompt: "What is the overall breach count and total contaminated entity count
+      for surgery 038 (format: breaches=N;contaminated=M)?"
+    query_kind: q5
+    params: {}
+    expected_entities:
+      - drill
+      - implant_tray
+      - instrument_table
+      - mako_robot
+      - mayo_stand
+      - patient_site
+      - retractor
+      - saw_handpiece
+      - scrub_nurse
+      - suction_tube
+      - surgeon_assist
+      - surgeon_main
+    expected_timestamps_ms: []
+    expected_exact_answer: breaches=33;contaminated=12

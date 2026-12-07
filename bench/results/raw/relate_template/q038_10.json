@@ -1,0 +1,14 @@
+{
+  "question_id": "q038_10",
+  "runner_id": "relate_template",
+  "answer_text": "038-ev-0460",
+  "cited_entities": [],
+  "cited_timestamps_ms": [
+    2475000
+  ],
+  "latency_ms": 4.058,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd_cost": 0,
+  "cached": false
+}

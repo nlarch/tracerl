@@ -44,14 +44,15 @@ export class RelateTemplateRunner implements BenchmarkRunner {
         queriesDir: this.queriesDir,
       });
       latencyMs = res.elapsedMs;
-      answerText = res.data
-        .map((b) => {
-          citedEntities.add(b.non_sterile_entity);
-          citedEntities.add(b.sterile_entity);
-          citedTimestamps.push(b.t_ms);
-          return `${b.non_sterile_entity}->${b.sterile_entity}@${b.t_ms}`;
-        })
-        .join(",");
+      answerText =
+        res.data
+          .map((b) => {
+            citedEntities.add(b.non_sterile_entity);
+            citedEntities.add(b.sterile_entity);
+            citedTimestamps.push(b.t_ms);
+            return `${b.non_sterile_entity}->${b.sterile_entity}@${b.t_ms}`;
+          })
+          .join(",") || "none";
     } else if (question.query_kind === "q1") {
       const res = runQ1Propagation(adapter, {
         src: String(question.params["src"] ?? ""),
@@ -62,13 +63,14 @@ export class RelateTemplateRunner implements BenchmarkRunner {
         queriesDir: this.queriesDir,
       });
       latencyMs = res.elapsedMs;
-      answerText = res.data
-        .map((h) => {
-          citedEntities.add(h.entity);
-          citedTimestamps.push(h.contaminated_at_ms);
-          return `${h.entity}@${h.contaminated_at_ms}`;
-        })
-        .join(",");
+      answerText =
+        res.data
+          .map((h) => {
+            citedEntities.add(h.entity);
+            citedTimestamps.push(h.contaminated_at_ms);
+            return `${h.entity}@${h.contaminated_at_ms}`;
+          })
+          .join(",") || "none";
     } else if (question.query_kind === "q2") {
       const qtext = String(question.params["qtext"] ?? question.prompt);
       const qvec = await this.embedder.embed(qtext);
@@ -90,14 +92,15 @@ export class RelateTemplateRunner implements BenchmarkRunner {
         queriesDir: this.queriesDir,
       });
       latencyMs = res.elapsedMs;
-      answerText = res.data
-        .map((b) => {
-          citedEntities.add(b.entity);
-          citedEntities.add(b.critical_target);
-          citedTimestamps.push(b.t_ms);
-          return `${b.entity}->${b.critical_target}@${b.t_ms}`;
-        })
-        .join(",");
+      answerText =
+        res.data
+          .map((b) => {
+            citedEntities.add(b.entity);
+            citedEntities.add(b.critical_target);
+            citedTimestamps.push(b.t_ms);
+            return `${b.entity}->${b.critical_target}@${b.t_ms}`;
+          })
+          .join(",") || "none";
     } else if (question.query_kind === "q4") {
       const res = runQ4WhatIf(adapter, {
         cut: Array.isArray(question.params["cut"])

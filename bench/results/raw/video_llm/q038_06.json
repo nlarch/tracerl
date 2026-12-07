@@ -1,0 +1,22 @@
+{
+  "question_id": "q038_06",
+  "runner_id": "video_llm",
+  "answer_text": "Following the scrub nurse contamination at t=176000ms, the sterile entities contaminated downstream are scrub_nurse@t_ms, sterile_instruments@t_ms, mayo_stand@t_ms, and sterile_drape@t_ms.",
+  "cited_entities": [
+    "scrub_nurse",
+    "sterile_instruments",
+    "mayo_stand",
+    "sterile_drape"
+  ],
+  "cited_timestamps_ms": [
+    176000,
+    182000,
+    188000,
+    194000
+  ],
+  "latency_ms": 6009.667,
+  "input_tokens": 184184,
+  "output_tokens": 157,
+  "usd_cost": 0.055648,
+  "cached": false
+}

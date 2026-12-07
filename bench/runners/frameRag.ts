@@ -83,7 +83,13 @@ export function createGeminiFrameRagSynthesizer(options: {
         choices?: Array<{ message?: { content?: string } }>;
         usage?: { prompt_tokens?: number; completion_tokens?: number; cost?: number };
       };
-      const parsed = JSON.parse(payload.choices?.[0]?.message?.content ?? "{}") as {
+      const rawContent = payload.choices?.[0]?.message?.content ?? "{}";
+      const fenced = /```(?:json)?\s*\n?([\s\S]*?)\n?```/i.exec(rawContent.trim());
+      const cleaned = fenced?.[1] ? fenced[1].trim() : rawContent.trim();
+      const first = cleaned.indexOf("{");
+      const last = cleaned.lastIndexOf("}");
+      const jsonStr = first !== -1 && last > first ? cleaned.slice(first, last + 1) : cleaned;
+      const parsed = JSON.parse(jsonStr) as {
         answer_text?: string;
         cited_entities?: string[];
         cited_timestamps_ms?: number[];

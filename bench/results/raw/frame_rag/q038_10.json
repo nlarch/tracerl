@@ -1,0 +1,16 @@
+{
+  "question_id": "q038_10",
+  "runner_id": "frame_rag",
+  "answer_text": "The event ID for postoperative cleanup and C-arm imaging preparation around 2475s is 038-ev-0460.",
+  "cited_entities": [
+    "038-ev-0460"
+  ],
+  "cited_timestamps_ms": [
+    2475000
+  ],
+  "latency_ms": 786.726,
+  "input_tokens": 465,
+  "output_tokens": 90,
+  "usd_cost": 0.000365,
+  "cached": false
+}

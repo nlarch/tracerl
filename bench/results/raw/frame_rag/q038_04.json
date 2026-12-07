@@ -1,0 +1,12 @@
+{
+  "question_id": "q038_04",
+  "runner_id": "frame_rag",
+  "answer_text": "none",
+  "cited_entities": [],
+  "cited_timestamps_ms": [],
+  "latency_ms": 483.782,
+  "input_tokens": 381,
+  "output_tokens": 31,
+  "usd_cost": 0.000192,
+  "cached": false
+}

@@ -1,0 +1,12 @@
+{
+  "question_id": "q038_02",
+  "runner_id": "video_llm",
+  "answer_text": "Excluding circulator breaches, no non-sterile to sterile breach contacts remain in surgery 038.",
+  "cited_entities": [],
+  "cited_timestamps_ms": [],
+  "latency_ms": 7246.662,
+  "input_tokens": 184184,
+  "output_tokens": 51,
+  "usd_cost": 0.055383,
+  "cached": false
+}

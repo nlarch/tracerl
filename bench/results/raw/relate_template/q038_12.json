@@ -1,0 +1,30 @@
+{
+  "question_id": "q038_12",
+  "runner_id": "relate_template",
+  "answer_text": "scrub_nurse->mako_robot@205000,scrub_nurse->mako_robot@220000,scrub_nurse->mako_robot@235000,scrub_nurse->mako_robot@315000,scrub_nurse->mako_robot@406000,scrub_nurse->mako_robot@435000,scrub_nurse->mako_robot@455000,scrub_nurse->mako_robot@515000,scrub_nurse->mako_robot@532000,scrub_nurse->mako_robot@550000,scrub_nurse->mako_robot@555000,scrub_nurse->mako_robot@588000,scrub_nurse->surgeon_main@640000",
+  "cited_entities": [
+    "mako_robot",
+    "scrub_nurse",
+    "surgeon_main"
+  ],
+  "cited_timestamps_ms": [
+    205000,
+    220000,
+    235000,
+    315000,
+    406000,
+    435000,
+    455000,
+    515000,
+    532000,
+    550000,
+    555000,
+    588000,
+    640000
+  ],
+  "latency_ms": 0.921,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd_cost": 0,
+  "cached": false
+}

@@ -1,0 +1,12 @@
+{
+  "question_id": "q038_16",
+  "runner_id": "frame_rag",
+  "answer_text": "Based on the provided captions and event snippets, there is no mention of the specific entities saved or protocol breaches prevented by cutting the first 6 early Mako breach events (038-ev-0016..038-ev-0050).",
+  "cited_entities": [],
+  "cited_timestamps_ms": [],
+  "latency_ms": 710.292,
+  "input_tokens": 402,
+  "output_tokens": 86,
+  "usd_cost": 0.000336,
+  "cached": false
+}

@@ -1,0 +1,22 @@
+{
+  "question_id": "q038_17",
+  "runner_id": "relate_template",
+  "answer_text": "saved=9;prevented=348",
+  "cited_entities": [
+    "drill",
+    "implant_tray",
+    "instrument_table",
+    "mako_robot",
+    "mayo_stand",
+    "retractor",
+    "saw_handpiece",
+    "scrub_nurse",
+    "suction_tube"
+  ],
+  "cited_timestamps_ms": [],
+  "latency_ms": 559.73,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd_cost": 0,
+  "cached": false
+}

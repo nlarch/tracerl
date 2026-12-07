@@ -1,0 +1,17 @@
+{
+  "question_id": "q038_04",
+  "runner_id": "video_llm",
+  "answer_text": "Following the contamination of the mako_robot at t=125000ms, no other sterile entities are contaminated downstream before the drape reset at t=160000ms.",
+  "cited_entities": [
+    "mako_robot"
+  ],
+  "cited_timestamps_ms": [
+    125000,
+    160000
+  ],
+  "latency_ms": 10223.592,
+  "input_tokens": 184188,
+  "output_tokens": 102,
+  "usd_cost": 0.055511,
+  "cached": false
+}

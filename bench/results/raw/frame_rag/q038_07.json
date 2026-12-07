@@ -1,0 +1,12 @@
+{
+  "question_id": "q038_07",
+  "runner_id": "frame_rag",
+  "answer_text": "Based on the provided snippets, there is no mention of patient site contamination at t=368000ms or any subsequent downstream contaminations.",
+  "cited_entities": [],
+  "cited_timestamps_ms": [],
+  "latency_ms": 618.837,
+  "input_tokens": 357,
+  "output_tokens": 60,
+  "usd_cost": 0.000257,
+  "cached": false
+}

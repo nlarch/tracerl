@@ -1,0 +1,16 @@
+{
+  "question_id": "q038_11",
+  "runner_id": "frame_rag",
+  "answer_text": "The primary surgeon hands the robotic saw handpiece back to the scrub nurse at 1863000 ms.",
+  "cited_entities": [
+    "038-ev-0328"
+  ],
+  "cited_timestamps_ms": [
+    1863000
+  ],
+  "latency_ms": 554.49,
+  "input_tokens": 405,
+  "output_tokens": 83,
+  "usd_cost": 0.000329,
+  "cached": false
+}

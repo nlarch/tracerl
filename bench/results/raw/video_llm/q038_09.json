@@ -1,0 +1,16 @@
+{
+  "question_id": "q038_09",
+  "runner_id": "video_llm",
+  "answer_text": "The primary surgeon grabs the Mako robotic arm to begin bone resection at timestamp 1625s.",
+  "cited_entities": [
+    "Mako robotic arm"
+  ],
+  "cited_timestamps_ms": [
+    1625000
+  ],
+  "latency_ms": 13360.797,
+  "input_tokens": 184168,
+  "output_tokens": 74,
+  "usd_cost": 0.055435,
+  "cached": false
+}
