@@ -4,8 +4,38 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests",
-    "build": "tsc --noEmit"
+    "predev": "tsx scripts/build-fixtures.ts",
+    "dev": "vite",
+    "seed": "tsx scripts/build-fixtures.ts",
+    "prebuild": "tsx scripts/build-fixtures.ts",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "check": "npm run seed && tsc -b && vitest run",
+    "e2e": "playwright test",
+    "mcp:check": "tsx scripts/mcpHandshake.ts",
+    "cartridge:rl": "tsx scripts/buildRl.ts"
+  },
+  "dependencies": {
+    "@relate/relate-wasm": "1.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@v2r/core": "0.1.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
   }
 }

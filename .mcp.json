@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "or-038": {
+      "command": "relate",
+      "args": ["serve", "--database", "cartridges/038/scene.rl", "--mcp", "stdio", "--read-only", "--safe", "--query-timeout-secs", "30"]
+    },
+    "or-007": {
+      "command": "relate",
+      "args": ["serve", "--database", "cartridges/007/scene.rl", "--mcp", "stdio", "--read-only", "--safe", "--query-timeout-secs", "30"]
+    },
+    "or-008": {
+      "command": "relate",
+      "args": ["serve", "--database", "cartridges/008/scene.rl", "--mcp", "stdio", "--read-only", "--safe", "--query-timeout-secs", "30"]
+    }
+  }
+}

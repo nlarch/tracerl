@@ -1,0 +1,114 @@
+/**
+ * Runs the causal queries on a hydrated engine and derives view models.
+ * Every number shown in the UI comes from these WASM results + live timers.
+ */
+import { z } from "zod";
+import type { RelateEngine } from "../db/engine";
+import { CRITICAL_TARGETS, Q3 } from "../queries/cypher";
+import type { SeedContact, SeedPayload } from "./schema";
+import type { Scenario } from "./oracle";
+import { propagate, type BreachRow, type ContaminationRow } from "./propagate";
+
+export type { BreachRow, ContaminationRow };
+
+const Q3Row = z.object({ contaminated: z.string(), critical_target: z.string(), t_ms: z.number(), event_id: z.string() });
+export type ProtocolRow = z.infer<typeof Q3Row>;
+
+export interface Analysis {
+  breaches: BreachRow[];
+  contaminated: ContaminationRow[];
+  protocol: ProtocolRow[];
+  hops: number;
+  latencyMs: { q0: number; q1: number; q3: number };
+}
+
+export function runCausal(engine: RelateEngine, seed: SeedPayload, sc: Scenario): Analysis {
+  const p = propagate(engine, seed, sc);
+  const q3 = engine.run(Q3, {
+    cut: sc.cut,
+    virtual_resets: sc.virtual_resets,
+    critical: [...CRITICAL_TARGETS],
+    contaminated: p.arrivals.map((a) => ({ entity: a.entity, t_ms: a.t_ms })),
+  });
+  const seen = new Set<string>();
+  const protocol = z
+    .array(Q3Row)
+    .parse(q3.rows)
+    .filter((r) => {
+      const k = `${r.event_id}|${r.contaminated}|${r.critical_target}`;
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  return {
+    breaches: p.breaches,
+    contaminated: p.contaminated,
+    protocol,
+    hops: p.hops,
+    latencyMs: { q0: p.ms.q0, q1: p.ms.q1, q3: q3.wallMs },
+  };
+}
+
+export interface WhatIfDiff {
+  saved: string[];
+  breachesPrevented: number;
+  protocolPrevented: number;
+  ms: number;
+}
+
+/** Q4: scenario vs baseline, zero mutation. */
+export function diffScenario(baseline: Analysis, scenario: Analysis): WhatIfDiff {
+  const scen = new Set(scenario.contaminated.map((c) => c.entity));
+  const pk = (r: ProtocolRow): string => `${r.event_id}|${r.critical_target}`;
+  const scenP = new Set(scenario.protocol.map(pk));
+  const scenB = new Set(scenario.breaches.map((b) => b.event_id));
+  return {
+    saved: baseline.contaminated.map((c) => c.entity).filter((e) => !scen.has(e)),
+    breachesPrevented: new Set(baseline.breaches.map((b) => b.event_id).filter((e) => !scenB.has(e))).size,
+    protocolPrevented: new Set(baseline.protocol.map(pk).filter((k) => !scenP.has(k))).size,
+    ms: scenario.latencyMs.q0 + scenario.latencyMs.q1 + scenario.latencyMs.q3,
+  };
+}
+
+export type EdgeState = "sterile" | "nonsterile" | "breach" | "propagation" | "saved" | "cut";
+
+export const EDGE_STYLE: Record<EdgeState, { color: string; label: string }> = {
+  sterile: { color: "#22c55e", label: "Sterile contact" },
+  nonsterile: { color: "#3b82f6", label: "Non-sterile contact" },
+  breach: { color: "#ef4444", label: "Breach origin" },
+  propagation: { color: "#f59e0b", label: "Contamination propagation" },
+  saved: { color: "#2dd4bf", label: "Saved (what-if)" },
+  cut: { color: "#64748b", label: "Cut (what-if)" },
+};
+
+export function chainEventIds(a: Analysis): Set<string> {
+  return new Set(a.contaminated.flatMap((c) => c.witness_chain));
+}
+
+export function classifyContacts(
+  seed: SeedPayload,
+  baseline: Analysis,
+  scenario: Analysis | null,
+  sc: Scenario | null,
+): Map<SeedContact, EdgeState> {
+  const ent = new Map(seed.entities.map((e) => [e.id, e]));
+  const sterileAt = (id: string, t: number): boolean => {
+    const e = ent.get(id);
+    return e !== undefined && e.sterile_from_ms !== null && e.sterile_from_ms <= t;
+  };
+  const breachIds = new Set(baseline.breaches.map((b) => b.event_id));
+  const chainIds = chainEventIds(baseline);
+  const scenChain = scenario ? chainEventIds(scenario) : null;
+  const scenBreach = scenario ? new Set(scenario.breaches.map((b) => b.event_id)) : null;
+  const out = new Map<SeedContact, EdgeState>();
+  for (const c of seed.contacts) {
+    let s: EdgeState;
+    if (sc?.cut.includes(c.event_id)) s = "cut";
+    else if (breachIds.has(c.event_id)) s = scenBreach && !scenBreach.has(c.event_id) ? "saved" : "breach";
+    else if (chainIds.has(c.event_id)) s = scenChain && !scenChain.has(c.event_id) ? "saved" : "propagation";
+    else if (!sterileAt(c.from, c.t_ms) || !sterileAt(c.to, c.t_ms)) s = "nonsterile";
+    else s = "sterile";
+    out.set(c, s);
+  }
+  return out;
+}

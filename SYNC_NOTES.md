@@ -1,5 +1,15 @@
 # Sync Notes (`SYNC_NOTES.md`)
 
+## [Synchro 1 Merged to `main`] Both Tracks Unified (`feat/backend-core` + `feat/web-mcp`)
+- **Date:** 2026-12-07
+- **Status:** `main` now contains both `queries/*.cypher` + `@v2r/core` (`unpackSeedGraph`, `exportSeed`, `verifyCartridge`) + `packages/compiler` + `bench/` AND `packages/web` + `.mcp.json` + `docs/mcp.md` + `vercel.json`.
+- **Action needed for `packages/web/scripts/coreAdapter.ts` (Arthur):**
+  - `exportSeed` in `packages/core/src/db/seedExport.ts` packs event 384-dim embeddings into `embeddings_f16_b64` and omits `event.embedding` from `seed.graph.events` to keep `scene.seed.json` compact.
+  - Please update `coreCartridgeToWeb` in `packages/web/scripts/coreAdapter.ts` to reconstruct the full `CanonicalGraph` via `unpackSeedGraph(core)` from `@v2r/core` instead of calling `CanonicalGraphSchema.parse(core.graph)` directly (which fails when `event.embedding` is stored in `embeddings_f16_b64`).
+  - Also check alignment between `packages/web/src/queries/cypher.ts` and canonical `queries/q0..q5.cypher` before real cartridges (`038`, `007`, `008`) land on `main`.
+
+---
+
 ## [T1.1 + T1.2 Ready to Merge] `feat/backend-core` -> `main` (Unblocks UI / `packages/web`)
 - **Date:** 2026-12-07
 - **Branch:** `feat/backend-core`
@@ -8,4 +18,13 @@
   1. **Parameterized Cypher 25 queries** in `queries/` (`q0_breaches.cypher` through `q5_signature.cypher` + `queries/params.json`), verified strictly compliant with `RELATE_GROUND_TRUTH.md` (zero `CYPHER 5`, zero `COMBINE`, portable WRRF via two `CALL () { MATCH ... SEARCH ... }` subqueries).
   2. **Dual serializer & WASM hydrator** in `packages/core/src/db/` (`writeCartridgeIsolated`, `exportSeed`, `hydrateWasm`, `unpackSeedGraph`, `float16.ts`, `runner.ts`).
   3. **Ready-to-boot toy-or cartridge artifacts** in `fixtures/toy-or/` (`scene.seed.json`, `manifest.json`, `scene.rl`, `graph.json`, `expected.json`) with exact parity verified across `Node (.rl) === WASM (:memory:) === TS Oracle`.
-- **Action:** `feat/backend-core` is pushed and ready to merge into `main` to unblock UI integration while backend continues on T1.3, T1.5, and T1.7.
+
+---
+
+## 2026-12-07 — Track 0 & Web Track Status (`feat/web-mcp`)
+1. **Workspace + `make check`: OK** since `0f876e9`. `@v2r/web` keeps its own toolchain (Vite 8, React 19, TS 7, Vitest 5) as workspace devDependencies, so the root `package-lock.json` changes when web deps change — unavoidable with npm workspaces, please accept those hunks on merge. `@v2r/web` scripts `typecheck` / `test` plug into `make check` unchanged.
+2. **`packages/core` (T0.4): consumed.** Build-time adapter `packages/web/scripts/coreAdapter.ts` converts core `CanonicalGraph` / `SeedPayload` / `Manifest` into a compact web seed (float16 embeddings). The browser never imports `@v2r/core` (it pulls `yaml` + optional transformers).
+3. **`fixtures/toy-or` (T0.5): consumed.** It is the default web cartridge. `packages/web/test/coreParity.test.ts` proves Relate WASM reproduces `expected.json` and the core oracle for Q0, Q1 (incl. witness chains), Q2 top match, Q3, both Q4 what-ifs and Q5. Extra demo fixtures: `packages/web/fixtures/synthetic.ts` (`toy-chain`, `toy-contained`).
+4. **No `queries/*.cypher`.** Local Q0–Q5 in `packages/web/src/queries/cypher.ts`, verified in the real Relate WASM 1.5.0 engine against a TS oracle (`src/domain/oracle.ts`). Q1 follows ADR-001: one frontier hop per statement (earliest contact per neighbour reset-epoch), driven ≤ 6 times by `packages/web/src/domain/propagate.ts` with exact dominance pruning; proven equal to an exhaustive DFS oracle on 40 random graphs × 3 scenarios, 5,000-edge dense graph in ~0.3 s. Q4 = the same Q0/Q1/Q3 statements re-run with `$cut` / `$virtual_resets` (zero mutation), diffed against the baseline.
+5. **Ask for T1.1 `exportSeed`:** resolved via `unpackSeedGraph` in `@v2r/core` (see Synchro 1 note above). `packages/web/scripts/build-fixtures.ts` auto-links `cartridges/{038,007,008,038-4min}/{scene.seed.json,manifest.json}` when they validate against core's schemas, and logs why otherwise.
+6. **Q5 circulator degree** uses the registry id `circulator` (role strings differ between registry and fixtures).
