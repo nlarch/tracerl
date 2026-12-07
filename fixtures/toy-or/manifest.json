@@ -1,0 +1,20 @@
+{
+  "cartridge_id": "toy-or",
+  "video_file": "toy-or-synthetic.mp4",
+  "video_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "video_size_bytes": 8000000,
+  "duration_ms": 80000,
+  "graph_sha256": "f2520c8c71f0e3d9a0f5a445ee4b93f05710203210a411e1db9f8a966b22f788",
+  "seed_size_bytes": 30311,
+  "rl_size_bytes": 212992,
+  "compression_ratio": 37.56,
+  "counts": {
+    "entities": 6,
+    "zones": 4,
+    "windows": 2,
+    "events": 16,
+    "contacts": 6,
+    "corrections": 0
+  },
+  "compiled_at": "2026-12-07T00:00:00.000Z"
+}

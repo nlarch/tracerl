@@ -1,0 +1,29 @@
+{
+  "q0_breaches": {
+    "cut": []
+  },
+  "q1_propagation": {
+    "src": "mayo_stand",
+    "t0": 20000,
+    "cut": [],
+    "virtual_resets": []
+  },
+  "q2_hybrid": {
+    "qtext": "circulator brushes unsterile sleeve against sterile mayo stand",
+    "qvec": [],
+    "limit": 5
+  },
+  "q3_protocol_breach": {
+    "entity": "scalpel",
+    "t_contaminated": 40000,
+    "cut": [],
+    "virtual_resets": [],
+    "critical_targets": ["patient_site", "surgeon_main", "surgeon_assist", "mako_robot"]
+  },
+  "q4_whatif": {
+    "cut": ["ev06"],
+    "virtual_resets": [],
+    "critical_targets": ["patient_site", "surgeon_main", "surgeon_assist", "mako_robot"]
+  },
+  "q5_signature": {}
+}
