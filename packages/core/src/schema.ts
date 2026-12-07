@@ -234,9 +234,19 @@ export const ManifestSchema = z.object({
 });
 export type Manifest = z.infer<typeof ManifestSchema>;
 
+export const SeedEventNodeSchema = EventNodeSchema.omit({ embedding: true }).extend({
+  embedding: EmbeddingVectorSchema.optional(),
+});
+export type SeedEventNode = z.infer<typeof SeedEventNodeSchema>;
+
+export const SeedGraphSchema = CanonicalGraphSchema.omit({ events: true }).extend({
+  events: z.array(SeedEventNodeSchema),
+});
+export type SeedGraph = z.infer<typeof SeedGraphSchema>;
+
 export const SeedPayloadSchema = z.object({
   version: z.literal("1.0"),
-  graph: CanonicalGraphSchema.optional(),
+  graph: SeedGraphSchema.optional(),
   embeddings_f16_b64: z.string().min(1).optional(),
   preset_embeddings: z.array(PresetEmbeddingSchema),
   manifest: ManifestSchema,
