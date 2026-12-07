@@ -1,17 +1,19 @@
 /**
  * Prepares `public/cartridges/` for the static app:
- *  1. Synthetic fixtures (toy-or, toy-or-b) → scene.seed.json + manifest.json,
- *     with counts measured by hydrating the real Relate WASM engine in Node.
- *  2. Real cartridges from the repo-root `cartridges/<id>/` (feat/backend-core)
- *     are picked up automatically when present and schema-valid.
- *  3. Writes `public/cartridges/index.json` (default = best real cartridge).
+ *  1. Canonical `fixtures/toy-or/graph.json` (Track 0, @v2r/core contract).
+ *  2. Extra web fixtures (toy-chain, toy-contained) from fixtures/synthetic.ts.
+ *  3. Real cartridges `cartridges/<id>/{scene.seed.json,manifest.json}`
+ *     (feat/backend-core), linked automatically when present and valid.
+ * Counts are measured by hydrating the real Relate WASM engine in Node.
+ * Writes `public/cartridges/index.json` (default = best real cartridge).
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FIXTURES, buildSeed } from "../fixtures/toyOr";
+import { FIXTURES, buildSeed } from "../fixtures/synthetic";
 import { CartridgeIndex, Manifest, SeedPayload, type CartridgeIndexEntry } from "../src/domain/schema";
 import { newEngine } from "../test/wasmNode";
+import { coreCartridgeToWeb, graphToWebSeed, mockPresets } from "./coreAdapter";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const webRoot = resolve(here, "..");
@@ -23,29 +25,65 @@ mkdirSync(outRoot, { recursive: true });
 
 const entries: CartridgeIndexEntry[] = [];
 
-for (const def of FIXTURES) {
-  const seed = SeedPayload.parse(buildSeed(def));
-  const dir = join(outRoot, def.id);
-  mkdirSync(dir, { recursive: true });
-  const seedJson = JSON.stringify(seed);
-  writeFileSync(join(dir, "scene.seed.json"), seedJson);
+function measure(seed: SeedPayload): { nodes: number; edges: number } {
   const eng = newEngine();
   const rep = eng.hydrate(seed);
   eng.dispose();
-  const manifest = Manifest.parse({
-    id: def.id,
-    title: def.title,
-    synthetic: true,
-    video: null,
-    artifacts: { seed_bytes: Buffer.byteLength(seedJson), rl_bytes: null },
-    counts: { nodes: rep.nodes, edges: rep.edges, events: seed.events.length, entities: seed.entities.length },
-    healing_fixes_count: seed.cartridge.healing_fixes_count,
-    generated_by: "packages/web/scripts/build-fixtures.ts",
-  });
-  writeFileSync(join(dir, "manifest.json"), JSON.stringify(manifest, null, 2));
-  entries.push({ id: def.id, label: `${def.id} (synthetic)`, path: `cartridges/${def.id}`, synthetic: true });
+  return { nodes: rep.nodes, edges: rep.edges };
 }
 
+function emit(seed: SeedPayload, manifestFor: (m: { seed_bytes: number; nodes: number; edges: number }) => Manifest, label: string): void {
+  const id = seed.cartridge.id;
+  const dir = join(outRoot, id);
+  mkdirSync(dir, { recursive: true });
+  const seedJson = JSON.stringify(seed);
+  writeFileSync(join(dir, "scene.seed.json"), seedJson);
+  const manifest = manifestFor({ seed_bytes: Buffer.byteLength(seedJson), ...measure(seed) });
+  writeFileSync(join(dir, "manifest.json"), JSON.stringify(manifest, null, 2));
+  entries.push({ id, label, path: `cartridges/${id}`, synthetic: seed.cartridge.synthetic });
+}
+
+const syntheticManifest =
+  (seed: SeedPayload, generatedBy: string) =>
+  (m: { seed_bytes: number; nodes: number; edges: number }): Manifest =>
+    Manifest.parse({
+      id: seed.cartridge.id,
+      title: seed.cartridge.title,
+      synthetic: true,
+      video: null,
+      artifacts: { seed_bytes: m.seed_bytes, rl_bytes: null },
+      counts: { nodes: m.nodes, edges: m.edges, events: seed.events.length, entities: seed.entities.length },
+      healing_fixes_count: seed.cartridge.healing_fixes_count,
+      generated_by: generatedBy,
+    });
+
+// 1. Canonical toy-or (Track 0).
+const toyGraphPath = join(repoRoot, "fixtures/toy-or/graph.json");
+if (existsSync(toyGraphPath)) {
+  const expected = JSON.parse(readFileSync(join(repoRoot, "fixtures/toy-or/expected.json"), "utf8")) as {
+    q2_preset_top_match?: { query_text: string };
+  };
+  const presets = await mockPresets([
+    ...(expected.q2_preset_top_match
+      ? [{ id: "sleeve_breach", label: "Sleeve touches sterile stand", query_text: expected.q2_preset_top_match.query_text }]
+      : []),
+    { id: "scalpel_handover", label: "Scalpel handover", query_text: "scrub nurse hands scalpel to surgeon" },
+    { id: "reglove", label: "Reglove / reset", query_text: "scrub nurse performs sterile reglove" },
+  ]);
+  const seed = graphToWebSeed(JSON.parse(readFileSync(toyGraphPath, "utf8")), presets, {
+    synthetic: true,
+    title: "toy-or — canonical synthetic fixture",
+  });
+  emit(seed, syntheticManifest(seed, "fixtures/toy-or/graph.json via packages/web/scripts/build-fixtures.ts"), "toy-or (synthetic)");
+}
+
+// 2. Extra web fixtures.
+for (const def of FIXTURES) {
+  const seed = SeedPayload.parse(buildSeed(def));
+  emit(seed, syntheticManifest(seed, "packages/web/fixtures/synthetic.ts"), `${def.id} (synthetic)`);
+}
+
+// 3. Real cartridges.
 const REAL = [
   { id: "038", label: "038 · 47 min" },
   { id: "007", label: "007 · 62 min" },
@@ -56,28 +94,25 @@ for (const r of REAL) {
   const src = join(repoRoot, "cartridges", r.id);
   const seedPath = join(src, "scene.seed.json");
   const manPath = join(src, "manifest.json");
-  let path: string | null = null;
-  if (existsSync(seedPath) && existsSync(manPath)) {
-    const seedOk = SeedPayload.safeParse(JSON.parse(readFileSync(seedPath, "utf8")));
-    const manOk = Manifest.safeParse(JSON.parse(readFileSync(manPath, "utf8")));
-    if (seedOk.success && manOk.success) {
-      const dir = join(outRoot, r.id);
-      mkdirSync(dir, { recursive: true });
-      copyFileSync(seedPath, join(dir, "scene.seed.json"));
-      copyFileSync(manPath, join(dir, "manifest.json"));
-      path = `cartridges/${r.id}`;
-      console.log(`[cartridges] ${r.id}: real cartridge linked (${statSync(seedPath).size} B seed)`);
-    } else {
-      console.warn(
-        `[cartridges] ${r.id}: present but does not match the web seed contract — see SYNC_NOTES.md`,
-        seedOk.error?.issues.slice(0, 3) ?? manOk.error?.issues.slice(0, 3),
-      );
-    }
+  if (!existsSync(seedPath) || !existsSync(manPath)) {
+    entries.push({ id: r.id, label: r.label, path: null, synthetic: false });
+    continue;
   }
-  entries.push({ id: r.id, label: r.label, path, synthetic: false });
+  try {
+    const { seed, manifest } = coreCartridgeToWeb(
+      JSON.parse(readFileSync(seedPath, "utf8")),
+      JSON.parse(readFileSync(manPath, "utf8")),
+    );
+    emit(seed, manifest, r.label);
+    console.log(`[cartridges] ${r.id}: real cartridge linked`);
+  } catch (e) {
+    console.warn(`[cartridges] ${r.id}: present but not loadable by the web — see SYNC_NOTES.md\n`, e instanceof Error ? e.message.slice(0, 800) : e);
+    entries.push({ id: r.id, label: r.label, path: null, synthetic: false });
+  }
 }
 
 const firstReal = ["038", "038-4min", "007", "008"].find((id) => entries.find((e) => e.id === id)?.path);
-const index = CartridgeIndex.parse({ default: firstReal ?? "toy-or", cartridges: entries });
+const firstAny = ["toy-or", "toy-chain"].find((id) => entries.find((e) => e.id === id)?.path);
+const index = CartridgeIndex.parse({ default: firstReal ?? firstAny ?? entries[0]?.id, cartridges: entries });
 writeFileSync(join(outRoot, "index.json"), JSON.stringify(index, null, 2));
 console.log(`[cartridges] default=${index.default}; available=${entries.filter((e) => e.path).map((e) => e.id).join(", ")}`);

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { buildSeed, TOY_OR } from "../fixtures/toyOr";
+import { buildSeed, TOY_CHAIN } from "../fixtures/synthetic";
 import { classifyContacts, diffScenario, runCausal } from "../src/domain/analysis";
 import { BASELINE } from "../src/domain/oracle";
 import { newEngine } from "./wasmNode";
 
-describe("swimlane edge states on toy-or", () => {
-  const seed = buildSeed(TOY_OR);
+describe("swimlane edge states on toy-chain", () => {
+  const seed = buildSeed(TOY_CHAIN);
   const eng = newEngine();
   eng.hydrate(seed);
   const base = runCausal(eng, seed, BASELINE);

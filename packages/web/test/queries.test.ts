@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { buildSeed, TOY_OR, TOY_OR_B } from "../fixtures/toyOr";
+import { buildSeed, TOY_CHAIN, TOY_CONTAINED } from "../fixtures/synthetic";
 import { SeedPayload } from "../src/domain/schema";
 import { BASELINE, oracleQ0, oracleQ1, oracleQ3, type Scenario } from "../src/domain/oracle";
 import { CRITICAL_TARGETS, Q0, Q2, Q3, Q5, RESET_EVENT_TYPES } from "../src/queries/cypher";
@@ -17,7 +17,7 @@ const scenarios: Scenario[] = [
   { cut: [], virtual_resets: [{ entity: "surgeon_main", t_ms: 105000 }] },
 ];
 
-for (const def of [TOY_OR, TOY_OR_B]) {
+for (const def of [TOY_CHAIN, TOY_CONTAINED]) {
   describe(`WASM === oracle on ${def.id}`, () => {
     const seed = SeedPayload.parse(buildSeed(def));
     let eng: RelateEngine;
@@ -67,8 +67,8 @@ for (const def of [TOY_OR, TOY_OR_B]) {
   });
 }
 
-describe("toy-or canonical expectations", () => {
-  const seed = buildSeed(TOY_OR);
+describe("toy-chain canonical expectations", () => {
+  const seed = buildSeed(TOY_CHAIN);
   it("has exactly one breach, a 3-hop chain, and blocked branches", () => {
     expect(oracleQ0(seed).map((o) => o.event_id)).toEqual(["E05"]);
     const q1 = oracleQ1(seed);

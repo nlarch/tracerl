@@ -126,7 +126,7 @@ CALL () {
   RETURN count(DISTINCT c.event_id) AS breaches, min(c.t_ms) AS first_breach_ms
 }
 CALL () {
-  OPTIONAL MATCH (n:Entity {role: 'circulating_nurse'})-[c:CONTACT]-(s:Entity)
+  OPTIONAL MATCH (n:Entity {id: 'circulator'})-[c:CONTACT]-(s:Entity)
   WHERE s.sterile_from_ms IS NOT NULL AND s.sterile_from_ms <= c.t_ms
   RETURN count(c) AS circulator_sterile_degree
 }

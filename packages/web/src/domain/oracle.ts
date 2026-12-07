@@ -1,7 +1,9 @@
 /**
- * Pure-TS reference oracle (local adapter of packages/core/src/oracle.ts).
- * Mirrors the Cypher semantics in src/queries/cypher.ts so tests can assert
- * WASM === oracle. Also used nowhere at runtime: the UI always shows WASM results.
+ * Independent EXHAUSTIVE (DFS over all monotonic trails) reference oracle,
+ * used by the random-graph property tests to prove the frontier-pruned WASM
+ * propagation exact. Contract parity with Track 0 is tested separately
+ * against @v2r/core's oracle + fixtures/toy-or/expected.json. Never used at
+ * runtime: the UI always shows WASM results.
  */
 import type { SeedContact, SeedEntity, SeedPayload } from "./schema";
 

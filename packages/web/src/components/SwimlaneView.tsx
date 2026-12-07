@@ -129,12 +129,17 @@ export function SwimlaneView() {
           {/* Phases */}
           {phases.map((p, i) => {
             const next = phases[i + 1]?.t_ms ?? duration;
+            const w = x(next) - x(p.t_ms) - 1;
+            const text = p.description.replace(/^Phase:\s*/i, "").replace(/\s+phase\b.*$/i, "");
+            const maxChars = Math.floor((w - 8) / 5.6);
+            const shown = text.length <= maxChars ? text : maxChars > 3 ? `${text.slice(0, maxChars - 1)}…` : "";
             return (
               <g key={p.id}>
-                <rect x={x(p.t_ms)} y={AXIS_H} width={Math.max(0, x(next) - x(p.t_ms) - 1)} height={PHASE_H - 4} rx={3} className="fill-slate-800/70" />
-                <text x={x(p.t_ms) + 4} y={AXIS_H + 10} className="fill-slate-300 text-[10px]">
+                <rect x={x(p.t_ms)} y={AXIS_H} width={Math.max(0, w)} height={PHASE_H - 4} rx={3} className="fill-slate-800/70">
                   <title>{p.description}</title>
-                  {p.description.replace(/^Phase:\s*/i, "")}
+                </rect>
+                <text x={x(p.t_ms) + 4} y={AXIS_H + 10} className="pointer-events-none fill-slate-300 text-[10px]">
+                  {shown}
                 </text>
               </g>
             );

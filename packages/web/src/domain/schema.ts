@@ -1,9 +1,10 @@
 /**
- * Local adapter for the `packages/core` contracts (SeedPayload, Manifest).
+ * Compact WEB seed + manifest contract (what the browser fetches).
  *
- * `packages/core` does not exist on `main` yet (Track 0 pending). These Zod
- * schemas follow SPEC.md §4 field-for-field so the web app can swap to
- * `@v2r/core` with an import change. See SYNC_NOTES.md.
+ * Produced at build time by scripts/coreAdapter.ts from the `@v2r/core`
+ * CanonicalGraph / SeedPayload / Manifest (packages/core/src/schema.ts), so
+ * the browser bundle never imports core (yaml, transformers). Embeddings are
+ * packed as float16 base64 to keep the static payload small.
  */
 import { z } from "zod";
 

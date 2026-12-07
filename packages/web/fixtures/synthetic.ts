@@ -1,10 +1,8 @@
 /**
- * Synthetic deterministic operating-room fixtures for the web app.
+ * Extra synthetic operating-room fixtures for the web app (the canonical one
+ * is the repo-root `fixtures/toy-or`). Hand-crafted, NOT derived from MM-OR.
  *
- * Local stand-in for `fixtures/toy-or` (Track 0, not on `main` yet — see
- * SYNC_NOTES.md). Hand-crafted, NOT derived from MM-OR annotations.
- *
- * `toy-or` encodes the canonical test traps:
+ * `toy-chain` is a richer demo/test scene:
  *  - 1 breach origin (circulator touches the draped instrument table)
  *  - a 3-hop monotonic chain table -> saw -> surgeon_main -> patient_site
  *  - 1 REGLOVE reset that blocks the surgeon -> scrub nurse branch
@@ -62,9 +60,9 @@ const PRESETS = [
   { id: "site_contact", label: "Patient site contact", text: "instrument contacts patient surgical site" },
 ];
 
-export const TOY_OR: FixtureDef = {
-  id: "toy-or",
-  title: "Toy OR — synthetic breach chain",
+export const TOY_CHAIN: FixtureDef = {
+  id: "toy-chain",
+  title: "Toy chain — 3-hop breach, two resets",
   duration: "04:00",
   entities: ENTITIES,
   presets: PRESETS,
@@ -88,9 +86,9 @@ export const TOY_OR: FixtureDef = {
   ],
 };
 
-export const TOY_OR_B: FixtureDef = {
-  id: "toy-or-b",
-  title: "Toy OR B — contained breach + late table breach",
+export const TOY_CONTAINED: FixtureDef = {
+  id: "toy-contained",
+  title: "Toy contained — re-gowned breach + late table breach",
   duration: "04:30",
   entities: ENTITIES,
   presets: PRESETS,
@@ -109,7 +107,7 @@ export const TOY_OR_B: FixtureDef = {
   ],
 };
 
-export const FIXTURES: FixtureDef[] = [TOY_OR, TOY_OR_B];
+export const FIXTURES: FixtureDef[] = [TOY_CHAIN, TOY_CONTAINED];
 
 export function parseMmSs(s: string): number {
   const m = /^(\d+):(\d{2})$/.exec(s);
