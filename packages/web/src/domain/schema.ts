@@ -1,0 +1,151 @@
+/**
+ * Local adapter for the `packages/core` contracts (SeedPayload, Manifest).
+ *
+ * `packages/core` does not exist on `main` yet (Track 0 pending). These Zod
+ * schemas follow SPEC.md §4 field-for-field so the web app can swap to
+ * `@v2r/core` with an import change. See SYNC_NOTES.md.
+ */
+import { z } from "zod";
+
+export const EntityKind = z.enum(["Actor", "Equipment", "Instrument"]);
+export type EntityKind = z.infer<typeof EntityKind>;
+
+export const EventType = z.enum([
+  "CONTACT",
+  "HANDOVER",
+  "PICKUP",
+  "PLACE",
+  "DRAPE",
+  "REPLACE",
+  "STERILIZE",
+  "REGLOVE",
+  "REGOWN",
+  "ENTER_ZONE",
+  "EXIT_ZONE",
+  "BREACH_SUSPECT",
+  "PHASE",
+]);
+export type EventType = z.infer<typeof EventType>;
+
+export const RESET_TYPES: readonly EventType[] = ["REPLACE", "STERILIZE", "REGLOVE", "REGOWN", "DRAPE"];
+
+export const Camera = z.enum(["A", "B", "AB"]);
+export type Camera = z.infer<typeof Camera>;
+
+export const SeedEntity = z.object({
+  id: z.string().min(1),
+  kind: EntityKind,
+  role: z.string(),
+  label: z.string(),
+  sterile_field: z.boolean(),
+  sterile_from_ms: z.number().int().nonnegative().nullable(),
+  reset_ms: z.array(z.number().int().nonnegative()),
+});
+export type SeedEntity = z.infer<typeof SeedEntity>;
+
+export const SeedEvent = z.object({
+  id: z.string().min(1),
+  type: EventType,
+  t_ms: z.number().int().nonnegative(),
+  seq: z.number().int().nonnegative(),
+  camera: Camera,
+  description: z.string(),
+  confidence: z.number().min(0).max(1),
+  source: z.enum(["vlm", "healed", "derived", "fixture"]),
+  window_id: z.string().nullable(),
+  actor: z.string().nullable(),
+  targets: z.array(z.string()),
+  /** Embedding encoded per `SeedPayload.embedding.encoding`. */
+  embedding: z.string(),
+  healed: z.boolean().default(false),
+});
+export type SeedEvent = z.infer<typeof SeedEvent>;
+
+export const SeedContact = z.object({
+  from: z.string(),
+  to: z.string(),
+  t_ms: z.number().int().nonnegative(),
+  event_id: z.string(),
+  camera: Camera,
+  confidence: z.number().min(0).max(1),
+});
+export type SeedContact = z.infer<typeof SeedContact>;
+
+export const SeedWindow = z.object({
+  id: z.string(),
+  t_start_ms: z.number().int().nonnegative(),
+  t_end_ms: z.number().int().nonnegative(),
+  caption: z.string(),
+});
+export type SeedWindow = z.infer<typeof SeedWindow>;
+
+export const PresetEmbedding = z.object({
+  id: z.string(),
+  label: z.string(),
+  text: z.string(),
+  vector: z.string(),
+});
+export type PresetEmbedding = z.infer<typeof PresetEmbedding>;
+
+export const SeedPayload = z.object({
+  format: z.literal("v2r-seed"),
+  version: z.literal(1),
+  cartridge: z.object({
+    id: z.string(),
+    title: z.string(),
+    duration_ms: z.number().int().positive(),
+    synthetic: z.boolean(),
+    healing_fixes_count: z.number().int().nonnegative(),
+  }),
+  embedding: z.object({
+    dim: z.number().int().positive(),
+    encoding: z.enum(["f16-base64", "f32-base64"]),
+    model: z.string(),
+  }),
+  entities: z.array(SeedEntity),
+  events: z.array(SeedEvent),
+  contacts: z.array(SeedContact),
+  windows: z.array(SeedWindow),
+  preset_embeddings: z.array(PresetEmbedding),
+});
+export type SeedPayload = z.infer<typeof SeedPayload>;
+
+export const Manifest = z.object({
+  id: z.string(),
+  title: z.string(),
+  synthetic: z.boolean(),
+  video: z
+    .object({
+      file: z.string(),
+      bytes: z.number().int().positive(),
+      duration_ms: z.number().int().positive(),
+      sha256: z.string().optional(),
+    })
+    .nullable(),
+  artifacts: z.object({
+    seed_bytes: z.number().int().positive(),
+    rl_bytes: z.number().int().positive().nullable(),
+  }),
+  counts: z.object({
+    nodes: z.number().int().nonnegative(),
+    edges: z.number().int().nonnegative(),
+    events: z.number().int().nonnegative(),
+    entities: z.number().int().nonnegative(),
+  }),
+  healing_fixes_count: z.number().int().nonnegative(),
+  generated_by: z.string(),
+});
+export type Manifest = z.infer<typeof Manifest>;
+
+export const CartridgeIndexEntry = z.object({
+  id: z.string(),
+  label: z.string(),
+  path: z.string().nullable(),
+  synthetic: z.boolean(),
+});
+export const CartridgeIndex = z.object({
+  default: z.string(),
+  cartridges: z.array(CartridgeIndexEntry),
+});
+export type CartridgeIndex = z.infer<typeof CartridgeIndex>;
+export type CartridgeIndexEntry = z.infer<typeof CartridgeIndexEntry>;
