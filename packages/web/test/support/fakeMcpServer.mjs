@@ -1,3 +1,4 @@
+/* global process */
 // Minimal stdio JSON-RPC stand-in for `relate serve --mcp stdio --read-only`,
 // used ONLY to test the handshake client offline. Real-server coverage is the
 // `relate` test below, which runs whenever the relate CLI is installed.
