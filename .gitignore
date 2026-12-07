@@ -1,0 +1,21 @@
+# Internal strategy & duo dispatch docs (MUST stay out of public repo)
+STRATEGY_STORYTELLING.md
+DISPATCH_DUO.md
+
+# Secrets & environment
+.env
+.env.*
+
+# Media & intermediate build artifacts (never commit .mp4 or extracted frames)
+*.mp4
+*.avi
+*.mov
+*.mkv
+work/
+frames/
+
+# Node / Build / OS
+node_modules/
+dist/
+.turbo/
+.DS_Store
