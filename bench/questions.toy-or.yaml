@@ -1,0 +1,77 @@
+version: "1.0"
+cartridge_id: "toy-or"
+description: "Offline dry-run validation questions for toy-or (18 frozen 038 questions added in T1.7)."
+questions:
+  - id: "q_toy_01"
+    category: "Q0_BREACH"
+    prompt: "Which non-sterile entity caused the primary sterility breach and at what timestamp (ms)?"
+    query_kind: "q0"
+    params: {}
+    expected_entities:
+      - "circulator"
+      - "mayo_stand"
+    expected_timestamps_ms:
+      - 20000
+    expected_exact_answer: "circulator->mayo_stand@20000"
+
+  - id: "q_toy_02"
+    category: "Q1_PROPAGATION"
+    prompt: "Starting from mayo_stand at t=20000ms, which sterile entities are contaminated downstream?"
+    query_kind: "q1"
+    params:
+      src: "mayo_stand"
+      t0: 20000
+    expected_entities:
+      - "scrub_nurse"
+      - "scalpel"
+      - "surgeon_main"
+    expected_timestamps_ms:
+      - 30000
+      - 40000
+      - 50000
+    expected_exact_answer: "scrub_nurse@30000,scalpel@40000,surgeon_main@50000"
+
+  - id: "q_toy_03"
+    category: "Q1_RESET_AND_MONOTONICITY"
+    prompt: "Does contamination propagate to patient_site?"
+    query_kind: "q1"
+    params:
+      src: "mayo_stand"
+      t0: 20000
+    expected_entities:
+      - "scrub_nurse"
+      - "scalpel"
+      - "surgeon_main"
+    expected_timestamps_ms:
+      - 30000
+      - 40000
+      - 50000
+    expected_exact_answer: "scrub_nurse@30000,scalpel@40000,surgeon_main@50000"
+
+  - id: "q_toy_04"
+    category: "Q3_PROTOCOL_BREACH"
+    prompt: "Which critical target did scalpel contact after contamination at t=40000ms without a reset?"
+    query_kind: "q3"
+    params:
+      entity: "scalpel"
+      t_contaminated: 40000
+    expected_entities:
+      - "surgeon_main"
+    expected_timestamps_ms:
+      - 50000
+    expected_exact_answer: "scalpel->surgeon_main@50000"
+
+  - id: "q_toy_05"
+    category: "Q4_WHATIF"
+    prompt: "If event ev06 is cut, how many entities are saved and how many protocol breaches prevented?"
+    query_kind: "q4"
+    params:
+      cut:
+        - "ev06"
+    expected_entities:
+      - "mayo_stand"
+      - "scalpel"
+      - "scrub_nurse"
+      - "surgeon_main"
+    expected_timestamps_ms: []
+    expected_exact_answer: "saved=4;prevented=1"

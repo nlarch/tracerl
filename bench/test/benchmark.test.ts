@@ -17,7 +17,7 @@ import { VideoLlmRunner } from "../runners/videoLlm.js";
 const REGISTRY_PATH = resolve(import.meta.dirname, "../../registry/mmor-or.yaml");
 const TOY_GRAPH_PATH = resolve(import.meta.dirname, "../../fixtures/toy-or/graph.json");
 const TOY_RL_PATH = resolve(import.meta.dirname, "../../fixtures/toy-or/scene.rl");
-const QUESTIONS_PATH = resolve(import.meta.dirname, "../questions.yaml");
+const QUESTIONS_PATH = resolve(import.meta.dirname, "../questions.toy-or.yaml");
 const QUERIES_DIR = resolve(import.meta.dirname, "../../queries");
 
 describe("benchmark harness A/B/C1 dry-run & scoring (T1.7 offline prep)", () => {
