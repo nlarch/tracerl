@@ -14,6 +14,7 @@ import {
 } from "@v2r/core";
 import { loadCachedVlmOutputs } from "./cache.js";
 import { mergeWindowsToCanonicalGraph } from "./merge.js";
+import { runSelfHealing } from "./healing.js";
 import { cleanupWorkDir, probeVideoDurationMs, runFfmpegConditioning } from "./preprocess.js";
 import { GeminiPerceptionProvider, perceiveWindowWithCache, type PerceptionProvider } from "./vlm.js";
 import { computeWindows, extractWindowSegment } from "./windowing.js";
@@ -93,8 +94,16 @@ export async function buildFromCache(options: BuildFromCacheOptions): Promise<Bu
     corrections: [],
   });
 
-  if (healer && maxHealPasses > 0) {
-    const healed = await healer(mergedGraph, {
+  const activeHealer: HealingHook =
+    healer ??
+    ((graph, healOpts) =>
+      runSelfHealing(graph, {
+        maxPasses: healOpts.maxPasses,
+        rejectedUnknownIds: healOpts.rejectedUnknownIds,
+      }));
+
+  if (maxHealPasses > 0) {
+    const healed = await activeHealer(mergedGraph, {
       maxPasses: maxHealPasses,
       rejectedUnknownIds,
     });

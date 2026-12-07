@@ -6,5 +6,6 @@ export * from "./prompt.js";
 export * from "./cache.js";
 export * from "./vlm.js";
 export * from "./merge.js";
+export * from "./healing.js";
 export * from "./buildPipeline.js";
 export * from "./cli.js";
