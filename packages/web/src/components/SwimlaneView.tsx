@@ -102,7 +102,7 @@ export function SwimlaneView() {
   };
 
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900/40" aria-label="Causal swimlane">
+    <section className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/40" aria-label="Causal swimlane">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-slate-800 px-3 py-2">
         <h2 className="text-sm font-semibold text-slate-200">Causal swimlane</h2>
         <span className="text-xs text-slate-400">click any contact for its provenance</span>
@@ -158,7 +158,7 @@ export function SwimlaneView() {
           {layout.rows.map(({ entity, y }) => {
             const sf = entity.sterile_from_ms;
             return (
-              <g key={entity.id} data-entity={entity.id}>
+              <g key={entity.id} data-entity={entity.id} className="pointer-events-none">
                 <rect x={LABEL_W} y={y + 4} width={plotW} height={ROW_H - 8} rx={4} className="fill-slate-800/40" />
                 {sf === null ? (
                   <rect x={LABEL_W} y={y + 4} width={plotW} height={ROW_H - 8} rx={4} fill="#3b82f6" opacity={0.1} />
@@ -269,7 +269,7 @@ export function SwimlaneView() {
                 data-state={s}
               >
                 <title>{edgeTitle(c, s)}</title>
-                <line x1={cx} x2={cx} y1={y1} y2={y2} stroke="transparent" strokeWidth={14} />
+                <rect x={cx - 7} y={Math.min(y1, y2) - 6} width={14} height={Math.abs(y2 - y1) + 12} fill="transparent" data-testid="edge-hit" />
                 {(isSel || isHi) && <line x1={cx} x2={cx} y1={y1} y2={y2} stroke="#fff" strokeOpacity={0.35} strokeWidth={8} strokeLinecap="round" />}
                 <line
                   x1={cx}
