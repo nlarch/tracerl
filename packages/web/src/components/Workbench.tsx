@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import { useApp, type Tab } from "../store/appStore";
 import { QueryLab } from "./QueryLab";
+import { ReplayPanel } from "./ReplayPanel";
 
 const TABS: { id: Tab; label: string; hint: string; render: () => ReactNode }[] = [
+  { id: "replay", label: "Chain Replay", hint: "step through the contamination", render: () => <ReplayPanel /> },
   { id: "lab", label: "Query Lab", hint: "Q0–Q3 in one click", render: () => <QueryLab /> },
 ];
 
