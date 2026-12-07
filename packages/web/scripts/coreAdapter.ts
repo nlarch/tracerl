@@ -6,10 +6,13 @@
  */
 import {
   CanonicalGraphSchema,
+  HealingReportSchema,
   ManifestSchema as CoreManifestSchema,
   SeedPayloadSchema as CoreSeedSchema,
   createMockEmbedder,
+  unpackSeedGraph,
   type CanonicalGraph,
+  type HealingReport,
 } from "@v2r/core";
 import { Manifest, SeedPayload } from "../src/domain/schema";
 import { encodeVector } from "../src/domain/vectors";
@@ -27,7 +30,7 @@ function labelFor(id: string, role: string): string {
 export function graphToWebSeed(
   graphIn: unknown,
   presets: CorePreset[],
-  opts: { synthetic: boolean; title?: string },
+  opts: { synthetic: boolean; title?: string; healing?: HealingReport | null },
 ): SeedPayload {
   const graph: CanonicalGraph = CanonicalGraphSchema.parse(graphIn);
   const actorOf = new Map<string, string>();
@@ -36,7 +39,10 @@ export function graphToWebSeed(
     if (inv.role === "actor") actorOf.set(inv.event_id, inv.entity_id);
     else targetsOf.set(inv.event_id, [...(targetsOf.get(inv.event_id) ?? []), inv.entity_id]);
   }
-  const healed = new Set(graph.corrections.map((c) => c.target_event_id));
+  const corrections = [...graph.corrections, ...(opts.healing?.corrections ?? [])].filter(
+    (c, i, all) => all.findIndex((x) => x.id === c.id) === i,
+  );
+  const healed = new Set(corrections.map((c) => c.target_event_id));
   return SeedPayload.parse({
     format: "v2r-seed",
     version: 1,
@@ -80,6 +86,15 @@ export function graphToWebSeed(
       text: p.query_text,
       vector: encodeVector(p.embedding, "f16-base64"),
     })),
+    corrections: corrections.map((c) => ({
+      id: c.id,
+      anomaly_type: c.anomaly_type,
+      pass: c.pass,
+      target_event_id: c.target_event_id,
+      rationale: c.rationale,
+      before: c.before,
+      after: c.after,
+    })),
   });
 }
 
@@ -90,15 +105,23 @@ export async function mockPresets(items: { id: string; label: string; query_text
   return items.map((i, k) => ({ ...i, embedding: vecs[k] ?? [] }));
 }
 
-/** Real cartridge: core `scene.seed.json` (with `graph`) + core `manifest.json` → web seed + web manifest. */
+/**
+ * Real cartridge: backend `scene.seed.json` exactly as `exportSeed` writes it
+ * (event vectors packed in `embeddings_f16_b64`, no `event.embedding`) +
+ * `manifest.json` + optional `healing_report.json` → web seed + web manifest.
+ * The canonical graph is rebuilt with core's own `unpackSeedGraph`.
+ */
 export function coreCartridgeToWeb(
   seedIn: unknown,
   manifestIn: unknown,
+  healingIn: unknown = null,
 ): { seed: SeedPayload; manifest: (m: { seed_bytes: number; nodes: number; edges: number }) => Manifest } {
   const core = CoreSeedSchema.parse(seedIn);
   const man = CoreManifestSchema.parse(manifestIn);
   if (!core.graph) throw new Error("core seed has no `graph`: the web hydrates from the canonical graph (see SYNC_NOTES.md)");
-  const seed = graphToWebSeed(core.graph, core.preset_embeddings, { synthetic: false, title: `${man.cartridge_id} · ${man.video_file}` });
+  const graph = unpackSeedGraph(core);
+  const healing = healingIn === null || healingIn === undefined ? null : HealingReportSchema.parse(healingIn);
+  const seed = graphToWebSeed(graph, core.preset_embeddings, { synthetic: false, title: `${man.cartridge_id} · ${man.video_file}`, healing });
   return {
     seed,
     manifest: (m) =>
@@ -106,8 +129,22 @@ export function coreCartridgeToWeb(
         id: man.cartridge_id,
         title: seed.cartridge.title,
         synthetic: false,
-        video: { file: man.video_file, bytes: man.video_size_bytes, duration_ms: man.duration_ms, sha256: man.video_sha256 },
+        video: {
+          file: man.video_file,
+          bytes: man.video_size_bytes > 0 ? man.video_size_bytes : null,
+          duration_ms: man.duration_ms,
+          sha256: man.video_sha256,
+        },
         artifacts: { seed_bytes: m.seed_bytes, rl_bytes: man.rl_size_bytes > 0 ? man.rl_size_bytes : null },
+        compression_ratio: man.compression_ratio > 0 ? man.compression_ratio : null,
+        healing: healing
+          ? {
+              passes: healing.passes,
+              anomalies_before: healing.anomalies_before,
+              anomalies_after: healing.anomalies_after,
+              corrections: healing.corrections.length,
+            }
+          : null,
         counts: { nodes: m.nodes, edges: m.edges, events: man.counts.events, entities: man.counts.entities },
         healing_fixes_count: seed.cartridge.healing_fixes_count,
         generated_by: `cartridges/${man.cartridge_id}/manifest.json (compiled ${man.compiled_at})`,

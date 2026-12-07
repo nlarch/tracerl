@@ -43,6 +43,7 @@ export function ProvenancePanel() {
   const inChains = analysis.contaminated.filter((c) => c.witness_chain.includes(ev.id) && !breach);
   const protocol = analysis.protocol.filter((p) => p.event_id === ev.id);
   const confPct = Math.round(ev.confidence * 100);
+  const fixes = seed.corrections.filter((c) => c.target_event_id === ev.id);
   return (
     <aside className="animate-pop rounded-xl border border-slate-800 bg-slate-900/70 p-4" data-testid="provenance-panel" key={ev.id}>
       <div className="mb-2 flex items-center gap-2">
@@ -74,6 +75,15 @@ export function ProvenancePanel() {
           {protocol.map((p) => label(p.critical_target)).join(", ")} with no reset in between
         </p>
       )}
+      {fixes.map((f) => (
+        <div key={f.id} className="mb-2 rounded-md bg-cyan-500/10 px-2 py-1 text-xs text-cyan-200 ring-1 ring-cyan-500/30" data-testid="provenance-correction">
+          <b>✚ Self-Healing</b> · {f.anomaly_type.replace(/_/g, " ")} · pass {f.pass}
+          <div className="text-cyan-100/80">{f.rationale}</div>
+          <div className="font-mono text-[10px] text-cyan-300/80">
+            {JSON.stringify(f.before)} → {JSON.stringify(f.after)}
+          </div>
+        </div>
+      ))}
       <dl className="divide-y divide-slate-800">
         <Row k="Event">
           <code className="text-slate-300">{ev.id}</code>

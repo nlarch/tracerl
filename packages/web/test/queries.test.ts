@@ -2,7 +2,8 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { buildSeed, TOY_CHAIN, TOY_CONTAINED } from "../fixtures/synthetic";
 import { SeedPayload } from "../src/domain/schema";
 import { BASELINE, oracleQ0, oracleQ1, oracleQ3, type Scenario } from "../src/domain/oracle";
-import { CRITICAL_TARGETS, Q0, Q2, Q3, Q5, RESET_EVENT_TYPES } from "../src/queries/cypher";
+import { CRITICAL_TARGETS, Q0, Q2, Q2_LIMIT, Q3 } from "../src/queries/cypher";
+import { signatureOf } from "../src/domain/signature";
 import { propagate } from "../src/domain/propagate";
 import { diffScenario, runCausal } from "../src/domain/analysis";
 import { decodeVector } from "../src/domain/vectors";
@@ -30,14 +31,14 @@ for (const def of [TOY_CHAIN, TOY_CONTAINED]) {
     for (const sc of scenarios) {
       const params = { cut: sc.cut, virtual_resets: sc.virtual_resets };
       it(`Q0/Q1/Q3 ${JSON.stringify(sc)}`, () => {
-        const q0 = eng.run(Q0, { cut: sc.cut }).rows.map((r) => ({ event_id: r.event_id, t_ms: r.t_ms, source: r.source, target: r.target }));
+        const q0 = eng.run(Q0, { cut: sc.cut }).rows.map((r) => ({ event_id: r.event_id, t_ms: r.t_ms, source: r.non_sterile_entity, target: r.sterile_entity }));
         expect(q0).toEqual(oracleQ0(seed, sc));
         const p = propagate(eng, seed, sc);
         const o1 = oracleQ1(seed, sc);
         expect(p.contaminated.map((r) => [r.entity, r.contaminated_at_ms])).toEqual(o1.map((r) => [r.entity, r.contaminated_at_ms]));
         p.contaminated.forEach((r, i) => expect(r.witness_chain.length).toBe(o1[i]?.witness_chain.length));
-        const contaminated = p.arrivals.map((a) => ({ entity: a.entity, t_ms: a.t_ms }));
-        const q3 = eng.run(Q3, { ...params, contaminated, critical: [...CRITICAL_TARGETS] }).rows;
+        const contaminated = p.states.map((a) => ({ entity: a.entity, t_ms: a.t_ms, until: a.until }));
+        const q3 = eng.run(Q3, { cut: params.cut, contaminated, critical_targets: [...CRITICAL_TARGETS] }).rows;
         expect(q3).toEqual(oracleQ3(seed, contaminated, CRITICAL_TARGETS, sc));
       });
 
@@ -51,7 +52,7 @@ for (const def of [TOY_CHAIN, TOY_CONTAINED]) {
 
     it("Q2 hybrid returns ranked events for each preset", () => {
       for (const p of seed.preset_embeddings) {
-        const r = eng.run<{ event_id: string; rrf_score: number }>(Q2, { qvec: decodeVector(p.vector, seed.embedding.encoding), qtext: p.text });
+        const r = eng.run<{ event_id: string; rrf_score: number }>(Q2, { qvec: decodeVector(p.vector, seed.embedding.encoding), qtext: p.text, limit: Q2_LIMIT });
         expect(r.rows.length).toBeGreaterThan(0);
         const scores = r.rows.map((x) => x.rrf_score);
         expect([...scores].sort((a, b) => b - a)).toEqual(scores);
@@ -59,10 +60,10 @@ for (const def of [TOY_CHAIN, TOY_CONTAINED]) {
     });
 
     it("Q5 signature", () => {
-      const r = eng.run(Q5, { cut: [], reset_types: [...RESET_EVENT_TYPES] }).rows[0];
-      expect(r?.events).toBe(seed.events.length);
-      expect(r?.breaches).toBe(new Set(oracleQ0(seed).map((o) => o.event_id)).size);
-      expect(r?.contacts).toBe(seed.contacts.length);
+      const r = signatureOf(eng, seed);
+      expect(r.events).toBe(seed.events.length);
+      expect(r.breaches).toBe(new Set(oracleQ0(seed).map((o) => o.event_id)).size);
+      expect(r.contacts).toBe(seed.contacts.length);
     });
   });
 }

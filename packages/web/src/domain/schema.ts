@@ -88,6 +88,18 @@ export const PresetEmbedding = z.object({
 });
 export type PresetEmbedding = z.infer<typeof PresetEmbedding>;
 
+/** Self-Healing correction (core :Correction node / healing_report.json), attached to the event it fixed. */
+export const SeedCorrection = z.object({
+  id: z.string(),
+  anomaly_type: z.string(),
+  pass: z.number().int().nonnegative(),
+  target_event_id: z.string(),
+  rationale: z.string(),
+  before: z.record(z.string(), z.unknown()),
+  after: z.record(z.string(), z.unknown()),
+});
+export type SeedCorrection = z.infer<typeof SeedCorrection>;
+
 export const SeedPayload = z.object({
   format: z.literal("v2r-seed"),
   version: z.literal(1),
@@ -108,6 +120,7 @@ export const SeedPayload = z.object({
   contacts: z.array(SeedContact),
   windows: z.array(SeedWindow),
   preset_embeddings: z.array(PresetEmbedding),
+  corrections: z.array(SeedCorrection).default([]),
 });
 export type SeedPayload = z.infer<typeof SeedPayload>;
 
@@ -118,7 +131,8 @@ export const Manifest = z.object({
   video: z
     .object({
       file: z.string(),
-      bytes: z.number().int().positive(),
+      /** null when the backend manifest does not know the video size (video_size_bytes = 0). */
+      bytes: z.number().int().positive().nullable(),
       duration_ms: z.number().int().positive(),
       sha256: z.string().optional(),
     })
@@ -127,6 +141,18 @@ export const Manifest = z.object({
     seed_bytes: z.number().int().positive(),
     rl_bytes: z.number().int().positive().nullable(),
   }),
+  /** manifest.json `compression_ratio` (video bytes / .rl bytes), null when unknown. */
+  compression_ratio: z.number().positive().nullable().default(null),
+  /** healing_report.json summary, null when the cartridge ships none. */
+  healing: z
+    .object({
+      passes: z.number().int().nonnegative(),
+      anomalies_before: z.number().int().nonnegative(),
+      anomalies_after: z.number().int().nonnegative(),
+      corrections: z.number().int().nonnegative(),
+    })
+    .nullable()
+    .default(null),
   counts: z.object({
     nodes: z.number().int().nonnegative(),
     edges: z.number().int().nonnegative(),
@@ -147,6 +173,14 @@ export const CartridgeIndexEntry = z.object({
 export const CartridgeIndex = z.object({
   default: z.string(),
   cartridges: z.array(CartridgeIndexEntry),
+  /** Path of bench.json when bench/results existed at build time (never fetched otherwise). */
+  bench: z.string().nullable().default(null),
 });
+
+/** bench/results copied verbatim at build time (scripts/build-fixtures.ts). */
+export const BenchFile = z.object({
+  tables: z.array(z.object({ source: z.string(), columns: z.array(z.string()), rows: z.array(z.array(z.string())) })),
+});
+export type BenchFile = z.infer<typeof BenchFile>;
 export type CartridgeIndex = z.infer<typeof CartridgeIndex>;
 export type CartridgeIndexEntry = z.infer<typeof CartridgeIndexEntry>;

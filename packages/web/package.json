@@ -15,7 +15,8 @@
     "check": "npm run seed && tsc -b && vitest run",
     "e2e": "playwright test",
     "mcp:check": "tsx scripts/mcpHandshake.ts",
-    "cartridge:rl": "tsx scripts/buildRl.ts"
+    "cartridge:rl": "tsx scripts/buildRl.ts",
+    "mcp:prompts": "tsx scripts/mcpPrompts.ts"
   },
   "dependencies": {
     "@relate/relate-wasm": "1.5.0",

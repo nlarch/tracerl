@@ -10,7 +10,8 @@ import { CanonicalGraphSchema, oracleAllContaminated, oracleBreaches, oracleWhat
 import { diffScenario, runCausal } from "../src/domain/analysis";
 import { BASELINE } from "../src/domain/oracle";
 import { decodeVector } from "../src/domain/vectors";
-import { Q2, Q5, RESET_EVENT_TYPES } from "../src/queries/cypher";
+import { Q2, Q2_LIMIT } from "../src/queries/cypher";
+import { signatureOf } from "../src/domain/signature";
 import { graphToWebSeed, mockPresets } from "../scripts/coreAdapter";
 import { newEngine } from "./wasmNode";
 
@@ -50,7 +51,7 @@ describe("fixtures/toy-or: WASM === expected.json === @v2r/core oracle", async (
   it("Q2 hybrid preset top match", () => {
     const p = seed.preset_embeddings[0];
     if (!p) throw new Error("no preset");
-    const r = eng.run<{ event_id: string }>(Q2, { qvec: decodeVector(p.vector, seed.embedding.encoding), qtext: p.text });
+    const r = eng.run<{ event_id: string }>(Q2, { qvec: decodeVector(p.vector, seed.embedding.encoding), qtext: p.text, limit: Q2_LIMIT });
     expect(r.rows[0]?.event_id).toBe(expected.q2_preset_top_match.top_event_id);
   });
 
@@ -75,13 +76,13 @@ describe("fixtures/toy-or: WASM === expected.json === @v2r/core oracle", async (
   });
 
   it("Q5 signature", () => {
-    const r = eng.run<Record<string, number>>(Q5, { cut: [], reset_types: [...RESET_EVENT_TYPES] }).rows[0];
+    const r = signatureOf(eng, seed);
     const s = expected.q5_signature;
-    expect(r?.breaches).toBe(s.breach_count);
-    expect(r?.first_breach_ms).toBe(s.time_to_first_breach_ms);
-    expect(r?.phases).toBe(s.phases.length);
-    expect(r?.resets).toBe(s.total_resets);
-    expect(r?.circulator_sterile_degree).toBe(s.circulator_sterile_boundary_degree);
+    expect(r.breaches).toBe(s.breach_count);
+    expect(r.first_breach_ms).toBe(s.time_to_first_breach_ms);
+    expect(r.phases).toBe(s.phases.length);
+    expect(r.total_resets).toBe(s.total_resets);
+    expect(r.circulator_sterile_degree).toBe(s.circulator_sterile_boundary_degree);
     expect(base.contaminated.map((c) => c.entity).sort()).toEqual(s.contaminated_entities);
     expect(base.protocol.length).toBe(s.protocol_breaches_count);
   });

@@ -4,21 +4,24 @@ import { QueryLab } from "./QueryLab";
 import { ReplayPanel } from "./ReplayPanel";
 import { WhatIfPanel } from "./WhatIfPanel";
 import { DiffView } from "./DiffView";
+import { BenchPanel } from "./BenchPanel";
 
 const TABS: { id: Tab; label: string; hint: string; render: () => ReactNode }[] = [
   { id: "replay", label: "Chain Replay", hint: "step through the contamination", render: () => <ReplayPanel /> },
   { id: "whatif", label: "What-If", hint: "cut a link, save entities", render: () => <WhatIfPanel /> },
-  { id: "lab", label: "Query Lab", hint: "Q0–Q3 in one click", render: () => <QueryLab /> },
+  { id: "lab", label: "Query Lab", hint: "Q0–Q5 in one click", render: () => <QueryLab /> },
   { id: "diff", label: "Diff", hint: "Q5 across surgeries", render: () => <DiffView /> },
+  { id: "bench", label: "Benchmark", hint: "Video-LLM vs Frame-RAG vs Relate", render: () => <BenchPanel /> },
 ];
 
 export function Workbench() {
-  const { tab, setTab } = useApp();
-  const current = TABS.find((t) => t.id === tab) ?? TABS[0];
+  const { tab, setTab, index } = useApp();
+  const tabs = TABS.filter((t) => t.id !== "bench" || !!index?.bench);
+  const current = tabs.find((t) => t.id === tab) ?? tabs[0];
   return (
     <section className="rounded-xl border border-slate-800 bg-slate-900/40" aria-label="Workbench">
       <div role="tablist" className="flex flex-wrap gap-1 border-b border-slate-800 px-2 pt-2">
-        {TABS.map((t) => (
+        {tabs.map((t) => (
           <button
             key={t.id}
             role="tab"

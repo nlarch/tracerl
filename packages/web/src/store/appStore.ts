@@ -4,7 +4,42 @@ import type { Scenario } from "../domain/oracle";
 import type { CartridgeIndex } from "../domain/schema";
 import { loadCartridge, loadIndex, type LoadedCartridge } from "../db/wasmClient";
 
-export type Tab = "lab" | "replay" | "whatif" | "diff";
+export type Tab = "lab" | "replay" | "whatif" | "diff" | "bench";
+
+export interface TimeWindow {
+  from: number;
+  to: number;
+}
+export type LaneFilter = "chain" | "all";
+
+/** Above this many contacts the swimlane opens on the causal chain only (1-hour cartridges). */
+export const DENSE_CONTACTS = 150;
+/** Above this duration the swimlane opens zoomed on the primary chain. */
+const LONG_VIDEO_MS = 10 * 60_000;
+
+/** Window around the primary causal chain (first breach → last hop), padded, at least 3 min. */
+export function focusWindow(analysis: Analysis, durationMs: number): TimeWindow {
+  const first = analysis.breaches[0]?.t_ms;
+  if (first === undefined) return { from: 0, to: durationMs };
+  const primary = analysis.contaminated.filter((c) => c.witness_chain[0] === analysis.breaches[0]?.event_id);
+  const last = Math.max(first, ...primary.map((c) => c.contaminated_at_ms));
+  const pad = Math.max(30_000, (last - first) * 0.15);
+  const minSpan = 180_000;
+  let from = first - pad;
+  let to = last + pad;
+  if (to - from < minSpan) {
+    const mid = (from + to) / 2;
+    from = mid - minSpan / 2;
+    to = mid + minSpan / 2;
+  }
+  return clampWindow({ from, to }, durationMs);
+}
+
+export function clampWindow(w: TimeWindow, durationMs: number): TimeWindow {
+  const span = Math.min(durationMs, Math.max(20_000, w.to - w.from));
+  const from = Math.min(Math.max(0, w.from), durationMs - span);
+  return { from, to: from + span };
+}
 
 interface BootTimings {
   /** First boot: ms since navigation start. Later switches: switch duration. */
@@ -32,6 +67,9 @@ interface AppState {
   scenarioAnalysis: Analysis | null;
   /** Replay cursor (index into the witness chain of the focus entity). */
   replayStep: number;
+  /** Visible time window of the swimlane. */
+  viewWindow: TimeWindow;
+  laneFilter: LaneFilter;
   init: () => Promise<void>;
   switchCartridge: (id: string) => Promise<void>;
   ensureLoaded: (id: string) => Promise<LoadedCartridge>;
@@ -40,6 +78,8 @@ interface AppState {
   setHighlight: (ids: Iterable<string>) => void;
   setScenario: (sc: Scenario) => void;
   setReplayStep: (i: number) => void;
+  setViewWindow: (w: TimeWindow) => void;
+  setLaneFilter: (f: LaneFilter) => void;
 }
 
 const EMPTY: Scenario = { cut: [], virtual_resets: [] };
@@ -58,6 +98,8 @@ export const useApp = create<AppState>((set, get) => ({
   scenario: EMPTY,
   scenarioAnalysis: null,
   replayStep: 0,
+  viewWindow: { from: 0, to: 1 },
+  laneFilter: "all",
 
   init: async () => {
     if (get().status !== "idle") return;
@@ -110,6 +152,8 @@ export const useApp = create<AppState>((set, get) => ({
         scenario: EMPTY,
         scenarioAnalysis: null,
         replayStep: 0,
+        viewWindow: c.seed.cartridge.duration_ms > LONG_VIDEO_MS ? focusWindow(analysis, c.seed.cartridge.duration_ms) : { from: 0, to: c.seed.cartridge.duration_ms },
+        laneFilter: c.seed.contacts.length > DENSE_CONTACTS ? "chain" : "all",
       });
       const url = new URL(window.location.href);
       url.searchParams.set("cartridge", id);
@@ -121,7 +165,16 @@ export const useApp = create<AppState>((set, get) => ({
   },
 
   setTab: (tab) => set({ tab }),
-  selectEvent: (selectedEventId) => set({ selectedEventId }),
+  selectEvent: (selectedEventId) => {
+    // Keep the selection on screen: re-center the swimlane window when it falls outside.
+    const c = get().cartridge;
+    const ev = c?.seed.events.find((e) => e.id === selectedEventId);
+    const w = get().viewWindow;
+    if (c && ev && (ev.t_ms < w.from || ev.t_ms > w.to)) {
+      const span = w.to - w.from;
+      set({ selectedEventId, viewWindow: clampWindow({ from: ev.t_ms - span / 2, to: ev.t_ms + span / 2 }, c.seed.cartridge.duration_ms) });
+    } else set({ selectedEventId });
+  },
   setHighlight: (ids) => set({ highlight: new Set(ids) }),
   setScenario: (scenario) => {
     const c = get().cartridge;
@@ -130,4 +183,9 @@ export const useApp = create<AppState>((set, get) => ({
     set({ scenario, scenarioAnalysis: empty ? null : runCausal(c.engine, c.seed, scenario) });
   },
   setReplayStep: (replayStep) => set({ replayStep }),
+  setViewWindow: (w) => {
+    const d = get().cartridge?.seed.cartridge.duration_ms;
+    if (d) set({ viewWindow: clampWindow(w, d) });
+  },
+  setLaneFilter: (laneFilter) => set({ laneFilter }),
 }));

@@ -96,7 +96,7 @@ export function WhatIfPanel() {
           </div>
         )}
         {links.length === 0 && <p className="text-sm text-slate-400">No contamination chain in this cartridge: nothing to counterfactual.</p>}
-        <ul className="space-y-1.5">
+        <ul className="max-h-[28rem] space-y-1.5 overflow-auto pr-1">
           {links.map((l) => {
             const cut = isCut(l.event_id);
             const rs = hasReset(l);

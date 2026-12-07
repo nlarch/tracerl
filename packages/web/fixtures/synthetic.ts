@@ -184,5 +184,6 @@ export function buildSeed(def: FixtureDef): SeedPayload {
     ),
     windows,
     preset_embeddings: def.presets.map((p) => ({ ...p, vector: encodeVector(hashEmbed(p.text, DIM), "f16-base64") })),
+    corrections: [],
   };
 }

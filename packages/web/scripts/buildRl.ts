@@ -5,7 +5,7 @@
  * released at process exit).
  *   tsx scripts/buildRl.ts <seed.json> <out.rl>
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { SeedPayload } from "../src/domain/schema";
 import { hydrationStatements } from "../src/db/hydrate";
@@ -27,6 +27,8 @@ if (!seedPath || !outPath) {
 const require = createRequire(import.meta.url);
 const { Database } = require("@relate/relate") as RelateNode;
 const seed = SeedPayload.parse(JSON.parse(readFileSync(seedPath, "utf8")));
+// Rebuild from scratch: re-running CREATE ... INDEX on an existing bundle throws IndexAlreadyExists.
+rmSync(outPath, { recursive: true, force: true });
 const db = Database.open(outPath);
 const conn = db.connect();
 for (const s of hydrationStatements(seed)) conn.query(s.cypher, s.params ?? {});

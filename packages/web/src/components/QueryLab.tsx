@@ -3,7 +3,7 @@ import { RelateQueryError } from "../db/engine";
 import { propagate } from "../domain/propagate";
 import { decodeVector } from "../domain/vectors";
 import { fmtMs, mmss } from "../lib/time";
-import { CRITICAL_TARGETS, Q0, Q1, Q2, Q3, QUERY_META, type QueryId } from "../queries/cypher";
+import { CRITICAL_TARGETS, Q0, Q1, Q2, Q2_LIMIT, Q3, Q4, Q5, QUERY_META, type QueryId } from "../queries/cypher";
 import { useApp } from "../store/appStore";
 
 interface LabRun {
@@ -40,6 +40,16 @@ function cell(col: string, v: unknown): string {
   return typeof v === "object" ? JSON.stringify(v) : String(v);
 }
 
+/** First breach origin event id (Q0), used as the default cut of the canonical Q4 demo run. */
+function p0First(engine: { run: (q: string, p?: Record<string, unknown> | null) => { rows: Record<string, unknown>[] } }): string | null {
+  const r = engine.run(Q0, { cut: [] });
+  const id = r.rows[0]?.event_id;
+  return typeof id === "string" ? id : null;
+}
+
+/** Canonical q1/q4 files explode on 1-hour graphs in WASM (see SYNC_NOTES.md): run them verbatim only on small cartridges. */
+const CANONICAL_Q4_MAX_CONTACTS = 300;
+
 export function QueryLab() {
   const { cartridge, setHighlight, selectEvent } = useApp();
   const [run, setRun] = useState<LabRun | null>(null);
@@ -61,7 +71,7 @@ export function QueryLab() {
         setRun({
           ...base,
           cypher: Q1,
-          params: { frontier: "[Q0 origins → arrivals of previous hop]", cut: [], virtual_resets: [] },
+          params: { frontier: "[{key, entity, t_ms, until}] — Q0 origins, then the previous hop's arrivals", cut: [], virtual_resets: [] },
           ms: p.ms.q0 + p.ms.q1,
           statements: 1 + p.hops,
           columns: ["entity", "contaminated_at_ms", "witness_chain", "breach_source"],
@@ -72,23 +82,37 @@ export function QueryLab() {
       } else if (id === "q2") {
         const preset = seed.preset_embeddings.find((x) => x.id === presetId) ?? seed.preset_embeddings[0];
         if (!preset) throw new Error("This cartridge ships no preset embeddings.");
-        const params = { qvec: decodeVector(preset.vector, seed.embedding.encoding), qtext: preset.text };
+        const params = { qvec: decodeVector(preset.vector, seed.embedding.encoding), qtext: preset.text, limit: Q2_LIMIT };
         const r = engine.run(Q2, params);
-        setRun({ ...base, title: `${base.title} — “${preset.label}”`, cypher: Q2, params, ms: r.wallMs, statements: 1, columns: r.columns, rows: r.rows, error: null });
+        // Causal expansion: entities involved in each hit (from the seed's INVOLVES edges).
+        const byId = new Map(seed.events.map((e) => [e.id, e]));
+        const rows = r.rows.map((row) => {
+          const ev = byId.get(String(row.event_id));
+          return { ...row, entities: ev ? [ev.actor, ...ev.targets].filter((x): x is string => !!x) : [] };
+        });
+        setRun({ ...base, title: `${base.title} — “${preset.label}”`, cypher: Q2, params, ms: r.wallMs, statements: 1, columns: [...r.columns, "entities"], rows, error: null });
         setHighlight(r.rows.map((x) => String(x.event_id)));
         const top = r.rows[0]?.event_id;
         if (typeof top === "string") selectEvent(top);
       } else if (id === "q3") {
         const p = propagate(engine, seed, { cut: [], virtual_resets: [] });
         const params = {
-          contaminated: p.arrivals.map((a) => ({ entity: a.entity, t_ms: a.t_ms })),
-          critical: [...CRITICAL_TARGETS],
+          contaminated: p.states.map((a) => ({ entity: a.entity, t_ms: a.t_ms, until: a.until })),
+          critical_targets: [...CRITICAL_TARGETS],
           cut: [] as string[],
-          virtual_resets: [] as { entity: string; t_ms: number }[],
         };
         const r = engine.run(Q3, params);
         setRun({ ...base, cypher: Q3, params, ms: p.ms.q0 + p.ms.q1 + r.wallMs, statements: 2 + p.hops, columns: r.columns, rows: r.rows, error: null });
         setHighlight(r.rows.map((x) => String(x.event_id)));
+      } else if (id === "q4") {
+        // Canonical queries/q4_whatif.cypher, verbatim: cut the first breach, zero mutation.
+        const first = p0First(engine);
+        const params = { cut: first ? [first] : [], virtual_resets: [] as { entity: string; t_ms: number }[], critical_targets: [...CRITICAL_TARGETS] };
+        const r = engine.run(Q4, params);
+        setRun({ ...base, title: `${base.title} — cut ${first ?? "nothing"}`, cypher: Q4, params, ms: r.wallMs, statements: 1, columns: r.columns, rows: r.rows, error: null });
+      } else if (id === "q5") {
+        const r = engine.run(Q5, {});
+        setRun({ ...base, cypher: Q5, params: {}, ms: r.wallMs, statements: 1, columns: r.columns, rows: r.rows, error: null });
       }
     } catch (e) {
       const msg = e instanceof RelateQueryError ? `Relate: ${e.message}` : e instanceof Error ? e.message : String(e);
@@ -132,6 +156,16 @@ export function QueryLab() {
           <span className="text-sm font-semibold text-slate-100">{QUERY_META.q3.title}</span>
           <span className="text-[11px] text-slate-400">{QUERY_META.q3.subtitle}</span>
         </button>
+        {seed.contacts.length <= CANONICAL_Q4_MAX_CONTACTS && (
+          <button className={btn + active("q4")} onClick={() => exec("q4")} data-testid="run-q4">
+            <span className="text-sm font-semibold text-slate-100">{QUERY_META.q4.title}</span>
+            <span className="text-[11px] text-slate-400">queries/q4_whatif.cypher verbatim · cut breach #1</span>
+          </button>
+        )}
+        <button className={btn + active("q5")} onClick={() => exec("q5")} data-testid="run-q5">
+          <span className="text-sm font-semibold text-slate-100">{QUERY_META.q5.title}</span>
+          <span className="text-[11px] text-slate-400">queries/q5_signature.cypher verbatim</span>
+        </button>
       </div>
 
       {!run && <p className="text-sm text-slate-400">Pick a query: it runs as real Cypher 25 inside Relate WASM, in this tab, and lights up the swimlane.</p>}
@@ -162,6 +196,13 @@ export function QueryLab() {
           {run.error && (
             <p role="alert" className="rounded bg-red-950/60 p-2 font-mono text-xs text-red-300">
               {run.error}
+            </p>
+          )}
+          {showCypher && (
+            <p className="text-[11px] text-slate-400" data-testid="cypher-source">
+              {run.id === "q1" || run.id === "q3"
+                ? `Web statement with the exact predicates of queries/${run.id === "q1" ? "q1_propagation" : "q3_protocol_breach"}.cypher (ADR-001 frontier batching; parity-tested in test/canonicalParity.test.ts).`
+                : `Executed verbatim from queries/${{ q0: "q0_breaches", q2: "q2_hybrid", q4: "q4_whatif", q5: "q5_signature" }[run.id as "q0" | "q2" | "q4" | "q5"]}.cypher.`}
             </p>
           )}
           {showCypher && (
