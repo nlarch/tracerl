@@ -106,6 +106,11 @@ export function SwimlaneView() {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-slate-800 px-3 py-2">
         <h2 className="text-sm font-semibold text-slate-200">Causal swimlane</h2>
         <span className="text-xs text-slate-400">click any contact for its provenance</span>
+        {scenarioAnalysis && (
+          <span className="rounded-full bg-teal-500/15 px-2 py-0.5 text-[11px] font-semibold text-teal-300 ring-1 ring-teal-500/40" data-testid="scenario-banner">
+            What-If scenario: {scenario.cut.length} cut · {scenario.virtual_resets.length} virtual reset
+          </span>
+        )}
         <Legend />
       </div>
       <div ref={wrapRef} className="w-full overflow-x-auto">

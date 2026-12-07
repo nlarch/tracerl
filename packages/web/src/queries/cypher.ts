@@ -20,7 +20,8 @@
 export type QueryId = "q0" | "q1" | "q2" | "q3" | "q4" | "q5";
 
 export const CRITICAL_TARGETS = ["patient_site", "surgeon_main", "surgeon_assist", "mako_robot"] as const;
-export const RESET_EVENT_TYPES = ["REPLACE", "STERILIZE", "REGLOVE", "REGOWN"] as const;
+/** SPEC §4 rule 4 reset events (DRAPE included, as in @v2r/core). Used by Q5 counts. */
+export const RESET_EVENT_TYPES = ["REPLACE", "STERILIZE", "REGLOVE", "REGOWN", "DRAPE"] as const;
 
 /** Breach predicate shared by Q0, Q1, Q4, Q5 (a = non-sterile side, b = sterile side). */
 const BREACH_WHERE = `NOT c.event_id IN $cut

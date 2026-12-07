@@ -6,6 +6,7 @@ import { Footer } from "./components/Footer";
 import { SwimlaneView } from "./components/SwimlaneView";
 import { ProvenancePanel } from "./components/ProvenancePanel";
 import { Workbench } from "./components/Workbench";
+import { CartridgeSelector } from "./components/CartridgeSelector";
 
 export function App() {
   const { status, error, init, cartridge } = useApp();
@@ -31,6 +32,7 @@ export function App() {
             {cartridge.manifest.synthetic ? "SYNTHETIC FIXTURE" : "MM-OR"} · {cartridge.id}
           </span>
         )}
+        <CartridgeSelector />
         <div className="ml-auto">
           <MetricsBar />
         </div>

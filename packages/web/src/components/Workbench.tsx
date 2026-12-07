@@ -2,10 +2,14 @@ import type { ReactNode } from "react";
 import { useApp, type Tab } from "../store/appStore";
 import { QueryLab } from "./QueryLab";
 import { ReplayPanel } from "./ReplayPanel";
+import { WhatIfPanel } from "./WhatIfPanel";
+import { DiffView } from "./DiffView";
 
 const TABS: { id: Tab; label: string; hint: string; render: () => ReactNode }[] = [
   { id: "replay", label: "Chain Replay", hint: "step through the contamination", render: () => <ReplayPanel /> },
+  { id: "whatif", label: "What-If", hint: "cut a link, save entities", render: () => <WhatIfPanel /> },
   { id: "lab", label: "Query Lab", hint: "Q0–Q3 in one click", render: () => <QueryLab /> },
+  { id: "diff", label: "Diff", hint: "Q5 across surgeries", render: () => <DiffView /> },
 ];
 
 export function Workbench() {

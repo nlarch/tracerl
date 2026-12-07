@@ -23,7 +23,7 @@ interface Expected {
   q2_preset_top_match: { query_text: string; top_event_id: string };
   q4_whatif_cut_ev06: { entities_saved: string[]; protocol_breaches_prevented: number; baseline_protocol_breaches: { entity: string; critical_target: string; event_id: string }[] };
   q4_whatif_virtual_reset_scalpel_45000: { entities_saved: string[]; protocol_breaches_prevented: number };
-  q5_signature: { breach_count: number; time_to_first_breach_ms: number; phases: unknown[]; circulator_sterile_boundary_degree: number; contaminated_entities: string[]; protocol_breaches_count: number };
+  q5_signature: { total_resets: number; breach_count: number; time_to_first_breach_ms: number; phases: unknown[]; circulator_sterile_boundary_degree: number; contaminated_entities: string[]; protocol_breaches_count: number };
 }
 const expected = JSON.parse(readFileSync(resolve(root, "fixtures/toy-or/expected.json"), "utf8")) as Expected;
 
@@ -80,6 +80,7 @@ describe("fixtures/toy-or: WASM === expected.json === @v2r/core oracle", async (
     expect(r?.breaches).toBe(s.breach_count);
     expect(r?.first_breach_ms).toBe(s.time_to_first_breach_ms);
     expect(r?.phases).toBe(s.phases.length);
+    expect(r?.resets).toBe(s.total_resets);
     expect(r?.circulator_sterile_degree).toBe(s.circulator_sterile_boundary_degree);
     expect(base.contaminated.map((c) => c.entity).sort()).toEqual(s.contaminated_entities);
     expect(base.protocol.length).toBe(s.protocol_breaches_count);
