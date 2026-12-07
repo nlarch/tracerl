@@ -1,0 +1,65 @@
+{
+  "cache_key": "26028879cf29d55f8046c0ba4f32bbaac1872e359c68841793b1fd5fddda9978",
+  "window_id": "038-w005",
+  "t_start_ms": 225000,
+  "t_end_ms": 285000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w005\",\n  \"t_start_ms\": 225000,\n  \"t_end_ms\": 285000,\n  \"caption\": \"The sterile scrub nurse continues draping the Stryker Mako robotic arm in the sterile field. A non-sterile circulating nurse assists from the non-sterile side, carefully helping to pull and secure the sterile plastic drapes over the robotic arm without breaching sterility.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 225000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Preparation phase: draping and setup of the robotic system.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 225000,\n      \"camera\": \"A\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The scrub nurse continues applying the sterile plastic drape over the Mako robotic arm.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 248000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The non-sterile circulator assists by pulling the non-sterile inner portion of the drape over the robot base.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 272000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The circulator continues assisting the scrub nurse with securing the robotic arm drape.\",\n      \"confidence\": 0.85\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w005",
+    "t_start_ms": 225000,
+    "t_end_ms": 285000,
+    "caption": "The sterile scrub nurse continues draping the Stryker Mako robotic arm in the sterile field. A non-sterile circulating nurse assists from the non-sterile side, carefully helping to pull and secure the sterile plastic drapes over the robotic arm without breaching sterility.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 225000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Preparation phase: draping and setup of the robotic system.",
+        "confidence": 0.95
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 225000,
+        "camera": "A",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The scrub nurse continues applying the sterile plastic drape over the Mako robotic arm.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 248000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The non-sterile circulator assists by pulling the non-sterile inner portion of the drape over the robot base.",
+        "confidence": 0.85
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 272000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The circulator continues assisting the scrub nurse with securing the robotic arm drape.",
+        "confidence": 0.85
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:04:31.267Z"
+}

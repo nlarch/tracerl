@@ -1,7 +1,8 @@
 import { execFile } from "node:child_process";
-import { mkdirSync } from "node:fs";
-import { dirname } from "node:path";
+import { mkdirSync, rmSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { promisify } from "node:util";
+import { formatMsAsHms, writeDualCamOverlayPng } from "./overlayPng.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -61,15 +62,50 @@ export function computeWindows(
 }
 
 /**
- * Builds deterministic `ffmpeg` arguments to extract one window segment `[t_start_ms, t_end_ms]`.
+ * Builds deterministic `ffmpeg` arguments to extract one window segment `[t_start_ms, t_end_ms]`
+ * from an all-keyframe conditioned stream, optionally burning a per-window global timecode banner.
  */
 export function buildFfmpegSegmentArgs(
   conditionedMp4: string,
   window: WindowSpec,
   outSegmentMp4: string,
+  overlayPngPath?: string,
 ): string[] {
   const ss = (window.t_start_ms / 1000).toFixed(3);
   const duration = Math.max(0.001, (window.t_end_ms - window.t_start_ms) / 1000).toFixed(3);
+
+  if (overlayPngPath) {
+    return [
+      "-y",
+      "-ss",
+      ss,
+      "-t",
+      duration,
+      "-i",
+      conditionedMp4,
+      "-i",
+      overlayPngPath,
+      "-filter_complex",
+      "[0:v][1:v]overlay=0:0:format=auto[out]",
+      "-map",
+      "[out]",
+      "-an",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "ultrafast",
+      "-crf",
+      "28",
+      "-g",
+      "15",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      outSegmentMp4,
+    ];
+  }
+
   return [
     "-y",
     "-ss",
@@ -87,7 +123,7 @@ export function buildFfmpegSegmentArgs(
 }
 
 /**
- * Extracts a window segment `.mp4` using `ffmpeg`.
+ * Extracts a window segment `.mp4` using `ffmpeg` with a global timecode overlay banner.
  */
 export async function extractWindowSegment(
   conditionedMp4: string,
@@ -95,8 +131,16 @@ export async function extractWindowSegment(
   outSegmentMp4: string,
   ffmpegBin = "ffmpeg",
 ): Promise<string> {
-  mkdirSync(dirname(outSegmentMp4), { recursive: true });
-  const args = buildFfmpegSegmentArgs(conditionedMp4, window, outSegmentMp4);
-  await execFileAsync(ffmpegBin, args);
-  return outSegmentMp4;
+  const outDir = dirname(outSegmentMp4);
+  mkdirSync(outDir, { recursive: true });
+  const overlayPath = join(outDir, `${window.window_id}_tc.png`);
+  const bottomLabel = `GLOBAL TC ${formatMsAsHms(window.t_start_ms)} - ${formatMsAsHms(window.t_end_ms)}`;
+  writeDualCamOverlayPng(overlayPath, { bottomLabel });
+  try {
+    const args = buildFfmpegSegmentArgs(conditionedMp4, window, outSegmentMp4, overlayPath);
+    await execFileAsync(ffmpegBin, args, { maxBuffer: 10 * 1024 * 1024 });
+    return outSegmentMp4;
+  } finally {
+    rmSync(overlayPath, { force: true });
+  }
 }

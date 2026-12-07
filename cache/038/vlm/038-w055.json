@@ -1,0 +1,121 @@
+{
+  "cache_key": "c7c15b1abfe0c114d00686d77ea4b835b9f4e78ed4ab6fa62f934f97502b25e7",
+  "window_id": "038-w055",
+  "t_start_ms": 2475000,
+  "t_end_ms": 2535000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w055\",\n  \"t_start_ms\": 2475000,\n  \"t_end_ms\": 2535000,\n  \"caption\": \"During the postoperative phase, the surgical team prepares for imaging. The scrub nurse initially de-gowns, and another sterile scrub nurse continues organizing the instrument table. Meanwhile, the circulator rolls the mobile C-arm fluoroscopy unit into the patient area, positions it over the patient's knee, and holds the patient's leg to align it for postoperative X-rays.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 2475000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Postoperative phase continues with instrument cleanup and preparation for C-arm imaging.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2477000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse organizes instruments on the instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"REGOWN\",\n      \"t_ms\": 2486000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"The scrub nurse removes her sterile gown and gloves, transitioning to a non-sterile state.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 2498000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"A gowned scrub nurse enters the instrument table zone to continue organizing the back table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2502000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse contacts the instrument table to sort the used surgical tools.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2508000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"c_arm\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The circulator grabs and begins positioning the mobile C-arm unit.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2516000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"c_arm\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The circulator adjusts the C-arm over the patient's knee.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2522000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The circulator holds the patient's leg to align it for the postoperative X-ray.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2530000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse continues organizing the instrument table.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w055",
+    "t_start_ms": 2475000,
+    "t_end_ms": 2535000,
+    "caption": "During the postoperative phase, the surgical team prepares for imaging. The scrub nurse initially de-gowns, and another sterile scrub nurse continues organizing the instrument table. Meanwhile, the circulator rolls the mobile C-arm fluoroscopy unit into the patient area, positions it over the patient's knee, and holds the patient's leg to align it for postoperative X-rays.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 2475000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Postoperative phase continues with instrument cleanup and preparation for C-arm imaging.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2477000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse organizes instruments on the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "REGOWN",
+        "t_ms": 2486000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "The scrub nurse removes her sterile gown and gloves, transitioning to a non-sterile state.",
+        "confidence": 0.85
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 2498000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "A gowned scrub nurse enters the instrument table zone to continue organizing the back table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2502000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse contacts the instrument table to sort the used surgical tools.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2508000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "c_arm"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The circulator grabs and begins positioning the mobile C-arm unit.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2516000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "c_arm"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The circulator adjusts the C-arm over the patient's knee.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2522000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The circulator holds the patient's leg to align it for the postoperative X-ray.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2530000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse continues organizing the instrument table.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:13:46.154Z"
+}

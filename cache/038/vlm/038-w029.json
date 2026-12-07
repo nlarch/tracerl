@@ -1,0 +1,102 @@
+{
+  "cache_key": "ea0cd2a7f5e1c5a33de04fc672c8909f3dcaced975cac752ec6370924e1653b4",
+  "window_id": "038-w029",
+  "t_start_ms": 1305000,
+  "t_end_ms": 1365000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w029\",\n  \"t_start_ms\": 1305000,\n  \"t_end_ms\": 1365000,\n  \"caption\": \"The primary surgeon and assistant surgeon continue preparing the joint at the draped patient operating table. The scrub nurse picks up a retractor from the instrument table, enters the sterile field zone, and hands it over to the primary surgeon, who immediately applies it to the patient site. Both surgeons continue manipulating and preparing the joint.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1305000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical phase: bone_preparation continues.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1318000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"retractor\",\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse picks up a retractor from the instrument table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 1320000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The scrub nurse moves from the instrument table zone to the sterile field zone.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 1322000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"surgeon_main\",\n        \"retractor\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The scrub nurse hands over the retractor to the primary surgeon.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1324000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\",\n        \"retractor\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The primary surgeon applies the retractor to the patient site.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1340000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The assistant surgeon maintains contact with the patient site to assist in joint exposure.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1355000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The primary surgeon manipulates the patient's leg at the patient site.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w029",
+    "t_start_ms": 1305000,
+    "t_end_ms": 1365000,
+    "caption": "The primary surgeon and assistant surgeon continue preparing the joint at the draped patient operating table. The scrub nurse picks up a retractor from the instrument table, enters the sterile field zone, and hands it over to the primary surgeon, who immediately applies it to the patient site. Both surgeons continue manipulating and preparing the joint.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 1305000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Surgical phase: bone_preparation continues.",
+        "confidence": 0.95
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1318000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor",
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse picks up a retractor from the instrument table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 1320000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "The scrub nurse moves from the instrument table zone to the sterile field zone.",
+        "confidence": 0.95
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 1322000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "surgeon_main",
+          "retractor"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The scrub nurse hands over the retractor to the primary surgeon.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1324000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site",
+          "retractor"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The primary surgeon applies the retractor to the patient site.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1340000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The assistant surgeon maintains contact with the patient site to assist in joint exposure.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1355000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The primary surgeon manipulates the patient's leg at the patient site.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:11:01.668Z"
+}

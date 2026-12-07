@@ -1,0 +1,97 @@
+{
+  "cache_key": "eef1fac9c6e472d64e386d86b24824a74aa611561f30aef4c663c18efc4d87b6",
+  "window_id": "038-w026",
+  "t_start_ms": 1170000,
+  "t_end_ms": 1230000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w026\",\n  \"t_start_ms\": 1170000,\n  \"t_end_ms\": 1230000,\n  \"caption\": \"The primary surgeon and assistant surgeon continue preparing the joint at the draped patient operating table. The scrub nurse, initially seated near the instrument table, stands up to pick up a retractor and hands it over to the primary surgeon, who immediately applies it to the patient site.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1170000,\n      \"camera\": \"AB\",\n      \"description\": \"resection\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1172000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"description\": \"surgeon_main contacts patient_site during joint preparation\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1178000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"description\": \"surgeon_assist contacts patient_site holding a retractor\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 1211000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"retractor\",\n        \"instrument_table\"\n      ],\n      \"description\": \"scrub_nurse picks up a retractor from the instrument table\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 1213000,\n      \"camera\": \"AB\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"surgeon_main\",\n        \"retractor\"\n      ],\n      \"description\": \"scrub_nurse hands over the retractor to surgeon_main\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1216000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\",\n        \"retractor\"\n      ],\n      \"description\": \"surgeon_main uses the retractor at the patient_site\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1225000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"description\": \"surgeon_assist continues assisting at the patient_site\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w026",
+    "t_start_ms": 1170000,
+    "t_end_ms": 1230000,
+    "caption": "The primary surgeon and assistant surgeon continue preparing the joint at the draped patient operating table. The scrub nurse, initially seated near the instrument table, stands up to pick up a retractor and hands it over to the primary surgeon, who immediately applies it to the patient site.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 1170000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "description": "resection",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1172000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "description": "surgeon_main contacts patient_site during joint preparation",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1178000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "description": "surgeon_assist contacts patient_site holding a retractor",
+        "confidence": 0.9
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 1211000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "retractor",
+          "instrument_table"
+        ],
+        "description": "scrub_nurse picks up a retractor from the instrument table",
+        "confidence": 0.85
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 1213000,
+        "camera": "AB",
+        "actor": "scrub_nurse",
+        "targets": [
+          "surgeon_main",
+          "retractor"
+        ],
+        "description": "scrub_nurse hands over the retractor to surgeon_main",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1216000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site",
+          "retractor"
+        ],
+        "description": "surgeon_main uses the retractor at the patient_site",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1225000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "description": "surgeon_assist continues assisting at the patient_site",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:09:25.440Z"
+}

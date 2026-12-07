@@ -1,0 +1,89 @@
+{
+  "cache_key": "850460d7bf32af2aaec8c8f7e953866b81e28737d03f1e508eac5d5f04fb4cb8",
+  "window_id": "038-w012",
+  "t_start_ms": 540000,
+  "t_end_ms": 600000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w012\",\n  \"t_start_ms\": 540000,\n  \"t_end_ms\": 600000,\n  \"caption\": \"The sterile scrub nurse continues draping the Stryker Mako robotic arm in the sterile field. The main surgeon stands at the draped patient operating table, maintaining contact with the sterile field, while the non-sterile circulating nurse moves around the non-sterile perimeter of the operating room.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 540000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical phase: preparation and draping\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 541000,\n      \"camera\": \"A\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The scrub nurse continues draping the Mako robotic arm with a sterile clear drape\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 543000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The main surgeon maintains contact with the draped patient site\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 555000,\n      \"camera\": \"A\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The scrub nurse adjusts the sterile drape around the robotic arm\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 572000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The main surgeon adjusts the sterile drapes on the patient site\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 588000,\n      \"camera\": \"A\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The scrub nurse secures the sterile drape on the Mako robot\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w012",
+    "t_start_ms": 540000,
+    "t_end_ms": 600000,
+    "caption": "The sterile scrub nurse continues draping the Stryker Mako robotic arm in the sterile field. The main surgeon stands at the draped patient operating table, maintaining contact with the sterile field, while the non-sterile circulating nurse moves around the non-sterile perimeter of the operating room.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 540000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Surgical phase: preparation and draping",
+        "confidence": 0.95
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 541000,
+        "camera": "A",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The scrub nurse continues draping the Mako robotic arm with a sterile clear drape",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 543000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The main surgeon maintains contact with the draped patient site",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 555000,
+        "camera": "A",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The scrub nurse adjusts the sterile drape around the robotic arm",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 572000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The main surgeon adjusts the sterile drapes on the patient site",
+        "confidence": 0.85
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 588000,
+        "camera": "A",
+        "actor": "scrub_nurse",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The scrub nurse secures the sterile drape on the Mako robot",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:05:14.644Z"
+}

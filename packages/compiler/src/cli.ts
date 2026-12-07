@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { Database } from "@relate/relate";
 import {
+  createLocalEmbedder,
   createMockEmbedder,
   createNodeQueryAdapter,
   runQ0Breaches,
@@ -12,9 +13,12 @@ import {
   runQ4WhatIf,
   runQ5Signature,
   verifyCartridge,
+  type Embedder,
   type OracleSignature,
 } from "@v2r/core";
 import { buildFromCache, compileVideo } from "./buildPipeline.js";
+import { loadDotEnv } from "./env.js";
+import { createDefaultPerceptionProvider } from "./vlm.js";
 
 function parseFlags(args: readonly string[]): {
   positional: string[];
@@ -62,20 +66,26 @@ export interface CliResult {
   stderr: string;
 }
 
+function resolveCliEmbedder(flagValue?: string): Embedder {
+  const mode = flagValue ?? (process.env["V2R_EMBEDDER"] === "mock" ? "mock" : "local");
+  return mode === "mock" ? createMockEmbedder() : createLocalEmbedder();
+}
+
 /**
  * Pure programmatic CLI runner for `video2relate` commands (`compile`, `build`, `verify`, `query`, `diff`).
  */
 export async function runCli(argv: readonly string[]): Promise<CliResult> {
+  loadDotEnv();
   const [command, ...rest] = argv;
   if (!command || command === "--help" || command === "-h") {
     return {
       exitCode: 0,
       stdout: [
         "Usage:",
-        "  video2relate compile <video.mp4> --id <id> --registry <yaml> --out <dir> [--window 60 --overlap 15 --concurrency 6 --max-heal-passes 2]",
-        "  video2relate build   --from-cache <cacheDir> --registry <yaml> --out <dir> [--id <id>]",
+        "  video2relate compile <video.mp4> --id <id> --registry <yaml> --out <dir> [--window 60 --overlap 15 --concurrency 6 --max-heal-passes 2 --model gemini-2.5-flash --embedder local|mock]",
+        "  video2relate build   --from-cache <cacheDir> --registry <yaml> --out <dir> [--id <id> --embedder local|mock]",
         "  video2relate verify  <cartridgeDir> [--registry <yaml>]",
-        "  video2relate query   <cartridgeDir> <q0|q1|q2|q3|q4|q5> [--param k=v]",
+        "  video2relate query   <cartridgeDir> <q0|q1|q2|q3|q4|q5> [--param k=v] [--embedder local|mock]",
         "  video2relate diff    <cartridgeDirA> <cartridgeDirB> [...]",
       ].join("\n"),
       stderr: "",
@@ -106,6 +116,8 @@ export async function runCli(argv: readonly string[]): Promise<CliResult> {
         overlapSec: Number(flags.get("overlap") ?? 15),
         concurrency: Number(flags.get("concurrency") ?? 6),
         maxHealPasses: Number(flags.get("max-heal-passes") ?? 2),
+        provider: createDefaultPerceptionProvider({ modelId: flags.get("model") }),
+        embedder: resolveCliEmbedder(flags.get("embedder")),
       });
       return {
         exitCode: 0,
@@ -131,6 +143,7 @@ export async function runCli(argv: readonly string[]): Promise<CliResult> {
         outDir,
         cartridgeId: flags.get("id"),
         maxHealPasses: Number(flags.get("max-heal-passes") ?? 2),
+        embedder: resolveCliEmbedder(flags.get("embedder")),
       });
       return {
         exitCode: 0,
@@ -177,7 +190,7 @@ export async function runCli(argv: readonly string[]): Promise<CliResult> {
         out = runQ1Propagation(adapter, { src, t0, cut });
       } else if (qName === "q2") {
         const qtext = multiParams["qtext"] ?? "";
-        const embedder = createMockEmbedder();
+        const embedder = resolveCliEmbedder(flags.get("embedder"));
         const qvec = await embedder.embed(qtext);
         out = runQ2Hybrid(adapter, {
           qvec,
@@ -248,6 +261,6 @@ if (isCliMain) {
   runCli(process.argv.slice(2)).then((res) => {
     if (res.stdout) process.stdout.write(`${res.stdout}\n`);
     if (res.stderr) process.stderr.write(`${res.stderr}\n`);
-    process.exit(res.exitCode);
+    process.exitCode = res.exitCode;
   });
 }

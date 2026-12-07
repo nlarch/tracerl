@@ -92,24 +92,32 @@ export async function mergeWindowsToCanonicalGraph(
     });
 
     for (const ev of sortedWinEvents) {
+      let resolvedZone = ev.zone ?? null;
+      const entityTargets: string[] = [];
       let bad = false;
+
       if (!isKnownEntity(registry, ev.actor)) {
         rejectedSet.add(ev.actor);
         bad = true;
       }
       for (const target of ev.targets) {
-        if (!isKnownEntity(registry, target)) {
+        if (isKnownEntity(registry, target)) {
+          entityTargets.push(target);
+        } else if (zoneIdSet.has(target)) {
+          // VLM occasionally places a zone ID inside targets on ENTER_ZONE/EXIT_ZONE
+          resolvedZone = resolvedZone ?? target;
+        } else {
           rejectedSet.add(target);
           bad = true;
         }
       }
-      if (ev.zone && !zoneIdSet.has(ev.zone)) {
-        rejectedSet.add(ev.zone);
+      if (resolvedZone && !zoneIdSet.has(resolvedZone)) {
+        rejectedSet.add(resolvedZone);
         bad = true;
       }
       if (!bad) {
         validCandidates.push({
-          event: { ...ev, targets: [...ev.targets].sort() },
+          event: { ...ev, zone: resolvedZone, targets: [...entityTargets].sort() },
           window_id: win.window_id,
         });
       }
@@ -207,8 +215,15 @@ export async function mergeWindowsToCanonicalGraph(
       involves.push({ event_id: id, entity_id: target, role: "target" });
     }
 
-    if (ev.type === "CONTACT" || ev.type === "HANDOVER") {
+    const isContactEvent =
+      ev.type === "CONTACT" ||
+      ev.type === "HANDOVER" ||
+      ev.type === "PICKUP" ||
+      ev.type === "PLACE" ||
+      ev.type === "BREACH_SUSPECT";
+    if (isContactEvent && ev.targets.length > 0) {
       for (const target of ev.targets) {
+        if (target === ev.actor) continue;
         contacts.push({
           from: ev.actor,
           to: target,

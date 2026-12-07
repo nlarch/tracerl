@@ -9,6 +9,8 @@ import {
   oracleProtocolBreaches,
   oracleSignature,
   oracleWhatIf,
+  type OracleProtocolBreach,
+  type OracleWhatIfResult,
 } from "../oracle.js";
 import { isKnownEntity, loadRegistry } from "../registry.js";
 import {
@@ -44,6 +46,21 @@ export interface VerifyCartridgeReport {
 
 function deepEqualJson(a: unknown, b: unknown): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
+}
+
+function normalizeWhatIfOrder(res: OracleWhatIfResult): OracleWhatIfResult {
+  const sortBreaches = (arr: readonly OracleProtocolBreach[]): OracleProtocolBreach[] =>
+    [...arr].sort((a, b) => {
+      if (a.t_ms !== b.t_ms) return a.t_ms - b.t_ms;
+      if (a.entity !== b.entity) return a.entity.localeCompare(b.entity);
+      if (a.event_id !== b.event_id) return a.event_id.localeCompare(b.event_id);
+      return a.critical_target.localeCompare(b.critical_target);
+    });
+  return {
+    ...res,
+    baseline_protocol_breaches: sortBreaches(res.baseline_protocol_breaches),
+    counterfactual_protocol_breaches: sortBreaches(res.counterfactual_protocol_breaches),
+  };
 }
 
 /**
@@ -282,9 +299,9 @@ export async function verifyCartridge(options: {
     }
 
     const cutIds = oracleQ0[0] ? [oracleQ0[0].event_id] : [];
-    const oracleQ4 = oracleWhatIf(graph, { cut: cutIds });
-    const nodeQ4 = runQ4WhatIf(nodeAdapter, { cut: cutIds, queriesDir }).data;
-    const wasmQ4 = runQ4WhatIf(wasmAdapter, { cut: cutIds, queriesDir }).data;
+    const oracleQ4 = normalizeWhatIfOrder(oracleWhatIf(graph, { cut: cutIds }));
+    const nodeQ4 = normalizeWhatIfOrder(runQ4WhatIf(nodeAdapter, { cut: cutIds, queriesDir }).data);
+    const wasmQ4 = normalizeWhatIfOrder(runQ4WhatIf(wasmAdapter, { cut: cutIds, queriesDir }).data);
     const q4Ok = deepEqualJson(oracleQ4, nodeQ4) && deepEqualJson(oracleQ4, wasmQ4);
 
     const oracleQ5 = oracleSignature(graph);

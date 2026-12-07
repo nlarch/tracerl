@@ -1,5 +1,6 @@
 export const CORE_VERSION = "0.1.0";
 
+export * from "./env.js";
 export * from "./schema.js";
 export * from "./registry.js";
 export * from "./sterility.js";

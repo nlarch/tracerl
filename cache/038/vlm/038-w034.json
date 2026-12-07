@@ -1,0 +1,126 @@
+{
+  "cache_key": "fa1b13f9fff98fadbb0d44161e7c82a53655d290279943010deb4bf07ac2ed8e",
+  "window_id": "038-w034",
+  "t_start_ms": 1530000,
+  "t_end_ms": 1590000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w034\",\n  \"t_start_ms\": 1530000,\n  \"t_end_ms\": 1590000,\n  \"caption\": \"The primary surgeon pauses the robotic bone resection and moves to the instrument table to adjust the surgical tool with the scrub nurse. After preparing the instrument, the primary surgeon returns to the sterile field, realigns the Mako robotic arm with the patient site, and resumes the robotic bone resection phase with the assistant surgeon providing retraction and suction.\",\n  \"events\": [\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1530000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"description\": \"The primary surgeon is actively guiding the Mako robotic arm during bone resection.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1530000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"retractor\",\n        \"patient_site\"\n      ],\n      \"description\": \"The assistant surgeon maintains exposure at the patient site using a retractor.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 1539000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The primary surgeon releases the robotic arm and steps away from the patient site.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 1541000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The primary surgeon approaches the instrument table and Mayo stand area.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1545000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"description\": \"The primary surgeon interacts with instruments on the back table.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 1549000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"saw_handpiece\"\n      ],\n      \"description\": \"The scrub nurse assists the primary surgeon with the saw handpiece/attachment at the instrument table.\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 1553000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The primary surgeon leaves the instrument table area.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 1555000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The primary surgeon returns to the patient operating table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1558000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"description\": \"The primary surgeon grabs the Mako robotic arm to realign it.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1565000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"description\": \"The primary surgeon resumes robotic bone resection at the patient site.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w034",
+    "t_start_ms": 1530000,
+    "t_end_ms": 1590000,
+    "caption": "The primary surgeon pauses the robotic bone resection and moves to the instrument table to adjust the surgical tool with the scrub nurse. After preparing the instrument, the primary surgeon returns to the sterile field, realigns the Mako robotic arm with the patient site, and resumes the robotic bone resection phase with the assistant surgeon providing retraction and suction.",
+    "events": [
+      {
+        "type": "CONTACT",
+        "t_ms": 1530000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "description": "The primary surgeon is actively guiding the Mako robotic arm during bone resection.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1530000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "retractor",
+          "patient_site"
+        ],
+        "description": "The assistant surgeon maintains exposure at the patient site using a retractor.",
+        "confidence": 0.9
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 1539000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "The primary surgeon releases the robotic arm and steps away from the patient site.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 1541000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "The primary surgeon approaches the instrument table and Mayo stand area.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1545000,
+        "camera": "B",
+        "actor": "surgeon_main",
+        "targets": [
+          "instrument_table"
+        ],
+        "description": "The primary surgeon interacts with instruments on the back table.",
+        "confidence": 0.85
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 1549000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "saw_handpiece"
+        ],
+        "description": "The scrub nurse assists the primary surgeon with the saw handpiece/attachment at the instrument table.",
+        "confidence": 0.85
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 1553000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "The primary surgeon leaves the instrument table area.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 1555000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "The primary surgeon returns to the patient operating table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1558000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "description": "The primary surgeon grabs the Mako robotic arm to realign it.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1565000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "description": "The primary surgeon resumes robotic bone resection at the patient site.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:11:33.304Z"
+}

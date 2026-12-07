@@ -1,0 +1,153 @@
+{
+  "cache_key": "d3372e65966654ad16ca45310282b98679e7510fb354b98eda15418d92d87abc",
+  "window_id": "038-4min-w000",
+  "t_start_ms": 0,
+  "t_end_ms": 60000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-4min-w000\",\n  \"t_start_ms\": 0,\n  \"t_end_ms\": 60000,\n  \"caption\": \"At the start of the video, the patient site and Mako robot are already draped. The scrub nurse is organizing instruments on the instrument table. The assistant surgeon steps away from the sterile field to the instrument table to retrieve an item, then returns to the patient site to begin preparation.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 0,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical setup and preparation phase\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 0,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Patient site is already draped at the start of the video\",\n      \"confidence\": 0.99\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 0,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Mako robot is already draped at the start of the video\",\n      \"confidence\": 0.99\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 2000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse organizes instruments on the instrument table\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 15000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse continues arranging surgical tools on the instrument table\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 28000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon steps away from the sterile field zone\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 30000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_assist\",\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Assistant surgeon enters the instrument table zone\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 32000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Assistant surgeon touches the instrument table to retrieve an item\",\n      \"confidence\": 0.8\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 36000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_assist\",\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Assistant surgeon leaves the instrument table zone\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 38000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon returns to the sterile field zone\",\n      \"confidence\": 0.85\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 45000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Assistant surgeon contacts the draped patient site\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 55000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"Scrub nurse prepares instruments on the instrument table\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-4min-w000",
+    "t_start_ms": 0,
+    "t_end_ms": 60000,
+    "caption": "At the start of the video, the patient site and Mako robot are already draped. The scrub nurse is organizing instruments on the instrument table. The assistant surgeon steps away from the sterile field to the instrument table to retrieve an item, then returns to the patient site to begin preparation.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 0,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Surgical setup and preparation phase",
+        "confidence": 0.95
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 0,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Patient site is already draped at the start of the video",
+        "confidence": 0.99
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 0,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Mako robot is already draped at the start of the video",
+        "confidence": 0.99
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 2000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse organizes instruments on the instrument table",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 15000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse continues arranging surgical tools on the instrument table",
+        "confidence": 0.9
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 28000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon steps away from the sterile field zone",
+        "confidence": 0.85
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 30000,
+        "camera": "B",
+        "actor": "surgeon_assist",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "Assistant surgeon enters the instrument table zone",
+        "confidence": 0.85
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 32000,
+        "camera": "B",
+        "actor": "surgeon_assist",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Assistant surgeon touches the instrument table to retrieve an item",
+        "confidence": 0.8
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 36000,
+        "camera": "B",
+        "actor": "surgeon_assist",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "Assistant surgeon leaves the instrument table zone",
+        "confidence": 0.85
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 38000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon returns to the sterile field zone",
+        "confidence": 0.85
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 45000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "Assistant surgeon contacts the draped patient site",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 55000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "Scrub nurse prepares instruments on the instrument table",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:02:16.871Z"
+}

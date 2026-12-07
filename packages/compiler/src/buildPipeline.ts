@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import {
   HealingReportSchema,
@@ -16,8 +16,22 @@ import { loadCachedVlmOutputs } from "./cache.js";
 import { mergeWindowsToCanonicalGraph } from "./merge.js";
 import { runSelfHealing } from "./healing.js";
 import { cleanupWorkDir, probeVideoDurationMs, runFfmpegConditioning } from "./preprocess.js";
-import { GeminiPerceptionProvider, perceiveWindowWithCache, type PerceptionProvider } from "./vlm.js";
+import {
+  createDefaultPerceptionProvider,
+  perceiveWindowWithCache,
+  type PerceptionProvider,
+} from "./vlm.js";
 import { computeWindows, extractWindowSegment } from "./windowing.js";
+
+async function sha256FileStream(filePath: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const hash = createHash("sha256");
+    const stream = createReadStream(filePath);
+    stream.on("data", (chunk) => hash.update(chunk));
+    stream.on("error", reject);
+    stream.on("end", () => resolve(hash.digest("hex")));
+  });
+}
 
 export type HealingHook = (
   graph: CanonicalGraph,
@@ -100,6 +114,7 @@ export async function buildFromCache(options: BuildFromCacheOptions): Promise<Bu
       runSelfHealing(graph, {
         maxPasses: healOpts.maxPasses,
         rejectedUnknownIds: healOpts.rejectedUnknownIds,
+        registry,
       }));
 
   if (maxHealPasses > 0) {
@@ -180,10 +195,9 @@ export async function compileVideo(options: CompileVideoOptions): Promise<BuildR
   }
 
   const registry = loadRegistry(registryPath);
-  const provider = options.provider ?? new GeminiPerceptionProvider();
-  const videoBytes = readFileSync(videoPath);
-  const videoSha256 = createHash("sha256").update(videoBytes).digest("hex");
-  const videoSizeBytes = videoBytes.byteLength;
+  const provider = options.provider ?? createDefaultPerceptionProvider();
+  const videoSizeBytes = statSync(videoPath).size;
+  const videoSha256 = await sha256FileStream(videoPath);
 
   try {
     mkdirSync(workDir, { recursive: true });
@@ -230,6 +244,7 @@ export async function compileVideo(options: CompileVideoOptions): Promise<BuildR
       videoSha256,
       videoSizeBytes,
       durationMs,
+      compiledAt: new Date().toISOString(),
       embedder,
       maxHealPasses,
       healer,

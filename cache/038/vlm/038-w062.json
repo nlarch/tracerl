@@ -1,0 +1,109 @@
+{
+  "cache_key": "7bd20ef44420593d3d8e6e3d9025dddd467ba31419e920ad2938775427ee4ec8",
+  "window_id": "038-w062",
+  "t_start_ms": 2790000,
+  "t_end_ms": 2833000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w062\",\n  \"t_start_ms\": 2790000,\n  \"t_end_ms\": 2833000,\n  \"caption\": \"The surgical preparation phase begins in the clean operating room. Multiple circulators enter and move around the non-sterile perimeter to prepare the room and equipment. One circulator sits at the computer workstation, while the scrub nurse enters the instrument table zone to begin setup.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 2790000,\n      \"camera\": \"AB\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"The surgical preparation phase begins as the operating room is set up and clean drapes are placed on the tables.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 2797000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"The circulator enters the non-sterile perimeter of the operating room.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 2800000,\n      \"camera\": \"B\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"Another circulator enters the non-sterile perimeter near the supply cabinets.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 2802000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"A third circulator enters the non-sterile perimeter near the operating table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 2811000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"The first circulator exits the non-sterile perimeter.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 2816000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"The second circulator exits the non-sterile perimeter.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"EXIT_ZONE\",\n      \"t_ms\": 2817000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"The third circulator exits the non-sterile perimeter.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 2820000,\n      \"camera\": \"A\",\n      \"actor\": \"circulator\",\n      \"targets\": [],\n      \"zone\": \"non_sterile_perimeter\",\n      \"description\": \"The circulator re-enters the non-sterile perimeter and heads towards the computer workstation.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 2823000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse enters the instrument table zone to begin preparing the surgical instruments.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w062",
+    "t_start_ms": 2790000,
+    "t_end_ms": 2833000,
+    "caption": "The surgical preparation phase begins in the clean operating room. Multiple circulators enter and move around the non-sterile perimeter to prepare the room and equipment. One circulator sits at the computer workstation, while the scrub nurse enters the instrument table zone to begin setup.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 2790000,
+        "camera": "AB",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "The surgical preparation phase begins as the operating room is set up and clean drapes are placed on the tables.",
+        "confidence": 0.95
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 2797000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "The circulator enters the non-sterile perimeter of the operating room.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 2800000,
+        "camera": "B",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "Another circulator enters the non-sterile perimeter near the supply cabinets.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 2802000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "A third circulator enters the non-sterile perimeter near the operating table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 2811000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "The first circulator exits the non-sterile perimeter.",
+        "confidence": 0.9
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 2816000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "The second circulator exits the non-sterile perimeter.",
+        "confidence": 0.9
+      },
+      {
+        "type": "EXIT_ZONE",
+        "t_ms": 2817000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "The third circulator exits the non-sterile perimeter.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 2820000,
+        "camera": "A",
+        "actor": "circulator",
+        "targets": [],
+        "zone": "non_sterile_perimeter",
+        "description": "The circulator re-enters the non-sterile perimeter and heads towards the computer workstation.",
+        "confidence": 0.9
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 2823000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse enters the instrument table zone to begin preparing the surgical instruments.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:14:15.193Z"
+}

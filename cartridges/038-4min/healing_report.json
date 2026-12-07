@@ -1,0 +1,31 @@
+{
+  "cartridge_id": "038-4min",
+  "passes": 1,
+  "anomalies_before": 1,
+  "anomalies_after": 0,
+  "rejected_unknown_ids": [],
+  "anomalies": [
+    {
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "event_id": "038-4min-ev-0002",
+      "entity_id": "surgeon_assist",
+      "description": "Simultaneous duplicate event \"038-4min-ev-0002\" for entity \"surgeon_assist\"",
+      "resolved": true
+    }
+  ],
+  "corrections": [
+    {
+      "id": "cor-0001",
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "pass": 1,
+      "before": {
+        "duplicate_event_id": "038-4min-ev-0002"
+      },
+      "after": {
+        "deduplicated_into": "038-4min-ev-0001"
+      },
+      "rationale": "Deduplicated simultaneous identical-role event \"038-4min-ev-0002\" into \"038-4min-ev-0001\"",
+      "target_event_id": "038-4min-ev-0001"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "cache_key": "afe7acfa9ce4e62db196f7b6dff4d132bc51e86a3dca9f47f42a186544660a02",
+  "window_id": "038-w033",
+  "t_start_ms": 1485000,
+  "t_end_ms": 1545000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-w033\",\n  \"t_start_ms\": 1485000,\n  \"t_end_ms\": 1545000,\n  \"caption\": \"The primary surgeon continues the robotic bone resection phase, guiding the Mako robotic arm at the patient site while the assistant surgeon maintains exposure and assists with suction. Once the robotic cuts are complete, the primary surgeon guides the robotic arm away from the patient site and moves to the instrument table to receive the next instruments from the scrub nurse.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 1485000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Robotic bone resection phase is ongoing.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1486000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"surgeon_main is in active contact with the Mako robotic arm to perform bone cuts.\",\n      \"confidence\": 0.99\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1487000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\",\n        \"suction_tube\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"surgeon_assist assists at the patient site holding suction and maintaining exposure.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1488000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"surgeon_main operates on the patient site using the robotic tool.\",\n      \"confidence\": 0.98\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 1528000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"mako_robot\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"surgeon_main guides the robotic arm away from the patient site and releases it.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 1538000,\n      \"camera\": \"B\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"surgeon_main moves from the sterile field zone to the instrument table zone.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"HANDOVER\",\n      \"t_ms\": 1542000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"implant_tray\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"scrub_nurse hands over trial components/instruments to surgeon_main.\",\n      \"confidence\": 0.85\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-w033",
+    "t_start_ms": 1485000,
+    "t_end_ms": 1545000,
+    "caption": "The primary surgeon continues the robotic bone resection phase, guiding the Mako robotic arm at the patient site while the assistant surgeon maintains exposure and assists with suction. Once the robotic cuts are complete, the primary surgeon guides the robotic arm away from the patient site and moves to the instrument table to receive the next instruments from the scrub nurse.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 1485000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Robotic bone resection phase is ongoing.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1486000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "surgeon_main is in active contact with the Mako robotic arm to perform bone cuts.",
+        "confidence": 0.99
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1487000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site",
+          "suction_tube"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "surgeon_assist assists at the patient site holding suction and maintaining exposure.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1488000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "surgeon_main operates on the patient site using the robotic tool.",
+        "confidence": 0.98
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 1528000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [
+          "mako_robot"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "surgeon_main guides the robotic arm away from the patient site and releases it.",
+        "confidence": 0.95
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 1538000,
+        "camera": "B",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "instrument_table_zone",
+        "description": "surgeon_main moves from the sterile field zone to the instrument table zone.",
+        "confidence": 0.9
+      },
+      {
+        "type": "HANDOVER",
+        "t_ms": 1542000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "implant_tray"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "scrub_nurse hands over trial components/instruments to surgeon_main.",
+        "confidence": 0.85
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:11:29.012Z"
+}

@@ -1,0 +1,554 @@
+{
+  "cartridge_id": "038",
+  "passes": 1,
+  "anomalies_before": 25,
+  "anomalies_after": 0,
+  "rejected_unknown_ids": [],
+  "anomalies": [
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "circulator",
+      "description": "Actor \"circulator\" overlapped zones \"instrument_table_zone\" and \"non_sterile_perimeter\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "circulator",
+      "description": "Actor \"circulator\" overlapped zones \"instrument_table_zone\" and \"non_sterile_perimeter\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "scrub_nurse",
+      "description": "Actor \"scrub_nurse\" overlapped zones \"instrument_table_zone\" and \"sterile_field_zone\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "scrub_nurse",
+      "description": "Actor \"scrub_nurse\" overlapped zones \"instrument_table_zone\" and \"sterile_field_zone\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "scrub_nurse",
+      "description": "Actor \"scrub_nurse\" overlapped zones \"instrument_table_zone\" and \"sterile_field_zone\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "scrub_nurse",
+      "description": "Actor \"scrub_nurse\" overlapped zones \"instrument_table_zone\" and \"sterile_field_zone\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"mako_bay\" and \"sterile_field_zone\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"mako_bay\" and \"sterile_field_zone\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"mako_bay\" and \"sterile_field_zone\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"mako_bay\" and \"sterile_field_zone\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"mako_bay\" and \"sterile_field_zone\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"mako_bay\" and \"non_sterile_perimeter\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"mako_bay\" and \"sterile_field_zone\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"mako_bay\" and \"sterile_field_zone\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"instrument_table_zone\" and \"mako_bay\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"instrument_table_zone\" and \"mako_bay\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"instrument_table_zone\" and \"mako_bay\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"instrument_table_zone\" and \"mako_bay\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"instrument_table_zone\" and \"mako_bay\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"instrument_table_zone\" and \"mako_bay\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "entity_id": "surgeon_main",
+      "description": "Actor \"surgeon_main\" overlapped zones \"instrument_table_zone\" and \"mako_bay\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "event_id": "038-ev-0168",
+      "entity_id": "surgeon_main",
+      "description": "Simultaneous duplicate event \"038-ev-0168\" for entity \"surgeon_main\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "event_id": "038-ev-0214",
+      "entity_id": "surgeon_main",
+      "description": "Simultaneous duplicate event \"038-ev-0214\" for entity \"surgeon_main\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "event_id": "038-ev-0271",
+      "entity_id": "surgeon_main",
+      "description": "Simultaneous duplicate event \"038-ev-0271\" for entity \"surgeon_main\"",
+      "resolved": true
+    },
+    {
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "event_id": "038-ev-0304",
+      "entity_id": "surgeon_main",
+      "description": "Simultaneous duplicate event \"038-ev-0304\" for entity \"surgeon_main\"",
+      "resolved": true
+    }
+  ],
+  "corrections": [
+    {
+      "id": "cor-0001",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 2779000,
+        "to_ms": 2833000
+      },
+      "after": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 2779000,
+        "to_ms": 2820000
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (instrument_table_zone vs non_sterile_perimeter) for \"circulator\"",
+      "target_event_id": "038-ev-0515"
+    },
+    {
+      "id": "cor-0002",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 2779000,
+        "to_ms": 2820000
+      },
+      "after": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 2779000,
+        "to_ms": 2800875
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (instrument_table_zone vs non_sterile_perimeter) for \"circulator\"",
+      "target_event_id": "038-ev-0515"
+    },
+    {
+      "id": "cor-0003",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 470000,
+        "to_ms": 2420000
+      },
+      "after": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 470000,
+        "to_ms": 1380000
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (instrument_table_zone vs sterile_field_zone) for \"scrub_nurse\"",
+      "target_event_id": "038-ev-0073"
+    },
+    {
+      "id": "cor-0004",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 2425000,
+        "to_ms": 2463000
+      },
+      "after": {
+        "removed": true
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (instrument_table_zone vs sterile_field_zone) for \"scrub_nurse\"",
+      "target_event_id": "038-ev-0449"
+    },
+    {
+      "id": "cor-0005",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 2498000,
+        "to_ms": 2785000
+      },
+      "after": {
+        "removed": true
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (instrument_table_zone vs sterile_field_zone) for \"scrub_nurse\"",
+      "target_event_id": "038-ev-0463"
+    },
+    {
+      "id": "cor-0006",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 2823000,
+        "to_ms": 2833000
+      },
+      "after": {
+        "removed": true
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (instrument_table_zone vs sterile_field_zone) for \"scrub_nurse\"",
+      "target_event_id": "038-ev-0523"
+    },
+    {
+      "id": "cor-0007",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 2833000
+      },
+      "after": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 2223000
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (mako_bay vs sterile_field_zone) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0012"
+    },
+    {
+      "id": "cor-0008",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 2223000
+      },
+      "after": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 2187000
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (mako_bay vs sterile_field_zone) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0012"
+    },
+    {
+      "id": "cor-0009",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 2187000
+      },
+      "after": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 2171000
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (mako_bay vs sterile_field_zone) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0012"
+    },
+    {
+      "id": "cor-0010",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 2171000
+      },
+      "after": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 2124000
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (mako_bay vs sterile_field_zone) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0012"
+    },
+    {
+      "id": "cor-0011",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 2124000
+      },
+      "after": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 2029000
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (mako_bay vs sterile_field_zone) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0012"
+    },
+    {
+      "id": "cor-0012",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 2029000
+      },
+      "after": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 1996000
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (mako_bay vs non_sterile_perimeter) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0012"
+    },
+    {
+      "id": "cor-0013",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 1996000
+      },
+      "after": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 1555000
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (mako_bay vs sterile_field_zone) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0012"
+    },
+    {
+      "id": "cor-0014",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 1555000
+      },
+      "after": {
+        "zone_id": "mako_bay",
+        "from_ms": 90000,
+        "to_ms": 798000
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (mako_bay vs sterile_field_zone) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0012"
+    },
+    {
+      "id": "cor-0015",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 1539500,
+        "to_ms": 1553000
+      },
+      "after": {
+        "removed": true
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (instrument_table_zone vs mako_bay) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0261"
+    },
+    {
+      "id": "cor-0016",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 1983000,
+        "to_ms": 1995000
+      },
+      "after": {
+        "removed": true
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (instrument_table_zone vs mako_bay) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0352"
+    },
+    {
+      "id": "cor-0017",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 2016000,
+        "to_ms": 2024000
+      },
+      "after": {
+        "removed": true
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (instrument_table_zone vs mako_bay) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0362"
+    },
+    {
+      "id": "cor-0018",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 2045000,
+        "to_ms": 2098000
+      },
+      "after": {
+        "removed": true
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (instrument_table_zone vs mako_bay) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0373"
+    },
+    {
+      "id": "cor-0019",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 2164000,
+        "to_ms": 2169000
+      },
+      "after": {
+        "removed": true
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (instrument_table_zone vs mako_bay) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0389"
+    },
+    {
+      "id": "cor-0020",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 2180000,
+        "to_ms": 2185000
+      },
+      "after": {
+        "removed": true
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (instrument_table_zone vs mako_bay) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0397"
+    },
+    {
+      "id": "cor-0021",
+      "anomaly_type": "ACTOR_UBIQUITY",
+      "pass": 1,
+      "before": {
+        "zone_id": "instrument_table_zone",
+        "from_ms": 2217000,
+        "to_ms": 2222000
+      },
+      "after": {
+        "removed": true
+      },
+      "rationale": "Resolved overlapping IN_ZONE interval (instrument_table_zone vs mako_bay) for \"surgeon_main\"",
+      "target_event_id": "038-ev-0407"
+    },
+    {
+      "id": "cor-0022",
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "pass": 1,
+      "before": {
+        "duplicate_event_id": "038-ev-0168"
+      },
+      "after": {
+        "deduplicated_into": "038-ev-0167"
+      },
+      "rationale": "Deduplicated simultaneous identical-role event \"038-ev-0168\" into \"038-ev-0167\"",
+      "target_event_id": "038-ev-0167"
+    },
+    {
+      "id": "cor-0023",
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "pass": 1,
+      "before": {
+        "duplicate_event_id": "038-ev-0214"
+      },
+      "after": {
+        "deduplicated_into": "038-ev-0213"
+      },
+      "rationale": "Deduplicated simultaneous identical-role event \"038-ev-0214\" into \"038-ev-0213\"",
+      "target_event_id": "038-ev-0213"
+    },
+    {
+      "id": "cor-0024",
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "pass": 1,
+      "before": {
+        "duplicate_event_id": "038-ev-0271"
+      },
+      "after": {
+        "deduplicated_into": "038-ev-0270"
+      },
+      "rationale": "Deduplicated simultaneous identical-role event \"038-ev-0271\" into \"038-ev-0270\"",
+      "target_event_id": "038-ev-0270"
+    },
+    {
+      "id": "cor-0025",
+      "anomaly_type": "ROLE_OVERPOPULATION",
+      "pass": 1,
+      "before": {
+        "duplicate_event_id": "038-ev-0304"
+      },
+      "after": {
+        "deduplicated_into": "038-ev-0303"
+      },
+      "rationale": "Deduplicated simultaneous identical-role event \"038-ev-0304\" into \"038-ev-0303\"",
+      "target_event_id": "038-ev-0303"
+    }
+  ]
+}

@@ -1,5 +1,18 @@
 # Sync Notes (`SYNC_NOTES.md`)
 
+## [Synchro 2 Merged to `main`] Real `038` (47m) & `038-4min` Cartridges Verified & Pushed
+- **Date:** 2026-12-08
+- **Status:** `cartridges/038/` (and `cartridges/038-4min/`) + `cache/{038,038-4min}/vlm/` are compiled from raw MM-OR `.mp4` files, verified 6/6 (`video2relate verify`), and merged to `main`.
+- **Measured `038` metrics (`cartridges/038/manifest.json` + `healing_report.json`):**
+  - Source video: `mmor_chirurgie_038_temps_reel_47min.mp4` (`277,596,672` bytes, `2,833,000` ms / 47m13s)
+  - `.rl` size: `12,029,952` bytes (`23.08x` compression); `scene.seed.json` size: `847,362` bytes (with `Xenova/all-MiniLM-L6-v2` 384-dim embeddings)
+  - Graph: `16` entities, `4` zones, `63` windows, `519` events, `411` contacts, `25` P5 self-healing fixes (`25 -> 0` anomalies)
+  - Sterility findings: `33` Q0 breaches (first at `125,000` ms), `12` contaminated entities, `357` protocol breaches, `30` resets
+  - Node `.rl` === WASM `:memory:` === TS Oracle parity (`q0..q5` all `true`) verified (`Q5` runs in `545 ms` on Node SDK).
+- **Next from backend:** `007` (62m) and `008` (61m) cartridges + 18-question benchmark (`bench/results/summary.md`).
+
+---
+
 ## [Synchro 1 Merged to `main`] Both Tracks Unified (`feat/backend-core` + `feat/web-mcp`)
 - **Date:** 2026-12-07
 - **Status:** `main` now contains both `queries/*.cypher` + `@v2r/core` (`unpackSeedGraph`, `exportSeed`, `verifyCartridge`) + `packages/compiler` + `bench/` AND `packages/web` + `.mcp.json` + `docs/mcp.md` + `vercel.json`.
