@@ -25,7 +25,7 @@ import {
   type InvolvesEdge,
   type Manifest,
   type SeedPayload,
-} from "@v2r/core";
+} from "@v2r/core/pure";
 
 function mulberry32(seed: number): () => number {
   let a = seed;

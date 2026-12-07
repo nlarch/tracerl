@@ -13,7 +13,7 @@ import {
   unpackSeedGraph,
   type CanonicalGraph,
   type HealingReport,
-} from "@v2r/core";
+} from "@v2r/core/pure";
 import { Manifest, SeedPayload } from "../src/domain/schema";
 import { encodeVector } from "../src/domain/vectors";
 
