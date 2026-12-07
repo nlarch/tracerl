@@ -11,9 +11,12 @@ import {
   buildWindowPrompt,
   cleanupWorkDir,
   computeWindows,
+  loadDotEnv,
   mergeWindowsToCanonicalGraph,
+  parseAndValidateVlmOutput,
   perceiveWindowWithCache,
   readVlmCache,
+  renderDualCamOverlayPng,
   runCli,
   writeRawVlmCache,
 } from "../src/index.js";
@@ -28,9 +31,17 @@ describe("packages/compiler P0-P3 offline pipeline (T1.3)", () => {
     expect(vf).toContain("fps=1");
     expect(vf).toContain("scale=1280:480");
     expect(vf).toContain("drawbox=x=632:y=0:w=16:h=480:color=black@1.0:t=fill");
-    expect(vf).toContain("CAM A");
-    expect(vf).toContain("CAM B");
-    expect(vf).toContain("TC %{pts\\:hms}");
+    expect(args).toContain("-g");
+    expect(args[args.indexOf("-g") + 1]).toBe("1");
+
+    const overlayArgs = buildFfmpegConditionArgs("/in/raw.mp4", "/work/038/conditioned.mp4", {
+      overlayPngPath: "/work/038/overlay.png",
+    });
+    expect(overlayArgs).toContain("-filter_complex");
+    expect(overlayArgs[overlayArgs.indexOf("-filter_complex") + 1]).toContain("overlay=0:0");
+
+    const png = renderDualCamOverlayPng({ bottomLabel: "GLOBAL TC 00:00:45 - 00:01:45" });
+    expect(png.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
     expect(() =>
       buildFfmpegConditionArgs("/in/raw.mp4", "/out.mp4", { dividerWidthPx: 8 }),
     ).toThrow(/dividerWidthPx/);
@@ -354,5 +365,57 @@ describe("packages/compiler P0-P3 offline pipeline (T1.3)", () => {
     const diffRes = await runCli(["diff", TOY_OR_DIR, TOY_OR_DIR]);
     expect(diffRes.exitCode).toBe(0);
     expect(diffRes.stdout).toContain('"toy-or"');
+
+    // Relative-to-global timestamp normalization for later windows
+    const normalized = parseAndValidateVlmOutput(
+      JSON.stringify({
+        window_id: "038-w002",
+        t_start_ms: 90_000,
+        t_end_ms: 150_000,
+        caption: "Relative offset test",
+        events: [
+          {
+            type: "PICKUP",
+            t_ms: 12_000,
+            camera: "B",
+            actor: "scrub_nurse",
+            targets: ["scalpel"],
+            description: "Scrub nurse picks up scalpel",
+            confidence: 0.9,
+          },
+        ],
+      }),
+      { window_id: "038-w002", index: 2, t_start_ms: 90_000, t_end_ms: 150_000 },
+    );
+    expect(normalized.events[0]?.t_ms).toBe(102_000);
+
+    // PICKUP materializes :CONTACT edges in mergeWindowsToCanonicalGraph
+    const pickupMerged = await mergeWindowsToCanonicalGraph({
+      cartridgeId: "038-pickup",
+      videoFile: "038.mp4",
+      videoSha256: "abc",
+      durationMs: 150_000,
+      vlmModel: "mock",
+      promptHash: "ph",
+      registry: loadRegistry(REGISTRY_PATH),
+      windows: [normalized],
+    });
+    expect(pickupMerged.graph.contacts).toHaveLength(1);
+    expect(pickupMerged.graph.contacts[0]?.from).toBe("scrub_nurse");
+    expect(pickupMerged.graph.contacts[0]?.to).toBe("scalpel");
+
+    // loadDotEnv loads unset vars without overwriting existing ones
+    const envDir = mkdtempSync(join(tmpdir(), "v2r-env-"));
+    try {
+      writeFileSync(join(envDir, ".env"), 'V2R_TEST_ENV_A=hello\nV2R_TEST_ENV_B="world"\n', "utf8");
+      process.env["V2R_TEST_ENV_B"] = "keep_me";
+      loadDotEnv(envDir);
+      expect(process.env["V2R_TEST_ENV_A"]).toBe("hello");
+      expect(process.env["V2R_TEST_ENV_B"]).toBe("keep_me");
+    } finally {
+      delete process.env["V2R_TEST_ENV_A"];
+      delete process.env["V2R_TEST_ENV_B"];
+      rmSync(envDir, { recursive: true, force: true });
+    }
   });
 });

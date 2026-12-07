@@ -21,31 +21,31 @@ entities:
   - id: surgeon_main
     kind: Actor
     role: "Primary orthopedic surgeon"
-    visual_signature: "Sterile blue/green surgical gown, sterile gloves, surgical cap/hood, positioned at patient table"
+    visual_signature: "Sterile white/blue surgical spacesuit hood and sterile gown, sterile gloves, positioned directly at the draped patient operating table"
     sterile_policy: always_sterile
     critical_target: true
   - id: surgeon_assist
     kind: Actor
     role: "Assistant surgeon"
-    visual_signature: "Sterile surgical gown and gloves, opposite or beside primary surgeon"
+    visual_signature: "Sterile white/blue surgical gown/spacesuit and sterile gloves, opposite or beside primary surgeon at operating table"
     sterile_policy: always_sterile
     critical_target: true
   - id: scrub_nurse
     kind: Actor
     role: "Scrub nurse"
-    visual_signature: "Sterile gown and gloves, stationed at draped instrument table and Mayo stand"
+    visual_signature: "Green sterile surgical gown and sterile gloves, stationed at the blue-draped back instrument table and Mayo stand"
     sterile_policy: always_sterile
     critical_target: false
   - id: circulator
     kind: Actor
     role: "Circulating nurse (non-sterile)"
-    visual_signature: "Unsterile scrub suit without sterile gown, moves around room perimeter and supply carts"
+    visual_signature: "Unsterile blue scrub suit without sterile gown or hood, moves around outer room perimeter, supply cabinets, and doors"
     sterile_policy: never_sterile
     critical_target: false
   - id: anesthesiologist
     kind: Actor
     role: "Anesthesiologist (non-sterile)"
-    visual_signature: "Unsterile scrub suit positioned at head of operating table near anesthesia machine"
+    visual_signature: "Unsterile blue scrub suit without sterile gown, positioned at head of operating table near anesthesia machine and monitors"
     sterile_policy: never_sterile
     critical_target: false
 

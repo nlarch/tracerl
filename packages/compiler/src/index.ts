@@ -1,5 +1,7 @@
 export const COMPILER_VERSION = "0.1.0";
 
+export * from "./env.js";
+export * from "./overlayPng.js";
 export * from "./preprocess.js";
 export * from "./windowing.js";
 export * from "./prompt.js";

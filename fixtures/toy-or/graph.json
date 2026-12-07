@@ -17,7 +17,7 @@
       "id": "circulator",
       "kind": "Actor",
       "role": "Circulating nurse (non-sterile)",
-      "visual_signature": "Unsterile scrub suit without sterile gown, moves around room perimeter and supply carts",
+      "visual_signature": "Unsterile blue scrub suit without sterile gown or hood, moves around outer room perimeter, supply cabinets, and doors",
       "sterile_field": false,
       "sterile_from_ms": null,
       "reset_ms": []
@@ -35,7 +35,7 @@
       "id": "scrub_nurse",
       "kind": "Actor",
       "role": "Scrub nurse",
-      "visual_signature": "Sterile gown and gloves, stationed at draped instrument table and Mayo stand",
+      "visual_signature": "Green sterile surgical gown and sterile gloves, stationed at the blue-draped back instrument table and Mayo stand",
       "sterile_field": true,
       "sterile_from_ms": 0,
       "reset_ms": [
@@ -55,7 +55,7 @@
       "id": "surgeon_main",
       "kind": "Actor",
       "role": "Primary orthopedic surgeon",
-      "visual_signature": "Sterile blue/green surgical gown, sterile gloves, surgical cap/hood, positioned at patient table",
+      "visual_signature": "Sterile white/blue surgical spacesuit hood and sterile gown, sterile gloves, positioned directly at the draped patient operating table",
       "sterile_field": true,
       "sterile_from_ms": 0,
       "reset_ms": []

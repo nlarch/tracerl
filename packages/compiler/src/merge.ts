@@ -207,8 +207,15 @@ export async function mergeWindowsToCanonicalGraph(
       involves.push({ event_id: id, entity_id: target, role: "target" });
     }
 
-    if (ev.type === "CONTACT" || ev.type === "HANDOVER") {
+    const isContactEvent =
+      ev.type === "CONTACT" ||
+      ev.type === "HANDOVER" ||
+      ev.type === "PICKUP" ||
+      ev.type === "PLACE" ||
+      ev.type === "BREACH_SUSPECT";
+    if (isContactEvent && ev.targets.length > 0) {
       for (const target of ev.targets) {
+        if (target === ev.actor) continue;
         contacts.push({
           from: ev.actor,
           to: target,

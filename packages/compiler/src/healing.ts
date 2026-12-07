@@ -4,12 +4,15 @@ import { Database, type ParamValue } from "@relate/relate";
 import {
   CanonicalGraphSchema,
   HealingReportSchema,
+  computeSterileFromMs,
+  extractEntityResets,
   ingestCanonicalGraph,
   msToAnchoredIso,
   type CanonicalGraph,
   type CorrectionNode,
   type HealingAnomaly,
   type HealingReport,
+  type Registry,
 } from "@v2r/core";
 
 const ANOMALY_FILES = [
@@ -59,11 +62,72 @@ function asNum(v: unknown): number {
   return typeof v === "bigint" ? Number(v) : Number(v ?? 0);
 }
 
+export type ReperceiveAnomalyHook = (
+  anomaly: RawAnomalyRow,
+  graph: CanonicalGraph,
+) => Promise<{
+  resolved: boolean;
+  dropEventId?: string;
+  updatedTimestampMs?: number;
+  rationale?: string;
+} | null>;
+
+/**
+ * Recomputes denormalized `reset_ms`, `sterile_from_ms`, `sterile_field`, `seq`,
+ * and `in_zones` order after P5 mutations.
+ */
+function recomputeEntitySterilityAndOrder(
+  graph: CanonicalGraph,
+  registry?: Registry,
+): CanonicalGraph {
+  graph.events.sort((a, b) => {
+    if (a.t_ms !== b.t_ms) return a.t_ms - b.t_ms;
+    return a.id.localeCompare(b.id);
+  });
+  graph.events = graph.events.map((ev, idx) => ({ ...ev, seq: idx + 1 }));
+
+  graph.in_zones.sort((a, b) => {
+    if (a.from_ms !== b.from_ms) return a.from_ms - b.from_ms;
+    if (a.entity_id !== b.entity_id) return a.entity_id.localeCompare(b.entity_id);
+    return a.zone_id.localeCompare(b.zone_id);
+  });
+
+  const resetsByEntity = extractEntityResets(graph.events, graph.involves);
+  const drapesByEntity = new Map<string, number[]>();
+  for (const ev of graph.events) {
+    if (ev.type !== "DRAPE") continue;
+    for (const inv of graph.involves) {
+      if (inv.event_id === ev.id && inv.role === "target") {
+        const list = drapesByEntity.get(inv.entity_id) ?? [];
+        list.push(ev.t_ms);
+        drapesByEntity.set(inv.entity_id, list);
+      }
+    }
+  }
+
+  const regById = new Map(registry?.entities.map((e) => [e.id, e]) ?? []);
+  graph.entities = graph.entities.map((ent) => {
+    const reg = regById.get(ent.id);
+    const sterileFrom = reg
+      ? computeSterileFromMs(reg.sterile_policy, drapesByEntity.get(ent.id) ?? [])
+      : ent.sterile_from_ms;
+    return {
+      ...ent,
+      sterile_field: sterileFrom !== null,
+      sterile_from_ms: sterileFrom,
+      reset_ms: resetsByEntity.get(ent.id) ?? [],
+    };
+  });
+
+  return graph;
+}
+
 /**
  * Graph-Guided Self-Healing loop (P5):
  * Executes the 5 Cypher 25 anomaly audits on an in-memory Relate staging graph,
- * applies deterministic fixes for up to `maxPasses` (default 2), records `:Correction`
- * nodes, and emits a validated `HealingReport`.
+ * applies deterministic fixes (and optional targeted VLM re-perception) for up to
+ * `maxPasses` (default 2), recomputes entity sterility & reset invariants, records
+ * `:Correction` nodes, and emits a validated `HealingReport`.
  */
 export async function runSelfHealing(
   graphInput: CanonicalGraph,
@@ -71,6 +135,8 @@ export async function runSelfHealing(
     maxPasses?: number;
     rejectedUnknownIds?: readonly string[];
     anomaliesDir?: string;
+    registry?: Registry;
+    reperceiveAnomaly?: ReperceiveAnomalyHook;
   } = {},
 ): Promise<{ graph: CanonicalGraph; report: HealingReport }> {
   const maxPasses = Math.max(0, options.maxPasses ?? 2);
@@ -264,12 +330,43 @@ export async function runSelfHealing(
       }
     }
 
-    // Re-normalize chronological seq after any timestamp clamps or event removals
-    current.events.sort((a, b) => {
-      if (a.t_ms !== b.t_ms) return a.t_ms - b.t_ms;
-      return a.id.localeCompare(b.id);
-    });
-    current.events = current.events.map((ev, idx) => ({ ...ev, seq: idx + 1 }));
+    if (fixedInPass === 0 && options.reperceiveAnomaly) {
+      for (const unresolved of pending) {
+        const outcome = await options.reperceiveAnomaly(unresolved, current);
+        if (!outcome || !outcome.resolved) continue;
+        if (outcome.dropEventId) {
+          const dropId = outcome.dropEventId;
+          if (current.events.some((e) => e.id === dropId)) {
+            current.events = current.events.filter((e) => e.id !== dropId);
+            current.contacts = current.contacts.filter((c) => c.event_id !== dropId);
+            current.involves = current.involves.filter((inv) => inv.event_id !== dropId);
+            const corId = `cor-${String(corrections.length + 1).padStart(4, "0")}`;
+            const fallbackTarget = current.events[0]?.id ?? dropId;
+            corrections.push({
+              id: corId,
+              anomaly_type: unresolved.anomaly_type,
+              pass,
+              before: { event_id: dropId, active: true },
+              after: { event_id: dropId, active: false },
+              rationale:
+                outcome.rationale ??
+                `Targeted VLM micro-re-perception pruned contradicted event "${dropId}"`,
+              target_event_id: fallbackTarget,
+            });
+            recordedAnomalies.push({
+              anomaly_type: unresolved.anomaly_type,
+              event_id: dropId,
+              description: `Targeted VLM re-perception resolved ${unresolved.anomaly_type} on "${dropId}"`,
+              resolved: true,
+            });
+            fixedInPass++;
+          }
+        }
+      }
+    }
+
+    // Re-normalize chronological seq, sterile_from_ms, and reset_ms after any fixes
+    current = recomputeEntitySterilityAndOrder(current, options.registry);
     current.corrections = corrections;
     current.cartridge = {
       ...current.cartridge,

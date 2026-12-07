@@ -46,6 +46,29 @@ export function extractJsonText(raw: string): string {
 }
 
 /**
+ * Normalizes event timestamps to global video milliseconds when a VLM emits
+ * segment-relative offsets (`0..windowDuration`) on windows with `t_start_ms > 0`,
+ * and clamps small boundary jitter (`<= 2000 ms`) into `[t_start_ms, t_end_ms]`.
+ */
+function normalizeEventTimestamp(tMs: number, win: WindowSpec): number {
+  const winDur = Math.max(0, win.t_end_ms - win.t_start_ms);
+  let normalized = Math.round(tMs);
+  if (
+    win.t_start_ms > 0 &&
+    normalized < win.t_start_ms &&
+    normalized <= winDur + 2_000
+  ) {
+    normalized += win.t_start_ms;
+  }
+  if (normalized >= win.t_start_ms - 2_000 && normalized < win.t_start_ms) {
+    normalized = win.t_start_ms;
+  } else if (normalized > win.t_end_ms && normalized <= win.t_end_ms + 2_000) {
+    normalized = win.t_end_ms;
+  }
+  return Math.max(0, normalized);
+}
+
+/**
  * Parses and validates raw VLM response text against `VlmWindowOutputSchema`.
  */
 export function parseAndValidateVlmOutput(
@@ -60,6 +83,10 @@ export function parseAndValidateVlmOutput(
     window_id: expectedWindow.window_id,
     t_start_ms: expectedWindow.t_start_ms,
     t_end_ms: expectedWindow.t_end_ms,
+    events: validated.events.map((ev) => ({
+      ...ev,
+      t_ms: normalizeEventTimestamp(ev.t_ms, expectedWindow),
+    })),
   };
 }
 
@@ -189,7 +216,7 @@ export class MockPerceptionProvider implements PerceptionProvider {
 }
 
 /**
- * Live Gemini VLM provider (temperature 0, strict JSON mime type).
+ * Live Gemini VLM provider (temperature 0, strict JSON `responseSchema`).
  * Lazily imports `@google/genai` only when invoked.
  */
 export class GeminiPerceptionProvider implements PerceptionProvider {
@@ -202,26 +229,68 @@ export class GeminiPerceptionProvider implements PerceptionProvider {
       throw new Error("GEMINI_API_KEY is required for GeminiPerceptionProvider");
     }
     this.apiKey = key;
-    this.modelId = options.modelId ?? "gemini-2.5-flash";
+    this.modelId = options.modelId ?? process.env["GEMINI_MODEL"] ?? "gemini-2.5-flash";
   }
 
   async perceiveWindow(req: PerceptionRequest): Promise<PerceptionRawResponse> {
-    const modName = "@google/genai";
-    const mod = (await import(modName)) as {
-      GoogleGenAI: new (opts: { apiKey: string }) => {
-        models: {
-          generateContent: (args: Record<string, unknown>) => Promise<{ text?: string }>;
-        };
-      };
-    };
-    const ai = new mod.GoogleGenAI({ apiKey: this.apiKey });
+    const { GoogleGenAI, Type } = await import("@google/genai");
+    const ai = new GoogleGenAI({ apiKey: this.apiKey });
     const videoBase64 = readFileSync(req.segmentPath).toString("base64");
+
+    const responseSchema = {
+      type: Type.OBJECT,
+      properties: {
+        window_id: { type: Type.STRING },
+        t_start_ms: { type: Type.INTEGER },
+        t_end_ms: { type: Type.INTEGER },
+        caption: { type: Type.STRING },
+        events: {
+          type: Type.ARRAY,
+          items: {
+            type: Type.OBJECT,
+            properties: {
+              type: {
+                type: Type.STRING,
+                enum: [
+                  "CONTACT",
+                  "HANDOVER",
+                  "PICKUP",
+                  "PLACE",
+                  "DRAPE",
+                  "REPLACE",
+                  "STERILIZE",
+                  "REGLOVE",
+                  "REGOWN",
+                  "ENTER_ZONE",
+                  "EXIT_ZONE",
+                  "BREACH_SUSPECT",
+                  "PHASE",
+                ],
+              },
+              t_ms: { type: Type.INTEGER },
+              camera: { type: Type.STRING, enum: ["A", "B", "AB"] },
+              actor: { type: Type.STRING },
+              targets: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
+              },
+              zone: { type: Type.STRING, nullable: true },
+              description: { type: Type.STRING },
+              confidence: { type: Type.NUMBER },
+            },
+            required: ["type", "t_ms", "camera", "actor", "targets", "description", "confidence"],
+          },
+        },
+      },
+      required: ["window_id", "t_start_ms", "t_end_ms", "caption", "events"],
+    };
 
     const response = await ai.models.generateContent({
       model: this.modelId,
       config: {
         temperature: 0,
         responseMimeType: "application/json",
+        responseSchema,
         systemInstruction: req.systemPrompt,
       },
       contents: [
