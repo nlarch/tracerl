@@ -18,7 +18,7 @@ import {
 } from "@v2r/core";
 import { buildFromCache, compileVideo } from "./buildPipeline.js";
 import { loadDotEnv } from "./env.js";
-import { GeminiPerceptionProvider } from "./vlm.js";
+import { createDefaultPerceptionProvider } from "./vlm.js";
 
 function parseFlags(args: readonly string[]): {
   positional: string[];
@@ -116,7 +116,7 @@ export async function runCli(argv: readonly string[]): Promise<CliResult> {
         overlapSec: Number(flags.get("overlap") ?? 15),
         concurrency: Number(flags.get("concurrency") ?? 6),
         maxHealPasses: Number(flags.get("max-heal-passes") ?? 2),
-        provider: new GeminiPerceptionProvider({ modelId: flags.get("model") }),
+        provider: createDefaultPerceptionProvider({ modelId: flags.get("model") }),
         embedder: resolveCliEmbedder(flags.get("embedder")),
       });
       return {
@@ -261,6 +261,6 @@ if (isCliMain) {
   runCli(process.argv.slice(2)).then((res) => {
     if (res.stdout) process.stdout.write(`${res.stdout}\n`);
     if (res.stderr) process.stderr.write(`${res.stderr}\n`);
-    process.exit(res.exitCode);
+    process.exitCode = res.exitCode;
   });
 }

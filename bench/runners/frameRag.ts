@@ -34,11 +34,78 @@ export function createGeminiFrameRagSynthesizer(options: {
   apiKey?: string;
   modelId?: string;
 } = {}): FrameRagSynthesizer {
-  const apiKey = options.apiKey ?? process.env["GEMINI_API_KEY"];
+  const openRouterKey = process.env["OPENROUTER_API_KEY"];
+  const geminiKey = process.env["GEMINI_API_KEY"];
+  const apiKey = options.apiKey ?? openRouterKey ?? geminiKey;
   if (!apiKey) {
-    throw new Error("GEMINI_API_KEY is required for live Frame-RAG synthesis");
+    throw new Error("GEMINI_API_KEY or OPENROUTER_API_KEY is required for live Frame-RAG synthesis");
   }
-  const modelId = options.modelId ?? process.env["GEMINI_MODEL"] ?? "gemini-2.5-flash";
+  const modelId = options.modelId ?? process.env["GEMINI_MODEL"];
+
+  if (apiKey.startsWith("sk-or-") || (!options.apiKey && openRouterKey && !geminiKey)) {
+    const resolvedOr = modelId ?? "google/gemini-3.5-flash-lite";
+    const orModel = resolvedOr.includes("/") ? resolvedOr : `google/${resolvedOr}`;
+    return async (question, docs) => {
+      const context = docs
+        .map(
+          (d, i) => `[${i + 1}] id=${d.id} t_ms=${d.t_ms} score=${d.score.toFixed(3)}: ${d.text}`,
+        )
+        .join("\n");
+      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+          "X-Title": "Video2Relate-Bench",
+        },
+        body: JSON.stringify({
+          model: orModel,
+          temperature: 0,
+          response_format: { type: "json_object" },
+          messages: [
+            {
+              role: "system",
+              content:
+                "Answer the surgical question using ONLY the retrieved video window captions and event snippets below. Return JSON { answer_text, cited_entities, cited_timestamps_ms }.",
+            },
+            {
+              role: "user",
+              content: `Retrieved snippets:\n${context}\n\nQuestion: ${question.prompt}\nReturn ONLY JSON { answer_text, cited_entities, cited_timestamps_ms }.`,
+            },
+          ],
+        }),
+      });
+      const bodyText = await response.text();
+      if (!response.ok) {
+        throw new Error(`OpenRouter HTTP ${response.status}: ${bodyText.slice(0, 400)}`);
+      }
+      const payload = JSON.parse(bodyText) as {
+        choices?: Array<{ message?: { content?: string } }>;
+        usage?: { prompt_tokens?: number; completion_tokens?: number; cost?: number };
+      };
+      const parsed = JSON.parse(payload.choices?.[0]?.message?.content ?? "{}") as {
+        answer_text?: string;
+        cited_entities?: string[];
+        cited_timestamps_ms?: number[];
+      };
+      const inputTokens = payload.usage?.prompt_tokens ?? 0;
+      const outputTokens = payload.usage?.completion_tokens ?? 0;
+      const usdCost =
+        typeof payload.usage?.cost === "number"
+          ? Number(payload.usage.cost.toFixed(6))
+          : estimateGeminiUsdCost(inputTokens, outputTokens);
+      return {
+        answer_text: String(parsed.answer_text ?? ""),
+        cited_entities: Array.isArray(parsed.cited_entities) ? parsed.cited_entities : [],
+        cited_timestamps_ms: Array.isArray(parsed.cited_timestamps_ms)
+          ? parsed.cited_timestamps_ms.map((n) => Math.trunc(Number(n)))
+          : [],
+        input_tokens: inputTokens,
+        output_tokens: outputTokens,
+        usd_cost: usdCost,
+      };
+    };
+  }
 
   return async (question, docs) => {
     const { GoogleGenAI } = await import("@google/genai");
@@ -48,7 +115,7 @@ export function createGeminiFrameRagSynthesizer(options: {
       .join("\n");
 
     const response = await ai.models.generateContent({
-      model: modelId,
+      model: modelId ?? "gemini-2.5-flash",
       config: {
         temperature: 0,
         responseMimeType: "application/json",

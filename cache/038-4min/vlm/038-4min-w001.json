@@ -1,0 +1,123 @@
+{
+  "cache_key": "33897d868a7668c4c389144ab824d29f629b18e7731c4cbc192a890b0670b318",
+  "window_id": "038-4min-w001",
+  "t_start_ms": 45000,
+  "t_end_ms": 105000,
+  "model": "google/gemini-3.5-flash",
+  "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
+  "registry_version": "0.1.0",
+  "raw_response_text": "{\n  \"window_id\": \"038-4min-w001\",\n  \"t_start_ms\": 45000,\n  \"t_end_ms\": 105000,\n  \"caption\": \"At the start of the surgical window, the patient site is already draped and sterile. The main surgeon is positioned at the operating table, maintaining contact with the draped patient site to prepare for the procedure. The scrub nurse is stationed at the instrument table, organizing surgical tools. An assistant surgeon enters the sterile field zone to assist the main surgeon, and both maintain sterile contact with the patient site as preparation continues.\",\n  \"events\": [\n    {\n      \"type\": \"PHASE\",\n      \"t_ms\": 45000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"Surgical phase: patient preparation and draping verification.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"DRAPE\",\n      \"t_ms\": 45000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The patient site is verified as fully draped and sterile at the start of the recording.\",\n      \"confidence\": 0.99\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 46000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The main surgeon maintains physical contact with the draped patient site.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"ENTER_ZONE\",\n      \"t_ms\": 54000,\n      \"camera\": \"AB\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The assistant surgeon enters the sterile field zone to assist at the operating table.\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 60000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The assistant surgeon establishes contact with the draped patient site.\",\n      \"confidence\": 0.92\n    },\n    {\n      \"type\": \"PICKUP\",\n      \"t_ms\": 75000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse picks up and organizes sterile instruments on the back table.\",\n      \"confidence\": 0.88\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 82000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_main\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The main surgeon adjusts the patient's leg position on the operating table.\",\n      \"confidence\": 0.95\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 95000,\n      \"camera\": \"A\",\n      \"actor\": \"surgeon_assist\",\n      \"targets\": [\n        \"patient_site\"\n      ],\n      \"zone\": \"sterile_field_zone\",\n      \"description\": \"The assistant surgeon holds the patient's leg to stabilize the surgical site.\",\n      \"confidence\": 0.93\n    },\n    {\n      \"type\": \"CONTACT\",\n      \"t_ms\": 102000,\n      \"camera\": \"B\",\n      \"actor\": \"scrub_nurse\",\n      \"targets\": [\n        \"instrument_table\"\n      ],\n      \"zone\": \"instrument_table_zone\",\n      \"description\": \"The scrub nurse continues arranging surgical tools on the sterile instrument table.\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+  "parsed_output": {
+    "window_id": "038-4min-w001",
+    "t_start_ms": 45000,
+    "t_end_ms": 105000,
+    "caption": "At the start of the surgical window, the patient site is already draped and sterile. The main surgeon is positioned at the operating table, maintaining contact with the draped patient site to prepare for the procedure. The scrub nurse is stationed at the instrument table, organizing surgical tools. An assistant surgeon enters the sterile field zone to assist the main surgeon, and both maintain sterile contact with the patient site as preparation continues.",
+    "events": [
+      {
+        "type": "PHASE",
+        "t_ms": 45000,
+        "camera": "AB",
+        "actor": "surgeon_main",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "Surgical phase: patient preparation and draping verification.",
+        "confidence": 0.95
+      },
+      {
+        "type": "DRAPE",
+        "t_ms": 45000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The patient site is verified as fully draped and sterile at the start of the recording.",
+        "confidence": 0.99
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 46000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The main surgeon maintains physical contact with the draped patient site.",
+        "confidence": 0.95
+      },
+      {
+        "type": "ENTER_ZONE",
+        "t_ms": 54000,
+        "camera": "AB",
+        "actor": "surgeon_assist",
+        "targets": [],
+        "zone": "sterile_field_zone",
+        "description": "The assistant surgeon enters the sterile field zone to assist at the operating table.",
+        "confidence": 0.9
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 60000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The assistant surgeon establishes contact with the draped patient site.",
+        "confidence": 0.92
+      },
+      {
+        "type": "PICKUP",
+        "t_ms": 75000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse picks up and organizes sterile instruments on the back table.",
+        "confidence": 0.88
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 82000,
+        "camera": "A",
+        "actor": "surgeon_main",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The main surgeon adjusts the patient's leg position on the operating table.",
+        "confidence": 0.95
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 95000,
+        "camera": "A",
+        "actor": "surgeon_assist",
+        "targets": [
+          "patient_site"
+        ],
+        "zone": "sterile_field_zone",
+        "description": "The assistant surgeon holds the patient's leg to stabilize the surgical site.",
+        "confidence": 0.93
+      },
+      {
+        "type": "CONTACT",
+        "t_ms": 102000,
+        "camera": "B",
+        "actor": "scrub_nurse",
+        "targets": [
+          "instrument_table"
+        ],
+        "zone": "instrument_table_zone",
+        "description": "The scrub nurse continues arranging surgical tools on the sterile instrument table.",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "cached_at": "2026-12-07T23:02:17.203Z"
+}

@@ -16,7 +16,11 @@ import { loadCachedVlmOutputs } from "./cache.js";
 import { mergeWindowsToCanonicalGraph } from "./merge.js";
 import { runSelfHealing } from "./healing.js";
 import { cleanupWorkDir, probeVideoDurationMs, runFfmpegConditioning } from "./preprocess.js";
-import { GeminiPerceptionProvider, perceiveWindowWithCache, type PerceptionProvider } from "./vlm.js";
+import {
+  createDefaultPerceptionProvider,
+  perceiveWindowWithCache,
+  type PerceptionProvider,
+} from "./vlm.js";
 import { computeWindows, extractWindowSegment } from "./windowing.js";
 
 async function sha256FileStream(filePath: string): Promise<string> {
@@ -191,7 +195,7 @@ export async function compileVideo(options: CompileVideoOptions): Promise<BuildR
   }
 
   const registry = loadRegistry(registryPath);
-  const provider = options.provider ?? new GeminiPerceptionProvider();
+  const provider = options.provider ?? createDefaultPerceptionProvider();
   const videoSizeBytes = statSync(videoPath).size;
   const videoSha256 = await sha256FileStream(videoPath);
 

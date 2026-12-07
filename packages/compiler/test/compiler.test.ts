@@ -76,7 +76,7 @@ describe("packages/compiler P0-P3 offline pipeline (T1.3)", () => {
 
     try {
       const prompt = buildWindowPrompt({ registry, window: win });
-      expect(prompt.systemPrompt).toContain("two angles of one room");
+      expect(prompt.systemPrompt).toMatch(/two angles of one room/i);
       expect(prompt.systemPrompt).toContain("circulator");
 
       // 1. Malformed JSON: must STILL persist raw_response_text before throwing!

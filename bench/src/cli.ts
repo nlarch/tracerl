@@ -55,7 +55,7 @@ async function main(): Promise<void> {
   const embedder = offline ? createMockEmbedder() : createLocalEmbedder();
   const runners: BenchmarkRunner[] = [];
 
-  if (!offline && videoPath && process.env["GEMINI_API_KEY"]) {
+  if (!offline && videoPath && (process.env["GEMINI_API_KEY"] || process.env["OPENROUTER_API_KEY"])) {
     runners.push(
       new VideoLlmRunner(createGeminiVideoLlmResponder({ videoPath })),
     );

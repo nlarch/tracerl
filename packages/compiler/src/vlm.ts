@@ -289,6 +289,7 @@ export class GeminiPerceptionProvider implements PerceptionProvider {
       model: this.modelId,
       config: {
         temperature: 0,
+        thinkingConfig: { thinkingBudget: 0 },
         responseMimeType: "application/json",
         responseSchema,
         systemInstruction: req.systemPrompt,
@@ -310,4 +311,96 @@ export class GeminiPerceptionProvider implements PerceptionProvider {
     }
     return { rawText, model: this.modelId };
   }
+}
+
+/**
+ * Live OpenRouter VLM provider (`https://openrouter.ai/api/v1/chat/completions`),
+ * routing `google/gemini-2.5-flash` with base64 MP4 `video_url` and JSON output mode.
+ */
+export class OpenRouterPerceptionProvider implements PerceptionProvider {
+  readonly modelId: string;
+  private readonly apiKey: string;
+
+  constructor(options: { apiKey?: string; modelId?: string } = {}) {
+    const key =
+      options.apiKey ??
+      process.env["OPENROUTER_API_KEY"] ??
+      process.env["GEMINI_API_KEY"];
+    if (!key) {
+      throw new Error("OPENROUTER_API_KEY or GEMINI_API_KEY is required for OpenRouterPerceptionProvider");
+    }
+    this.apiKey = key;
+    const rawModel = options.modelId ?? process.env["GEMINI_MODEL"] ?? "google/gemini-3.5-flash";
+    this.modelId = rawModel.includes("/") ? rawModel : `google/${rawModel}`;
+  }
+
+  async perceiveWindow(req: PerceptionRequest): Promise<PerceptionRawResponse> {
+    const videoBase64 = readFileSync(req.segmentPath).toString("base64");
+    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${this.apiKey}`,
+        "Content-Type": "application/json",
+        "X-Title": "Video2Relate",
+      },
+      body: JSON.stringify({
+        model: this.modelId,
+        temperature: 0,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: req.systemPrompt },
+          {
+            role: "user",
+            content: [
+              { type: "text", text: req.userPrompt },
+              {
+                type: "video_url",
+                video_url: { url: `data:video/mp4;base64,${videoBase64}` },
+              },
+            ],
+          },
+        ],
+      }),
+    });
+
+    const bodyText = await response.text();
+    if (!response.ok) {
+      throw new Error(
+        `OpenRouter HTTP ${response.status} for ${req.window.window_id}: ${bodyText.slice(0, 500)}`,
+      );
+    }
+
+    const parsed = JSON.parse(bodyText) as {
+      choices?: Array<{ message?: { content?: string } }>;
+      error?: { message?: string };
+    };
+    if (parsed.error?.message) {
+      throw new Error(`OpenRouter error for ${req.window.window_id}: ${parsed.error.message}`);
+    }
+    const rawText = parsed.choices?.[0]?.message?.content ?? "";
+    if (!rawText) {
+      throw new Error(`OpenRouter returned empty content for ${req.window.window_id}`);
+    }
+    return { rawText, model: this.modelId };
+  }
+}
+
+/**
+ * Selects OpenRouter when `OPENROUTER_API_KEY` is set or the provided key starts with `sk-or-`,
+ * otherwise uses Google AI Studio `GeminiPerceptionProvider`.
+ */
+export function createDefaultPerceptionProvider(
+  options: { apiKey?: string; modelId?: string } = {},
+): PerceptionProvider {
+  const explicit = options.apiKey;
+  const openRouterKey = process.env["OPENROUTER_API_KEY"];
+  const geminiKey = process.env["GEMINI_API_KEY"];
+  const key = explicit ?? openRouterKey ?? geminiKey;
+  if (!key) {
+    throw new Error("GEMINI_API_KEY or OPENROUTER_API_KEY is required");
+  }
+  if (key.startsWith("sk-or-") || (!explicit && openRouterKey && !geminiKey)) {
+    return new OpenRouterPerceptionProvider({ apiKey: key, modelId: options.modelId });
+  }
+  return new GeminiPerceptionProvider({ apiKey: key, modelId: options.modelId });
 }
