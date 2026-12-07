@@ -90,7 +90,7 @@ export const useApp = create<AppState>((set, get) => ({
     try {
       const c = await get().ensureLoaded(id);
       const ta = performance.now();
-      const analysis = runCausal(c.engine, EMPTY);
+      const analysis = runCausal(c.engine, c.seed, EMPTY);
       const firstAnalysisMs = performance.now() - ta;
       const firstChainEvent = analysis.contaminated.at(-1)?.witness_chain[0] ?? analysis.breaches[0]?.event_id ?? null;
       set({
@@ -127,7 +127,7 @@ export const useApp = create<AppState>((set, get) => ({
     const c = get().cartridge;
     if (!c) return;
     const empty = scenario.cut.length === 0 && scenario.virtual_resets.length === 0;
-    set({ scenario, scenarioAnalysis: empty ? null : runCausal(c.engine, scenario) });
+    set({ scenario, scenarioAnalysis: empty ? null : runCausal(c.engine, c.seed, scenario) });
   },
   setReplayStep: (replayStep) => set({ replayStep }),
 }));

@@ -27,17 +27,6 @@ const BREACH_WHERE = `NOT c.event_id IN $cut
   AND (a.sterile_from_ms IS NULL OR c.t_ms < a.sterile_from_ms)
   AND b.sterile_from_ms IS NOT NULL AND b.sterile_from_ms <= c.t_ms`;
 
-/** Propagation body: expects `b`, `c` bound to a breach origin. Binds `y`, `rs`, `p`. */
-const PROPAGATION = `MATCH p = (b)-[rs:CONTACT*0..6]-(y:Entity)
-WHERE all(i IN range(0, size(rs) - 1) WHERE rs[i].t_ms >= c.t_ms)
-  AND all(i IN range(0, size(rs) - 2) WHERE rs[i].t_ms <= rs[i + 1].t_ms)
-  AND none(r IN rs WHERE r.event_id IN $cut OR r.event_id = c.event_id)
-  AND all(i IN range(0, size(rs) - 1) WHERE
-        nodes(p)[i + 1].sterile_from_ms IS NOT NULL AND nodes(p)[i + 1].sterile_from_ms <= rs[i].t_ms)
-  AND all(i IN range(0, size(rs) - 1) WHERE
-        none(rt IN (nodes(p)[i].reset_ms + [v IN $virtual_resets WHERE v.entity = nodes(p)[i].id | v.t_ms])
-             WHERE (CASE WHEN i = 0 THEN c.t_ms ELSE rs[i - 1].t_ms END) < rt AND rt < rs[i].t_ms))`;
-
 /** Q0 — breach origins. Params: $cut. */
 export const Q0 = `CYPHER 25
 MATCH (a:Entity)-[c:CONTACT]-(b:Entity)
@@ -47,22 +36,29 @@ RETURN c.event_id AS event_id, c.t_ms AS t_ms, a.id AS source, b.id AS target,
 ORDER BY t_ms ASC, event_id ASC`;
 
 /**
- * Q1 — monotonic multi-hop propagation from every breach origin.
- * Params: $cut, $virtual_resets. One row per contaminated entity with its
- * earliest contamination time and the witness chain of event ids.
+ * Q1 — ONE frontier hop of monotonic propagation (ADR-001: frontier-pruned,
+ * hop-by-hop; naive `[:CONTACT*1..N]` explodes on dense real graphs).
+ * The driver (src/domain/propagate.ts) seeds `$frontier` with Q0 origins and
+ * calls this ≤ 6 times, keeping only non-dominated arrivals.
+ * For each frontier state (entity reached at t_ms) returns the EARLIEST
+ * contact into each neighbour per neighbour reset-epoch — exact, because a
+ * later arrival in the same epoch can never reach anything the earlier one
+ * cannot. Params: $frontier [{entity, t_ms, key}], $cut, $virtual_resets.
  */
 export const Q1 = `CYPHER 25
-MATCH (a:Entity)-[c:CONTACT]-(b:Entity)
-WHERE ${BREACH_WHERE}
-WITH a, b, c
-${PROPAGATION}
-WITH y, coalesce(last(rs).t_ms, c.t_ms) AS t_hit, [c.event_id] + [r IN rs | r.event_id] AS chain,
-     [n IN nodes(p) | n.id] AS path_ids, a.id AS breach_source
-ORDER BY t_hit ASC, size(chain) ASC
-WITH y, collect({t: t_hit, chain: chain, path: path_ids, source: breach_source})[0] AS best
-RETURN y.id AS entity, labels(y) AS labels, best.t AS contaminated_at_ms, best.chain AS witness_chain,
-       best.path AS witness_path, best.source AS breach_source
-ORDER BY contaminated_at_ms ASC, entity ASC`;
+UNWIND $frontier AS f
+MATCH (x:Entity {id: f.entity})-[r:CONTACT]-(y:Entity)
+WHERE r.t_ms >= f.t_ms
+  AND NOT r.event_id IN $cut
+  AND y.sterile_from_ms IS NOT NULL AND y.sterile_from_ms <= r.t_ms
+  AND none(rt IN (x.reset_ms + [v IN $virtual_resets WHERE v.entity = x.id | v.t_ms])
+           WHERE f.t_ms < rt AND rt < r.t_ms)
+WITH f, y, r,
+     size([rt IN (y.reset_ms + [v IN $virtual_resets WHERE v.entity = y.id | v.t_ms]) WHERE rt < r.t_ms]) AS epoch
+ORDER BY r.t_ms ASC, r.event_id ASC
+WITH f, y, epoch, collect(r)[0] AS first
+RETURN f.key AS via, y.id AS entity, first.t_ms AS t_ms, first.event_id AS event_id
+ORDER BY t_ms ASC, entity ASC`;
 
 /**
  * Q2 — portable hybrid WRRF (k = 60, 0.6 vector / 0.4 full-text) over Event
@@ -111,37 +107,12 @@ RETURN x.id AS contaminated, y.id AS critical_target, u.t_ms AS t_ms, u.event_id
 ORDER BY t_ms ASC, event_id ASC`;
 
 /**
- * Q4 — counterfactual What-If in ONE read-only statement: baseline vs
- * scenario propagation via two CALL () subqueries. Params: $cut, $virtual_resets.
- * Saved = baseline − scenario. Nothing is written.
+ * Q4 — counterfactual What-If. Same Cypher as Q0 + Q1 + Q3, re-run with
+ * `$cut` (removed contact event ids) and `$virtual_resets` ([{entity, t_ms}],
+ * merged into reset_ms IN-QUERY). Zero DB mutation; the app diffs the
+ * scenario against the cached baseline (src/domain/analysis.ts).
  */
-export const Q4 = `CYPHER 25
-CALL () {
-  MATCH (a:Entity)-[c:CONTACT]-(b:Entity)
-  WHERE (a.sterile_from_ms IS NULL OR c.t_ms < a.sterile_from_ms)
-    AND b.sterile_from_ms IS NOT NULL AND b.sterile_from_ms <= c.t_ms
-  WITH a, b, c
-  MATCH p = (b)-[rs:CONTACT*0..6]-(y:Entity)
-  WHERE all(i IN range(0, size(rs) - 1) WHERE rs[i].t_ms >= c.t_ms)
-    AND all(i IN range(0, size(rs) - 2) WHERE rs[i].t_ms <= rs[i + 1].t_ms)
-    AND none(r IN rs WHERE r.event_id = c.event_id)
-    AND all(i IN range(0, size(rs) - 1) WHERE
-          nodes(p)[i + 1].sterile_from_ms IS NOT NULL AND nodes(p)[i + 1].sterile_from_ms <= rs[i].t_ms)
-    AND all(i IN range(0, size(rs) - 1) WHERE
-          none(rt IN nodes(p)[i].reset_ms
-               WHERE (CASE WHEN i = 0 THEN c.t_ms ELSE rs[i - 1].t_ms END) < rt AND rt < rs[i].t_ms))
-  RETURN collect(DISTINCT y.id) AS baseline, count(DISTINCT c.event_id) AS baseline_breaches
-}
-CALL () {
-  OPTIONAL MATCH (a:Entity)-[c:CONTACT]-(b:Entity)
-  WHERE ${BREACH_WHERE}
-  WITH a, b, c
-  OPTIONAL ${PROPAGATION}
-  RETURN collect(DISTINCT y.id) AS scenario, count(DISTINCT c.event_id) AS scenario_breaches
-}
-RETURN baseline, scenario,
-       [x IN baseline WHERE NOT x IN scenario] AS saved,
-       baseline_breaches, scenario_breaches`;
+export const Q4 = Q1;
 
 /** Q5 — structural signature of one cartridge (diffed across cartridges in the app). */
 export const Q5 = `CYPHER 25
@@ -172,7 +143,7 @@ export interface QueryMeta {
 
 export const QUERY_META: Record<QueryId, QueryMeta> = {
   q0: { id: "q0", title: "Q0 · Breach origins", subtitle: "Non-sterile → sterile contacts", cypher: Q0 },
-  q1: { id: "q1", title: "Q1 · Propagation", subtitle: "Monotonic multi-hop contamination", cypher: Q1 },
+  q1: { id: "q1", title: "Q1 · Propagation", subtitle: "Monotonic hop-by-hop contamination", cypher: Q1 },
   q2: { id: "q2", title: "Q2 · Hybrid search", subtitle: "Vector + full-text WRRF (k=60)", cypher: Q2 },
   q3: { id: "q3", title: "Q3 · Protocol breaches", subtitle: "Critical contact, no reset", cypher: Q3 },
   q4: { id: "q4", title: "Q4 · What-If", subtitle: "Counterfactual, zero mutation", cypher: Q4 },

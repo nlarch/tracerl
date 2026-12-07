@@ -4,69 +4,70 @@
  */
 import { z } from "zod";
 import type { RelateEngine } from "../db/engine";
-import { CRITICAL_TARGETS, Q0, Q1, Q3, Q4 } from "../queries/cypher";
+import { CRITICAL_TARGETS, Q3 } from "../queries/cypher";
 import type { SeedContact, SeedPayload } from "./schema";
 import type { Scenario } from "./oracle";
+import { propagate, type BreachRow, type ContaminationRow } from "./propagate";
 
-const Q0Row = z.object({
-  event_id: z.string(),
-  t_ms: z.number(),
-  source: z.string(),
-  target: z.string(),
-  camera: z.string(),
-  confidence: z.number(),
-});
-const Q1Row = z.object({
-  entity: z.string(),
-  labels: z.array(z.string()),
-  contaminated_at_ms: z.number(),
-  witness_chain: z.array(z.string()),
-  witness_path: z.array(z.string()),
-  breach_source: z.string(),
-});
+export type { BreachRow, ContaminationRow };
+
 const Q3Row = z.object({ contaminated: z.string(), critical_target: z.string(), t_ms: z.number(), event_id: z.string() });
-const Q4Row = z.object({
-  baseline: z.array(z.string()),
-  scenario: z.array(z.string()),
-  saved: z.array(z.string()),
-  baseline_breaches: z.number(),
-  scenario_breaches: z.number(),
-});
-
-export type BreachRow = z.infer<typeof Q0Row>;
-export type ContaminationRow = z.infer<typeof Q1Row>;
 export type ProtocolRow = z.infer<typeof Q3Row>;
-export type WhatIfRow = z.infer<typeof Q4Row>;
 
 export interface Analysis {
   breaches: BreachRow[];
   contaminated: ContaminationRow[];
   protocol: ProtocolRow[];
+  hops: number;
   latencyMs: { q0: number; q1: number; q3: number };
 }
 
-export function runCausal(engine: RelateEngine, sc: Scenario): Analysis {
-  const q0 = engine.run(Q0, { cut: sc.cut });
-  const q1 = engine.run(Q1, { cut: sc.cut, virtual_resets: sc.virtual_resets });
-  const contaminated = z.array(Q1Row).parse(q1.rows);
+export function runCausal(engine: RelateEngine, seed: SeedPayload, sc: Scenario): Analysis {
+  const p = propagate(engine, seed, sc);
   const q3 = engine.run(Q3, {
     cut: sc.cut,
     virtual_resets: sc.virtual_resets,
     critical: [...CRITICAL_TARGETS],
-    contaminated: contaminated.map((c) => ({ entity: c.entity, t_ms: c.contaminated_at_ms })),
+    contaminated: p.arrivals.map((a) => ({ entity: a.entity, t_ms: a.t_ms })),
   });
+  const seen = new Set<string>();
+  const protocol = z
+    .array(Q3Row)
+    .parse(q3.rows)
+    .filter((r) => {
+      const k = `${r.event_id}|${r.contaminated}|${r.critical_target}`;
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
   return {
-    breaches: z.array(Q0Row).parse(q0.rows),
-    contaminated,
-    protocol: z.array(Q3Row).parse(q3.rows),
-    latencyMs: { q0: q0.wallMs, q1: q1.wallMs, q3: q3.wallMs },
+    breaches: p.breaches,
+    contaminated: p.contaminated,
+    protocol,
+    hops: p.hops,
+    latencyMs: { q0: p.ms.q0, q1: p.ms.q1, q3: q3.wallMs },
   };
 }
 
-export function runWhatIf(engine: RelateEngine, sc: Scenario): { row: WhatIfRow; ms: number } {
-  const r = engine.run(Q4, { cut: sc.cut, virtual_resets: sc.virtual_resets });
-  const row = Q4Row.parse(r.rows[0]);
-  return { row, ms: r.wallMs };
+export interface WhatIfDiff {
+  saved: string[];
+  breachesPrevented: number;
+  protocolPrevented: number;
+  ms: number;
+}
+
+/** Q4: scenario vs baseline, zero mutation. */
+export function diffScenario(baseline: Analysis, scenario: Analysis): WhatIfDiff {
+  const scen = new Set(scenario.contaminated.map((c) => c.entity));
+  const pk = (r: ProtocolRow): string => `${r.event_id}|${r.critical_target}`;
+  const scenP = new Set(scenario.protocol.map(pk));
+  const scenB = new Set(scenario.breaches.map((b) => b.event_id));
+  return {
+    saved: baseline.contaminated.map((c) => c.entity).filter((e) => !scen.has(e)),
+    breachesPrevented: new Set(baseline.breaches.map((b) => b.event_id).filter((e) => !scenB.has(e))).size,
+    protocolPrevented: new Set(baseline.protocol.map(pk).filter((k) => !scenP.has(k))).size,
+    ms: scenario.latencyMs.q0 + scenario.latencyMs.q1 + scenario.latencyMs.q3,
+  };
 }
 
 export type EdgeState = "sterile" | "nonsterile" | "breach" | "propagation" | "saved" | "cut";

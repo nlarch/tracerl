@@ -2,12 +2,12 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { buildSeed, TOY_OR, TOY_OR_B } from "../fixtures/toyOr";
 import { SeedPayload } from "../src/domain/schema";
 import { BASELINE, oracleQ0, oracleQ1, oracleQ3, type Scenario } from "../src/domain/oracle";
-import { CRITICAL_TARGETS, Q0, Q1, Q2, Q3, Q4, Q5, RESET_EVENT_TYPES } from "../src/queries/cypher";
+import { CRITICAL_TARGETS, Q0, Q2, Q3, Q5, RESET_EVENT_TYPES } from "../src/queries/cypher";
+import { propagate } from "../src/domain/propagate";
+import { diffScenario, runCausal } from "../src/domain/analysis";
 import { decodeVector } from "../src/domain/vectors";
 import type { RelateEngine } from "../src/db/engine";
 import { newEngine } from "./wasmNode";
-
-type Q1Row = { entity: string; contaminated_at_ms: number; witness_chain: string[] };
 
 const scenarios: Scenario[] = [
   BASELINE,
@@ -32,24 +32,20 @@ for (const def of [TOY_OR, TOY_OR_B]) {
       it(`Q0/Q1/Q3 ${JSON.stringify(sc)}`, () => {
         const q0 = eng.run(Q0, { cut: sc.cut }).rows.map((r) => ({ event_id: r.event_id, t_ms: r.t_ms, source: r.source, target: r.target }));
         expect(q0).toEqual(oracleQ0(seed, sc));
-        const q1 = eng.run<Q1Row>(Q1, params).rows.map((r) => ({ entity: r.entity, contaminated_at_ms: r.contaminated_at_ms, witness_chain: r.witness_chain }));
+        const p = propagate(eng, seed, sc);
         const o1 = oracleQ1(seed, sc);
-        expect(q1.map((r) => [r.entity, r.contaminated_at_ms])).toEqual(o1.map((r) => [r.entity, r.contaminated_at_ms]));
-        // witness chains must be valid monotonic chains of the same length as the oracle's shortest-earliest one
-        q1.forEach((r, i) => expect(r.witness_chain.length).toBe(o1[i]?.witness_chain.length));
-        const contaminated = o1.map((r) => ({ entity: r.entity, t_ms: r.contaminated_at_ms }));
+        expect(p.contaminated.map((r) => [r.entity, r.contaminated_at_ms])).toEqual(o1.map((r) => [r.entity, r.contaminated_at_ms]));
+        p.contaminated.forEach((r, i) => expect(r.witness_chain.length).toBe(o1[i]?.witness_chain.length));
+        const contaminated = p.arrivals.map((a) => ({ entity: a.entity, t_ms: a.t_ms }));
         const q3 = eng.run(Q3, { ...params, contaminated, critical: [...CRITICAL_TARGETS] }).rows;
         expect(q3).toEqual(oracleQ3(seed, contaminated, CRITICAL_TARGETS, sc));
       });
 
       it(`Q4 what-if ${JSON.stringify(sc)}`, () => {
-        const r = eng.run<{ baseline: string[]; scenario: string[]; saved: string[]; baseline_breaches: number; scenario_breaches: number }>(Q4, params).rows[0];
-        const base = oracleQ1(seed).map((x) => x.entity).sort();
-        const scen = oracleQ1(seed, sc).map((x) => x.entity).sort();
-        expect([...(r?.baseline ?? [])].sort()).toEqual(base);
-        expect([...(r?.scenario ?? [])].sort()).toEqual(scen);
-        expect([...(r?.saved ?? [])].sort()).toEqual(base.filter((x) => !scen.includes(x)));
-        expect(r?.scenario_breaches).toBe(new Set(oracleQ0(seed, sc).map((o) => o.event_id)).size);
+        const d = diffScenario(runCausal(eng, seed, BASELINE), runCausal(eng, seed, sc));
+        const base = oracleQ1(seed).map((x) => x.entity);
+        const scen = oracleQ1(seed, sc).map((x) => x.entity);
+        expect([...d.saved].sort()).toEqual(base.filter((x) => !scen.includes(x)).sort());
       });
     }
 
