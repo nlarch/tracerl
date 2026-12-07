@@ -15,5 +15,17 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "tsc"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0",
+    "zod": "^3.24.1"
+  },
+  "peerDependencies": {
+    "@huggingface/transformers": "^3.3.3"
+  },
+  "peerDependenciesMeta": {
+    "@huggingface/transformers": {
+      "optional": true
+    }
   }
 }

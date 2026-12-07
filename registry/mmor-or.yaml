@@ -1,0 +1,120 @@
+version: "0.1.0"
+domain: "mmor-robotic-orthopedic-surgery"
+description: "Closed canonical entity & zone registry shared across MM-OR surgeries (038, 007, 008)."
+
+zones:
+  - id: sterile_field_zone
+    sterile: true
+    description: "Draped patient operating table and immediate sterile surgical perimeter."
+  - id: instrument_table_zone
+    sterile: true
+    description: "Draped back instrument table and Mayo stand."
+  - id: mako_bay
+    sterile: false
+    description: "Robotic arm base area prior to sterile draping."
+  - id: non_sterile_perimeter
+    sterile: false
+    description: "Outer OR room, anesthesia station, supply cabinets, and doors."
+
+entities:
+  # Actors
+  - id: surgeon_main
+    kind: Actor
+    role: "Primary orthopedic surgeon"
+    visual_signature: "Sterile blue/green surgical gown, sterile gloves, surgical cap/hood, positioned at patient table"
+    sterile_policy: always_sterile
+    critical_target: true
+  - id: surgeon_assist
+    kind: Actor
+    role: "Assistant surgeon"
+    visual_signature: "Sterile surgical gown and gloves, opposite or beside primary surgeon"
+    sterile_policy: always_sterile
+    critical_target: true
+  - id: scrub_nurse
+    kind: Actor
+    role: "Scrub nurse"
+    visual_signature: "Sterile gown and gloves, stationed at draped instrument table and Mayo stand"
+    sterile_policy: always_sterile
+    critical_target: false
+  - id: circulator
+    kind: Actor
+    role: "Circulating nurse (non-sterile)"
+    visual_signature: "Unsterile scrub suit without sterile gown, moves around room perimeter and supply carts"
+    sterile_policy: never_sterile
+    critical_target: false
+  - id: anesthesiologist
+    kind: Actor
+    role: "Anesthesiologist (non-sterile)"
+    visual_signature: "Unsterile scrub suit positioned at head of operating table near anesthesia machine"
+    sterile_policy: never_sterile
+    critical_target: false
+
+  # Equipment
+  - id: patient_site
+    kind: Equipment
+    role: "Draped surgical incision site"
+    visual_signature: "Exposed orthopedic joint area framed by sterile surgical drapes on operating table"
+    sterile_policy: after_event:DRAPE
+    critical_target: true
+  - id: mako_robot
+    kind: Equipment
+    role: "Stryker Mako robotic arm"
+    visual_signature: "Articulated white/grey robotic arm; becomes sterile once covered in clear sterile drape"
+    sterile_policy: after_event:DRAPE
+    critical_target: true
+  - id: mayo_stand
+    kind: Equipment
+    role: "Mayo instrument stand"
+    visual_signature: "Mobile tray adjacent to patient table covered with blue sterile drape"
+    sterile_policy: always_sterile
+    critical_target: false
+  - id: instrument_table
+    kind: Equipment
+    role: "Main back instrument table"
+    visual_signature: "Large blue-draped rectangular table holding orthopedic trays"
+    sterile_policy: always_sterile
+    critical_target: false
+  - id: c_arm
+    kind: Equipment
+    role: "Mobile fluoroscopy C-arm"
+    visual_signature: "Large C-shaped imaging unit rolled in from non-sterile perimeter"
+    sterile_policy: after_event:DRAPE
+    critical_target: false
+
+  # Instruments
+  - id: scalpel
+    kind: Instrument
+    role: "Surgical scalpel"
+    visual_signature: "Small metallic blade handle passed between scrub nurse and surgeon"
+    sterile_policy: always_sterile
+    critical_target: false
+  - id: saw_handpiece
+    kind: Instrument
+    role: "Orthopedic oscillating bone saw"
+    visual_signature: "Powered handpiece used for bone resection"
+    sterile_policy: always_sterile
+    critical_target: false
+  - id: drill
+    kind: Instrument
+    role: "Orthopedic surgical drill"
+    visual_signature: "Pistol-grip powered surgical drill"
+    sterile_policy: always_sterile
+    critical_target: false
+  - id: retractor
+    kind: Instrument
+    role: "Tissue retractor"
+    visual_signature: "Long stainless steel retractor held at incision"
+    sterile_policy: always_sterile
+    critical_target: false
+  - id: implant_tray
+    kind: Instrument
+    role: "Sterile orthopedic implant tray"
+    visual_signature: "Metallic/blue tray containing prosthetic components"
+    sterile_policy: always_sterile
+    critical_target: false
+  - id: suction_tube
+    kind: Instrument
+    role: "Surgical suction tubing and tip"
+    visual_signature: "Translucent tubing extending from sterile field toward non-sterile canister"
+    sterile_policy: always_sterile
+    critical_target: false
