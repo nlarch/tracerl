@@ -23,7 +23,6 @@ const METRICS: Metric[] = [
   { key: "healed_events", label: "Healed events" },
 ];
 
-/** Artifact rows read from each cartridge's manifest.json / healing_report.json (never computed in the UI). */
 const ARTIFACTS: { label: string; get: (m: Manifest) => string }[] = [
   { label: "scene.rl size", get: (m) => (m.artifacts.rl_bytes ? fmtBytes(m.artifacts.rl_bytes) : "n/a") },
   { label: "scene.seed.json size", get: (m) => fmtBytes(m.artifacts.seed_bytes) },
@@ -35,8 +34,10 @@ const ARTIFACTS: { label: string; get: (m: Manifest) => string }[] = [
 export function DiffView() {
   const { index, ensureLoaded, cartridge } = useApp();
   const available = index?.cartridges.filter((c) => c.path) ?? [];
+  const fullSurgeries = available.filter((c) => !c.synthetic && c.id !== "038-4min");
+  const selectable = fullSurgeries.length >= 2 ? fullSurgeries : available;
   const [picked, setPicked] = useState<string[]>(() =>
-    [...available.filter((c) => !c.synthetic), ...available.filter((c) => c.synthetic && c.id !== "sim-1h")].slice(0, 3).map((c) => c.id),
+    selectable.filter((c) => c.id !== "sim-1h").slice(0, 3).map((c) => c.id),
   );
   const [sigs, setSigs] = useState<Record<string, Signature>>({});
   const [mans, setMans] = useState<Record<string, Manifest>>({});
@@ -66,12 +67,12 @@ export function DiffView() {
     };
   }, [picked, ensureLoaded]);
 
-  const pending = index?.cartridges.filter((c) => !c.path) ?? [];
+  const pending = index?.cartridges.filter((c) => !c.path && !c.synthetic && c.id !== "038-4min") ?? [];
   return (
-    <div className="space-y-2.5" data-testid="diff-view">
+    <div className="space-y-3" data-testid="diff-view">
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
-        <span className="text-[11px] text-[var(--fg-muted)]">Compare:</span>
-        {available.map((c) => {
+        <span className="font-medium text-[var(--fg-secondary)]">Compare surgeries:</span>
+        {selectable.map((c) => {
           const on = picked.includes(c.id);
           return (
             <Button
@@ -91,21 +92,21 @@ export function DiffView() {
       </div>
 
       {error && (
-        <p role="alert" className="text-xs text-red-300">
+        <p role="alert" className="text-xs text-red-700">
           {error}
         </p>
       )}
-      {picked.length < 2 && <p className="text-xs text-[var(--fg-muted)]">Pick at least two cartridges to compare.</p>}
+      {picked.length < 2 && <p className="text-xs text-[var(--fg-muted)]">Select at least two cartridges to compare.</p>}
       {picked.length >= 1 && (
-        <div className="overflow-auto rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-1)]">
+        <div className="overflow-auto rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-1)]">
           <table className="w-full text-left text-xs" data-testid="diff-table">
-            <thead className="border-b border-[var(--border-subtle)] bg-[var(--surface-2)] text-[10px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
+            <thead className="border-b border-[var(--border-subtle)] bg-[var(--surface-2)] text-[11px] font-semibold text-[var(--fg-secondary)]">
               <tr>
-                <th className="px-3 py-1.5 font-medium">Q5 signature</th>
+                <th className="px-3 py-2 font-medium">Q5 Structural Signature</th>
                 {picked.map((id) => (
                   <th
                     key={id}
-                    className={`px-3 py-1.5 text-right font-mono font-medium ${id === cartridge?.id ? "text-[var(--fg-primary)]" : ""}`}
+                    className={`px-3 py-2 text-right font-mono font-semibold ${id === cartridge?.id ? "text-[var(--accent)]" : "text-[var(--fg-primary)]"}`}
                   >
                     {id}
                   </th>
@@ -118,13 +119,13 @@ export function DiffView() {
                 const nums = vals.filter((v): v is number => typeof v === "number");
                 const worst = m.higherIsWorse && nums.length > 1 && new Set(nums).size > 1 ? Math.max(...nums) : null;
                 return (
-                  <tr key={m.key} className="hover:bg-[var(--surface-2)]/50">
-                    <td className="px-3 py-1 text-[var(--fg-secondary)]">{m.label}</td>
+                  <tr key={m.key} className="hover:bg-[var(--surface-0)]">
+                    <td className="px-3 py-1.5 text-[var(--fg-secondary)]">{m.label}</td>
                     {vals.map((v, i) => (
                       <td
                         key={picked[i]}
-                        className={`px-3 py-1 text-right font-mono tabular ${
-                          worst !== null && v === worst ? "font-semibold text-red-400" : "text-[var(--fg-primary)]"
+                        className={`px-3 py-1.5 text-right font-mono tabular ${
+                          worst !== null && v === worst ? "font-semibold text-red-700" : "text-[var(--fg-primary)]"
                         }`}
                       >
                         {v === null && !sigs[picked[i] ?? ""] ? "…" : m.fmt ? m.fmt(v as number | null) : String(v)}
@@ -134,19 +135,19 @@ export function DiffView() {
                 );
               })}
               {ARTIFACTS.map((a) => (
-                <tr key={a.label} className="hover:bg-[var(--surface-2)]/50">
-                  <td className="px-3 py-1 text-[var(--fg-secondary)]">{a.label}</td>
+                <tr key={a.label} className="hover:bg-[var(--surface-0)]">
+                  <td className="px-3 py-1.5 text-[var(--fg-secondary)]">{a.label}</td>
                   {picked.map((id) => (
-                    <td key={id} className="px-3 py-1 text-right font-mono text-[var(--fg-primary)] tabular">
+                    <td key={id} className="px-3 py-1.5 text-right font-mono text-[var(--fg-primary)] tabular">
                       {mans[id] ? a.get(mans[id]) : "…"}
                     </td>
                   ))}
                 </tr>
               ))}
-              <tr className="bg-[var(--surface-0)]/60">
-                <td className="px-3 py-1 text-[11px] text-[var(--fg-muted)]">Q5 + Q0/Q1/Q3 latency (WASM)</td>
+              <tr className="bg-[var(--surface-0)]">
+                <td className="px-3 py-1.5 text-[11px] font-medium text-[var(--fg-secondary)]">Q5 + Q0/Q1/Q3 latency (WASM)</td>
                 {picked.map((id) => (
-                  <td key={id} className="px-3 py-1 text-right font-mono text-[11px] text-emerald-400 tabular">
+                  <td key={id} className="px-3 py-1.5 text-right font-mono text-[11px] font-semibold text-emerald-700 tabular">
                     {sigs[id] ? fmtMs(sigs[id].ms) : "…"}
                   </td>
                 ))}

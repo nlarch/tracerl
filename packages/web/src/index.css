@@ -1,42 +1,57 @@
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@xyflow/react/dist/style.css";
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Neutral zinc surfaces (zero blue/indigo tint) */
-  --surface-0: #09090b;
-  --surface-1: #101013;
-  --surface-2: #18181c;
-  --surface-3: #222228;
+  /* Clinical Engineering Daylight palette */
+  --surface-0: #f4f6f8;
+  --surface-1: #ffffff;
+  --surface-2: #edf1f5;
+  --surface-3: #e2e8f0;
 
   /* Hairline borders */
-  --border-subtle: #202026;
-  --border-default: #2c2c34;
-  --border-strong: #3f3f4a;
+  --border-subtle: #e2e8f0;
+  --border-default: #cbd5e1;
+  --border-strong: #94a3b8;
 
-  /* Typography */
-  --fg-primary: #f4f4f5;
-  --fg-secondary: #a1a1aa;
-  --fg-muted: #71717a;
+  /* Ink */
+  --fg-primary: #0f172a;
+  --fg-secondary: #475569;
+  --fg-muted: #64748b;
 
-  /* Single UI interaction accent */
-  --accent: #38bdf8;
-  --accent-muted: rgba(56, 189, 248, 0.14);
+  /* Surgical teal interaction & sterile boundary accent */
+  --accent: #0d7a6f;
+  --accent-hover: #0a5e56;
+  --accent-muted: #e6f5f3;
 
-  /* Clinical / graph semantic status tokens */
-  --status-breach: #ef4444;
-  --status-breach-muted: rgba(239, 68, 68, 0.12);
-  --status-propagation: #f59e0b;
-  --status-propagation-muted: rgba(245, 158, 11, 0.12);
-  --status-sterile: #10b981;
-  --status-sterile-muted: rgba(16, 185, 129, 0.12);
+  /* Obsidian surface reserved exclusively for Relate Cypher 25 artifacts */
+  --code-bg: #111827;
+  --code-border: #1f2937;
+  --code-fg: #e2e8f0;
+  --code-muted: #94a3b8;
+
+  /* Clinical / causal semantic status tokens */
+  --status-breach: #dc2626;
+  --status-breach-muted: #fef2f2;
+  --status-propagation: #d97706;
+  --status-propagation-muted: #fffbeb;
+  --status-sterile: #059669;
+  --status-sterile-muted: #ecfdf5;
+  --status-healed: #2563eb;
+  --status-healed-muted: #eff6ff;
 }
 
 html,
@@ -48,17 +63,49 @@ body,
   font-family: var(--font-sans);
 }
 
+::selection {
+  background-color: #ccfbf1;
+  color: #0f172a;
+}
+
 .tabular {
   font-variant-numeric: tabular-nums;
 }
 
-/* Crisp 1px thin scrollbars inside IDE panes */
+/* Crisp thin scrollbars inside work panes */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-color: var(--border-default) transparent;
 }
 
-/* Single selected/active causal flow dash (never applied globally to hundreds of lines) */
+/* React Flow light theme integration */
+.react-flow__controls {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background-color: var(--surface-1);
+  border-bottom-color: var(--border-subtle);
+  color: var(--fg-secondary);
+}
+
+.react-flow__controls-button:hover {
+  background-color: var(--surface-2);
+  color: var(--fg-primary);
+}
+
+.react-flow__attribution {
+  background: rgba(255, 255, 255, 0.78) !important;
+  color: var(--fg-muted) !important;
+  font-size: 9px !important;
+  padding: 1px 5px !important;
+  border-top-left-radius: 4px;
+}
+
+/* Single selected/active causal flow dash */
 @keyframes dash {
   to {
     stroke-dashoffset: -16;

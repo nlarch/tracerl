@@ -1,8 +1,9 @@
 import { create } from "zustand";
 import { runCausal, type Analysis } from "../domain/analysis";
 import type { Scenario } from "../domain/oracle";
-import type { CartridgeIndex, SeedPayload } from "../domain/schema";
-import { loadCartridge, loadIndex, type LoadedCartridge } from "../db/wasmClient";
+import { BenchFile, type CartridgeIndex, type SeedPayload } from "../domain/schema";
+import { fetchJson, loadCartridge, loadIndex, type LoadedCartridge } from "../db/wasmClient";
+import { Q0, Q1, Q4, type QueryId } from "../queries/cypher";
 
 export type Tab = "lab" | "replay" | "whatif" | "diff" | "bench";
 
@@ -74,18 +75,82 @@ interface BootTimings {
   cached: boolean;
 }
 
+export interface BenchSummary {
+  relateAcc: string;
+  llmAcc: string;
+  relateP50: string;
+  llmP50: string;
+}
+
+export interface LiveCypherSnapshot {
+  id: QueryId;
+  label: string;
+  cypher: string;
+  ms: number;
+  summary: string;
+}
+
+function summarizeBench(file: BenchFile): BenchSummary | null {
+  const t = file.tables[0];
+  if (!t) return null;
+  const col = (re: RegExp): number => t.columns.findIndex((c) => re.test(c));
+  const accIdx = col(/accuracy/i);
+  const p50Idx = col(/p50/i);
+  const relateRow = t.rows.find((r) => /relate/i.test(r[0] ?? ""));
+  const llmRow = t.rows.find((r) => /video_llm/i.test(r[0] ?? ""));
+  if (!relateRow || !llmRow || accIdx < 0 || p50Idx < 0) return null;
+  return {
+    relateAcc: `${relateRow[accIdx]}%`,
+    llmAcc: `${llmRow[accIdx]}%`,
+    relateP50: `${relateRow[p50Idx]} ms`,
+    llmP50: `${llmRow[p50Idx]} ms`,
+  };
+}
+
+function buildLiveCypher(analysis: Analysis, sc: Scenario | null): LiveCypherSnapshot {
+  const hasInterventions = Boolean(sc && (sc.cut.length > 0 || sc.virtual_resets.length > 0 || (sc.virtual_breaches?.length ?? 0) > 0));
+  if (hasInterventions && sc) {
+    return {
+      id: "q4",
+      label: "Q4 · Counterfactual What-If",
+      cypher: Q4,
+      ms: analysis.latencyMs.q0 + analysis.latencyMs.q1 + analysis.latencyMs.q3,
+      summary: `${sc.cut.length} cut · ${sc.virtual_resets.length} virtual reset · ${analysis.contaminated.length} entities reached`,
+    };
+  }
+  if (analysis.hops > 0 || analysis.contaminated.some((c) => c.witness_chain.length > 1)) {
+    return {
+      id: "q1",
+      label: "Q1 · Monotonic Propagation",
+      cypher: Q1,
+      ms: analysis.latencyMs.q0 + analysis.latencyMs.q1,
+      summary: `${analysis.breaches.length} origin · ${analysis.contaminated.length} reached (${analysis.hops} hops)`,
+    };
+  }
+  return {
+    id: "q0",
+    label: "Q0 · Breach Origins",
+    cypher: Q0,
+    ms: analysis.latencyMs.q0,
+    summary: `${analysis.breaches.length} non-sterile → sterile contact${analysis.breaches.length === 1 ? "" : "s"}`,
+  };
+}
+
 interface AppState {
   status: "idle" | "booting" | "ready" | "error";
   error: string | null;
   index: CartridgeIndex | null;
+  benchData: BenchFile | null;
+  benchSummary: BenchSummary | null;
   cartridge: LoadedCartridge | null;
   boot: BootTimings | null;
   analysis: Analysis | null;
+  lastLiveCypher: LiveCypherSnapshot | null;
   /** Lazily-loaded secondary cartridges (Diff tab). Each has its own :memory: DB. */
   loaded: Record<string, LoadedCartridge>;
   tab: Tab;
   selectedEventId: string | null;
-  /** Event ids highlighted by the last Query Lab run. */
+  /** Event ids highlighted by the last Query Lab or live Cypher run. */
   highlight: Set<string>;
   scenario: Scenario;
   scenarioAnalysis: Analysis | null;
@@ -112,9 +177,12 @@ export const useApp = create<AppState>((set, get) => ({
   status: "idle",
   error: null,
   index: null,
+  benchData: null,
+  benchSummary: null,
   cartridge: null,
   boot: null,
   analysis: null,
+  lastLiveCypher: null,
   loaded: {},
   tab: "replay",
   selectedEventId: null,
@@ -131,6 +199,14 @@ export const useApp = create<AppState>((set, get) => ({
     try {
       const index = await loadIndex();
       set({ index });
+      if (index.bench) {
+        void fetchJson(index.bench)
+          .then((raw) => {
+            const parsed = BenchFile.parse(raw);
+            set({ benchData: parsed, benchSummary: summarizeBench(parsed) });
+          })
+          .catch(() => undefined);
+      }
       const fromUrl = new URLSearchParams(window.location.search).get("cartridge");
       const target = index.cartridges.find((c) => c.id === fromUrl && c.path) ? fromUrl! : index.default;
       await get().switchCartridge(target);
@@ -162,6 +238,7 @@ export const useApp = create<AppState>((set, get) => ({
       set({
         cartridge: c,
         analysis,
+        lastLiveCypher: buildLiveCypher(analysis, null),
         status: "ready",
         boot: {
           wasmInitMs: c.timings.wasmInitMs,
@@ -230,9 +307,11 @@ export const useApp = create<AppState>((set, get) => ({
           : { from: 0, to: c.seed.cartridge.duration_ms };
       nextSelected = anchorBreachId(base, c.seed);
     }
+    const activeAnalysis = nextAnalysis ?? base;
     set({
       scenario,
       scenarioAnalysis: nextAnalysis,
+      lastLiveCypher: activeAnalysis ? buildLiveCypher(activeAnalysis, nextAnalysis ? scenario : null) : get().lastLiveCypher,
       viewWindow: nextWindow,
       selectedEventId: nextSelected,
       replayStep: 0,

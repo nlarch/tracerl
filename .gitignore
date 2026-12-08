@@ -22,3 +22,5 @@ coverage/
 *.tsbuildinfo
 .turbo/
 .DS_Store
+.vercel
+.env*.local

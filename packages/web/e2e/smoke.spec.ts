@@ -140,10 +140,14 @@ test("Diff tab compares cartridges and the selector switches cartridge", async (
   await expect(page.getByTestId("diff-table")).toContainText("Breach origins (Q0)");
   await expect(page.getByTestId("diff-table")).toContainText("scene.rl size");
   await expect(page.getByTestId("diff-table")).toContainText("Video → .rl compression");
-  await page.getByTestId("cartridge-select").selectOption("toy-chain");
-  await expect(page.getByTestId("cartridge-badge")).toContainText("toy-chain");
+  const idx = await indexOf(page);
+  const nextId =
+    idx.cartridges.find((c) => !c.synthetic && c.id !== "038-4min" && c.path && c.id !== idx.default)?.id ??
+    "toy-chain";
+  await page.getByTestId("cartridge-select").selectOption(nextId);
+  await expect(page.getByTestId("cartridge-badge")).toContainText(nextId);
   await expect(page.getByTestId("app-main")).toHaveAttribute("data-status", "ready");
-  await expect(page).toHaveURL(/cartridge=toy-chain/);
+  await expect(page).toHaveURL(new RegExp(`cartridge=${nextId}`));
 });
 
 test("swimlane: overview, zoom, chain filter", async ({ page }) => {

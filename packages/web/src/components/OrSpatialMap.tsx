@@ -1,21 +1,12 @@
-import { Box, Maximize2, Minimize2 } from "lucide-react";
-import { lazy, Suspense, useMemo, useState } from "react";
+import { Map as MapIcon, Maximize2, Minimize2, Network } from "lucide-react";
+import { useMemo, useState } from "react";
 import type { Analysis } from "../domain/analysis";
+import type { Scenario } from "../domain/oracle";
 import type { SeedPayload } from "../domain/schema";
-import { mmss } from "../lib/time";
-import {
-  CAMERA_PRESETS,
-  collectPresentEntityIds,
-  computeEntityStates,
-  type CameraPreset,
-  type SpatialHop,
-} from "./spatial/sceneSpec";
+import { RelateCausalGraph } from "./graph/RelateCausalGraph";
+import { collectPresentEntityIds, computeEntityStates, type SpatialHop } from "./spatial/sceneSpec";
 
 export type { SpatialHop };
-
-const OrSpatialTwin3D = lazy(() =>
-  import("./spatial/OrSpatialTwin3D").then((m) => ({ default: m.OrSpatialTwin3D })),
-);
 
 interface SpatialNode2D {
   id: string;
@@ -28,14 +19,14 @@ interface SpatialNode2D {
 
 const LAYOUT_2D: Record<string, Omit<SpatialNode2D, "id" | "label">> = {
   patient_site: { short: "Patient Site", x: 185, y: 148, shape: "table" },
-  surgeon_main: { short: "Surgeon Main", x: 185, y: 80, shape: "person" },
-  surgeon_assist: { short: "Surgeon Assist", x: 185, y: 204, shape: "person" },
+  surgeon_main: { short: "Lead Surgeon", x: 185, y: 78, shape: "person" },
+  surgeon_assist: { short: "Assist Surgeon", x: 185, y: 206, shape: "person" },
   mako_robot: { short: "Mako Arm", x: 94, y: 196, shape: "robot" },
   anesthesiologist: { short: "Anesthesia", x: 64, y: 118, shape: "person" },
   c_arm: { short: "C-Arm", x: 84, y: 50, shape: "console" },
   mayo_stand: { short: "Mayo Stand", x: 320, y: 142, shape: "table" },
   scrub_nurse: { short: "Scrub Nurse", x: 422, y: 142, shape: "person" },
-  instrument_table: { short: "Instrument Table", x: 486, y: 86, shape: "table" },
+  instrument_table: { short: "Inst. Table", x: 492, y: 84, shape: "table" },
   circulator: { short: "Circulator", x: 544, y: 254, shape: "person" },
   mako_console: { short: "Mako Console", x: 424, y: 268, shape: "console" },
   scalpel: { short: "Scalpel", x: 344, y: 88, shape: "tool" },
@@ -71,17 +62,16 @@ function arcControlPoint(p1: { x: number; y: number }, p2: { x: number; y: numbe
 interface OrSpatialMapProps {
   seed: SeedPayload;
   analysis: Analysis;
-  /** Active timestamp cursor (ms) synchronized with Replay or Swimlane selection. */
+  scenario: Scenario;
   currentTimeMs: number;
-  /** Active camera ("A" | "B" | "AB") to highlight the corresponding viewport zone. */
   activeCamera?: string;
-  /** Ordered hops of the active replay chain (optional). */
   chainHops?: SpatialHop[];
-  /** Current step index within chainHops (0-based). */
   activeStepIndex?: number;
-  /** Directly selected single contact (fallback when not playing a multi-hop chain). */
-  activeEdge?: { fromId: string; toId: string; isBreach: boolean } | null;
-  onSelectEntity?: (entityId: string) => void;
+  activeEdge?: { fromId: string; toId: string; isBreach: boolean; eventId?: string } | null;
+  selectedEventId: string | null;
+  highlightEventIds?: Set<string>;
+  onSelectEvent: (eventId: string) => void;
+  onSelectEntity: (entityId: string) => void;
   expanded?: boolean;
   onToggleExpand?: () => void;
 }
@@ -95,7 +85,10 @@ function OrSpatialTwin2D({
   activeStepIndex = 0,
   activeEdge = null,
   onSelectEntity,
-}: Omit<OrSpatialMapProps, "expanded" | "onToggleExpand">) {
+}: Pick<
+  OrSpatialMapProps,
+  "seed" | "analysis" | "currentTimeMs" | "activeCamera" | "chainHops" | "activeStepIndex" | "activeEdge" | "onSelectEntity"
+>) {
   const entById = useMemo(() => new Map(seed.entities.map((e) => [e.id, e])), [seed.entities]);
   const presentIds = useMemo(
     () => collectPresentEntityIds(seed, analysis, chainHops, activeEdge),
@@ -124,33 +117,33 @@ function OrSpatialTwin2D({
   return (
     <svg
       viewBox="0 0 620 310"
-      className="mx-auto max-h-[245px] w-full rounded-[3px] border border-[var(--border-subtle)] bg-[var(--surface-0)]"
+      className="h-full w-full rounded-[8px] border border-[var(--border-subtle)] bg-[#f8fafc]"
       role="img"
-      aria-label="2D operating room spatial map showing sterile boundary and contamination flow"
+      aria-label="2D operating room floorplan showing sterile boundary and contamination flow"
     >
       <defs>
-        <pattern id="or-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#15151a" strokeWidth="1" />
+        <pattern id="or-grid-light" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" strokeWidth="0.8" />
         </pattern>
         <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
         </marker>
         <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
         </marker>
-        <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+        <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d7a6f" />
         </marker>
       </defs>
 
-      <rect width="620" height="310" fill="url(#or-grid)" />
+      <rect width="620" height="310" fill="url(#or-grid-light)" />
 
-      <line x1="290" y1="12" x2="290" y2="298" stroke="#202026" strokeDasharray="3 4" />
-      <text x="14" y="21" className={`font-mono text-[8.5px] uppercase tracking-wider ${camAActive ? "fill-zinc-400" : "fill-zinc-600"}`}>
-        CAM A · OVERHEAD TABLE & MAKO ARM
+      <line x1="290" y1="12" x2="290" y2="298" stroke="#cbd5e1" strokeDasharray="4 4" />
+      <text x="14" y="21" className={`font-mono text-[8.5px] font-medium uppercase tracking-wider ${camAActive ? "fill-slate-700" : "fill-slate-400"}`}>
+        CAM A · Overhead Table &amp; Mako
       </text>
-      <text x="302" y="21" className={`font-mono text-[8.5px] uppercase tracking-wider ${camBActive ? "fill-zinc-400" : "fill-zinc-600"}`}>
-        CAM B · INSTRUMENT ZONE & PERIMETER
+      <text x="302" y="21" className={`font-mono text-[8.5px] font-medium uppercase tracking-wider ${camBActive ? "fill-slate-700" : "fill-slate-400"}`}>
+        CAM B · Instrument Zone &amp; Perimeter
       </text>
 
       <rect
@@ -159,21 +152,21 @@ function OrSpatialTwin2D({
         width="436"
         height="194"
         rx="12"
-        fill="#10b981"
-        fillOpacity="0.03"
-        stroke="#10b981"
-        strokeOpacity="0.3"
-        strokeWidth="1"
+        fill="#0d7a6f"
+        fillOpacity="0.05"
+        stroke="#0d7a6f"
+        strokeOpacity="0.4"
+        strokeWidth="1.25"
         strokeDasharray="5 4"
       />
-      <text x="128" y="52" className="fill-emerald-400/75 font-mono text-[8px] uppercase tracking-wider">
-        STERILE BOUNDARY
+      <text x="128" y="53" className="fill-teal-800 font-mono text-[8.5px] font-semibold uppercase tracking-wider">
+        Sterile boundary
       </text>
-      <text x="462" y="298" className="fill-zinc-600 font-mono text-[8px] uppercase tracking-wider">
-        NON-STERILE PERIMETER
+      <text x="454" y="298" className="fill-slate-500 font-mono text-[8.5px] uppercase tracking-wider">
+        Non-sterile perimeter
       </text>
 
-      <rect x="146" y="126" width="78" height="44" rx="4" fill="#141418" stroke="#27272e" strokeWidth="1.25" />
+      <rect x="146" y="126" width="78" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.25" />
 
       {visibleHops.map((h, i) => {
         const p1 = posOf.get(h.fromId);
@@ -181,7 +174,7 @@ function OrSpatialTwin2D({
         if (!p1 || !p2) return null;
         const isCurrent = i === visibleHops.length - 1;
         const isBreach = h.hop === 0;
-        const color = isBreach ? "#ef4444" : "#f59e0b";
+        const color = isBreach ? "#dc2626" : "#d97706";
         const { cx, cy, lx, ly } = arcControlPoint(p1, p2);
         return (
           <g key={`${h.id}-${i}`} data-testid="spatial-hop">
@@ -196,8 +189,8 @@ function OrSpatialTwin2D({
             />
             {isCurrent && (
               <g transform={`translate(${lx}, ${ly})`}>
-                <rect x="-23" y="-8" width="46" height="15" rx="3" fill="#09090b" stroke={color} strokeWidth="1" />
-                <text y="2.5" textAnchor="middle" className="font-mono text-[8px] font-semibold" fill={color}>
+                <rect x="-24" y="-8" width="48" height="16" rx="3" fill="#ffffff" stroke={color} strokeWidth="1" />
+                <text y="3" textAnchor="middle" className="font-mono text-[8px] font-semibold" fill={color}>
                   {isBreach ? "BREACH" : `HOP ${h.hop}`}
                 </text>
               </g>
@@ -212,7 +205,7 @@ function OrSpatialTwin2D({
           const p1 = posOf.get(activeEdge.fromId);
           const p2 = posOf.get(activeEdge.toId);
           if (!p1 || !p2) return null;
-          const color = activeEdge.isBreach ? "#ef4444" : "#10b981";
+          const color = activeEdge.isBreach ? "#dc2626" : "#0d7a6f";
           const { cx, cy } = arcControlPoint(p1, p2);
           return (
             <path
@@ -221,7 +214,7 @@ function OrSpatialTwin2D({
               stroke={color}
               strokeWidth="2.25"
               className="edge-flow"
-              markerEnd={activeEdge.isBreach ? "url(#arrow-red)" : "url(#arrow-emerald)"}
+              markerEnd={activeEdge.isBreach ? "url(#arrow-red)" : "url(#arrow-teal)"}
             />
           );
         })()}
@@ -230,24 +223,32 @@ function OrSpatialTwin2D({
         const st = nodeState.get(n.id) ?? "sterile";
         const fill =
           st === "breach"
-            ? "#3b0d0d"
+            ? "#fef2f2"
             : st === "contaminated"
-              ? "#3b2307"
+              ? "#fffbeb"
               : st === "reset"
-                ? "#062e23"
+                ? "#ecfdf5"
                 : st === "nonsterile"
-                  ? "#141418"
-                  : "#0b2019";
+                  ? "#f1f5f9"
+                  : "#ffffff";
         const stroke =
           st === "breach"
-            ? "#ef4444"
+            ? "#dc2626"
             : st === "contaminated"
-              ? "#f59e0b"
+              ? "#d97706"
               : st === "reset"
-                ? "#10b981"
+                ? "#059669"
                 : st === "nonsterile"
-                  ? "#52525b"
-                  : "#10b981";
+                  ? "#64748b"
+                  : "#0d7a6f";
+        const textFill =
+          st === "breach"
+            ? "#991b1b"
+            : st === "contaminated"
+              ? "#92400e"
+              : st === "nonsterile"
+                ? "#475569"
+                : "#065f46";
         const r = n.shape === "tool" ? 10 : n.shape === "person" ? 14 : 16;
         const activeTarget =
           visibleHops.at(-1)?.toId === n.id ||
@@ -260,13 +261,13 @@ function OrSpatialTwin2D({
             key={n.id}
             transform={`translate(${n.x}, ${n.y})`}
             className="cursor-pointer"
-            onClick={() => onSelectEntity?.(n.id)}
+            onClick={() => onSelectEntity(n.id)}
             data-testid={`spatial-node-${n.id}`}
             data-state={st}
           >
             <title>{`${n.label} (${st})`}</title>
             {activeTarget && (
-              <circle r={r + 4} fill="none" stroke={stroke} strokeOpacity={0.55} strokeWidth="1.25" strokeDasharray="3 2" />
+              <circle r={r + 4} fill="none" stroke={stroke} strokeOpacity={0.65} strokeWidth="1.5" strokeDasharray="3 2" />
             )}
             {n.shape === "table" || n.shape === "console" ? (
               <rect
@@ -282,18 +283,13 @@ function OrSpatialTwin2D({
             ) : (
               <circle r={r} fill={fill} stroke={stroke} strokeWidth={activeTarget ? 2 : 1.25} />
             )}
-            <text
-              y="3"
-              textAnchor="middle"
-              className="pointer-events-none font-mono text-[8px] font-semibold"
-              fill={st === "breach" ? "#fca5a5" : st === "contaminated" ? "#fcd34d" : st === "nonsterile" ? "#a1a1aa" : "#6ee7b7"}
-            >
+            <text y="3" textAnchor="middle" className="pointer-events-none font-mono text-[8px] font-semibold" fill={textFill}>
               {st === "reset" ? "RST" : n.short.slice(0, 3).toUpperCase()}
             </text>
             <text
-              y={n.shape === "table" || n.shape === "console" ? 21 : r + 10}
+              y={n.shape === "table" || n.shape === "console" ? 21 : r + 11}
               textAnchor="middle"
-              className="pointer-events-none fill-zinc-300 text-[8.5px] font-medium"
+              className="pointer-events-none fill-slate-700 text-[8.5px] font-medium"
             >
               {n.short}
             </text>
@@ -305,152 +301,102 @@ function OrSpatialTwin2D({
 }
 
 /**
- * Unified 3D CAD + 2D SVG Operating Room Spatial Twin synchronized with Causal Chain Replay,
- * Swimlane selection, and What-If counterfactual scenarios.
- * Automatically falls back to 2D SVG when WebGL is unavailable.
+ * Full-bleed visual stage with floating mode pill (Graph | Floorplan + expand) — zero nested card headers.
  */
 export function OrSpatialMap({
   seed,
   analysis,
+  scenario,
   currentTimeMs,
   activeCamera = "AB",
   chainHops = [],
   activeStepIndex = 0,
   activeEdge = null,
+  selectedEventId,
+  highlightEventIds,
+  onSelectEvent,
   onSelectEntity,
   expanded = false,
   onToggleExpand,
 }: OrSpatialMapProps) {
-  const [mode, setMode] = useState<"3d" | "2d">("3d");
-  const [webglAvailable, setWebglAvailable] = useState(true);
-  const [cameraPreset, setCameraPreset] = useState<CameraPreset>("iso");
-  const [presetTick, setPresetTick] = useState(0);
-
-  const effectiveMode = mode === "3d" && webglAvailable ? "3d" : "2d";
-  const camAActive = activeCamera === "A" || activeCamera === "AB";
-  const camBActive = activeCamera === "B" || activeCamera === "AB";
-
-  const fallback2D = (
-    <OrSpatialTwin2D
-      seed={seed}
-      analysis={analysis}
-      currentTimeMs={currentTimeMs}
-      activeCamera={activeCamera}
-      chainHops={chainHops}
-      activeStepIndex={activeStepIndex}
-      activeEdge={activeEdge}
-      onSelectEntity={onSelectEntity}
-    />
-  );
+  const [viewMode, setViewMode] = useState<"graph" | "floorplan">("graph");
 
   return (
-    <div
-      className="flex h-full min-h-0 flex-col rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-2"
-      data-testid="or-spatial-map"
-    >
-      <div className="mb-1.5 flex shrink-0 flex-wrap items-center justify-between gap-2 text-[11px]">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--fg-secondary)]">
-            <Box className="h-3 w-3 text-[var(--accent)]" />
-            OR Spatial Twin
-          </span>
-          <span className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--fg-primary)] tabular">
-            T = {mmss(currentTimeMs)}
-          </span>
-          <div className="hidden items-center gap-1.5 font-mono text-[10px] sm:flex">
-            <span className={camAActive ? "text-emerald-400" : "text-[var(--fg-muted)]"}>CAM A</span>
-            <span className="text-[var(--border-default)]">|</span>
-            <span className={camBActive ? "text-emerald-400" : "text-[var(--fg-muted)]"}>CAM B</span>
-          </div>
+    <div className="relative h-full min-h-[260px] w-full" data-testid="or-spatial-map">
+      {/* Floating mode switch — single subtle overlay pill, no full-width header bar */}
+      <div className="absolute top-2.5 right-2.5 z-10 flex items-center gap-1">
+        <div
+          className="inline-flex overflow-hidden rounded-[6px] border border-[var(--border-default)] bg-white/95 p-0.5 shadow-xs"
+          role="group"
+          aria-label="Graph or floorplan view"
+        >
+          <button
+            type="button"
+            onClick={() => setViewMode("graph")}
+            data-testid="spatial-mode-graph"
+            className={`inline-flex items-center gap-1 rounded-[4px] px-2 py-0.5 text-[11px] font-medium transition-[background-color,color] ${
+              viewMode === "graph"
+                ? "bg-[var(--accent)] text-white"
+                : "text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]"
+            }`}
+          >
+            <Network className="h-3 w-3" />
+            <span>Graph</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("floorplan")}
+            data-testid="spatial-mode-floorplan"
+            className={`inline-flex items-center gap-1 rounded-[4px] px-2 py-0.5 text-[11px] font-medium transition-[background-color,color] ${
+              viewMode === "floorplan"
+                ? "bg-[var(--accent)] text-white"
+                : "text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]"
+            }`}
+          >
+            <MapIcon className="h-3 w-3" />
+            <span>Floorplan</span>
+          </button>
         </div>
 
-        <div className="flex items-center gap-1.5">
-          {effectiveMode === "3d" && (
-            <div
-              className="inline-flex overflow-hidden rounded-[3px] border border-[var(--border-default)] bg-[var(--surface-0)]"
-              role="group"
-              aria-label="3D camera presets"
-            >
-              {(Object.keys(CAMERA_PRESETS) as CameraPreset[]).map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => {
-                    setCameraPreset(key);
-                    setPresetTick((n) => n + 1);
-                  }}
-                  data-testid={`cam-preset-${key}`}
-                  className={`px-1.5 py-0.5 font-mono text-[10px] transition-colors ${
-                    cameraPreset === key
-                      ? "bg-[var(--accent-muted)] font-medium text-[var(--fg-primary)]"
-                      : "text-[var(--fg-muted)] hover:text-[var(--fg-primary)]"
-                  }`}
-                >
-                  {CAMERA_PRESETS[key].label}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {webglAvailable && (
-            <div
-              className="inline-flex overflow-hidden rounded-[3px] border border-[var(--border-default)] bg-[var(--surface-0)]"
-              role="group"
-              aria-label="Spatial dimension mode"
-            >
-              {(["3d", "2d"] as const).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => setMode(m)}
-                  data-testid={`spatial-mode-${m}`}
-                  className={`px-1.5 py-0.5 font-mono text-[10px] uppercase transition-colors ${
-                    effectiveMode === m
-                      ? "bg-[var(--surface-3)] font-semibold text-[var(--fg-primary)]"
-                      : "text-[var(--fg-muted)] hover:text-[var(--fg-primary)]"
-                  }`}
-                >
-                  {m}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {onToggleExpand && (
-            <button
-              type="button"
-              onClick={onToggleExpand}
-              title={expanded ? "Restore split layout" : "Expand spatial viewport"}
-              aria-label={expanded ? "Restore split layout" : "Expand spatial viewport"}
-              className="inline-flex h-5 w-5 items-center justify-center rounded-[3px] border border-[var(--border-default)] bg-[var(--surface-2)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]"
-            >
-              {expanded ? <Minimize2 className="h-3 w-3" /> : <Maximize2 className="h-3 w-3" />}
-            </button>
-          )}
-        </div>
-      </div>
-
-      <div className="min-h-0 flex-1">
-        {effectiveMode === "3d" ? (
-          <Suspense fallback={fallback2D}>
-            <OrSpatialTwin3D
-              seed={seed}
-              analysis={analysis}
-              currentTimeMs={currentTimeMs}
-              activeCamera={activeCamera}
-              chainHops={chainHops}
-              activeStepIndex={activeStepIndex}
-              activeEdge={activeEdge}
-              cameraPreset={cameraPreset}
-              presetTick={presetTick}
-              onSelectEntity={onSelectEntity}
-              onWebglUnavailable={() => setWebglAvailable(false)}
-            />
-          </Suspense>
-        ) : (
-          fallback2D
+        {onToggleExpand && (
+          <button
+            type="button"
+            onClick={onToggleExpand}
+            title={expanded ? "Restore split layout" : "Expand graph canvas"}
+            aria-label={expanded ? "Restore split layout" : "Expand graph canvas"}
+            className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] border border-[var(--border-default)] bg-white/95 text-[var(--fg-secondary)] shadow-xs transition-[background-color,color] hover:bg-[var(--surface-2)] hover:text-[var(--fg-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+          >
+            {expanded ? <Minimize2 className="h-3 w-3" /> : <Maximize2 className="h-3 w-3" />}
+          </button>
         )}
       </div>
+
+      {viewMode === "graph" ? (
+        <RelateCausalGraph
+          seed={seed}
+          analysis={analysis}
+          scenario={scenario}
+          currentTimeMs={currentTimeMs}
+          chainHops={chainHops}
+          activeStepIndex={activeStepIndex}
+          activeEdge={activeEdge}
+          selectedEventId={selectedEventId}
+          highlightEventIds={highlightEventIds}
+          onSelectEvent={onSelectEvent}
+          onSelectEntity={onSelectEntity}
+        />
+      ) : (
+        <OrSpatialTwin2D
+          seed={seed}
+          analysis={analysis}
+          currentTimeMs={currentTimeMs}
+          activeCamera={activeCamera}
+          chainHops={chainHops}
+          activeStepIndex={activeStepIndex}
+          activeEdge={activeEdge}
+          onSelectEntity={onSelectEntity}
+        />
+      )}
     </div>
   );
 }

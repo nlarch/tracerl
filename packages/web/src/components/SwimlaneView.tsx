@@ -3,6 +3,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { classifyContacts, EDGE_STYLE, type EdgeState } from "../domain/analysis";
 import type { EntityKind, SeedContact, SeedEntity } from "../domain/schema";
 import { RESET_TYPES } from "../domain/schema";
+import { cleanPhaseTitle, shortEntityLabel } from "../lib/labels";
 import { mmss, plural } from "../lib/time";
 import { focusWindow, useApp, type TimeWindow } from "../store/appStore";
 import { Badge } from "./ui/Badge";
@@ -11,7 +12,7 @@ import { Button } from "./ui/Button";
 const KIND_ORDER: EntityKind[] = ["Actor", "Equipment", "Instrument"];
 const ROW_H = 26;
 const GROUP_H = 18;
-const LABEL_W = 196;
+const LABEL_W = 204;
 const AXIS_H = 22;
 const PHASE_H = 18;
 const PAD_R = 16;
@@ -38,10 +39,6 @@ function niceStep(durationMs: number, widthPx: number): number {
   const target = durationMs / Math.max(1, widthPx / 96);
   const steps = [5, 10, 15, 30, 60, 120, 300, 600, 900, 1800].map((s) => s * 1000);
   return steps.find((s) => s >= target) ?? 3600000;
-}
-
-function truncateLabel(text: string, maxChars: number): string {
-  return text.length <= maxChars ? text : `${text.slice(0, maxChars - 1)}…`;
 }
 
 export function SwimlaneView() {
@@ -92,8 +89,6 @@ export function SwimlaneView() {
     const mks = seed.events.filter((e) => (RESET_TYPES.includes(e.type) || e.type === "BREACH_SUSPECT") && inW(e.t_ms));
     const hm = seed.events.filter((e) => e.healed && inW(e.t_ms));
 
-    // Active entities for smart row compaction: include everything in visible edges/markers,
-    // or in "all" mode everything that participates in at least one contact/reset across the cartridge.
     const act = new Set<string>();
     const edgeSource = laneFilter === "chain" ? vis : seed.contacts;
     for (const c of edgeSource) {
@@ -182,30 +177,28 @@ export function SwimlaneView() {
 
   const edgeTitle = (c: SeedContact, s: EdgeState): string => {
     const ev = seed.events.find((e) => e.id === c.event_id);
-    return `${mmss(c.t_ms)} · ${EDGE_STYLE[s].label}\n${c.from} ↔ ${c.to}\n${ev?.description ?? ""}`;
+    return `${mmss(c.t_ms)} · ${EDGE_STYLE[s].label}\n${shortEntityLabel(c.from)} ↔ ${shortEntityLabel(c.to)}\n${ev?.description ?? ""}`;
   };
 
-  // Track last rendered hop pill X per row-midpoint bucket so hop numbers never pile on top of each other.
   const lastHopPillX = new Map<number, number>();
 
   return (
-    <section className="flex h-full min-w-0 flex-col bg-[var(--surface-0)]" aria-label="Causal swimlane">
-      <div className="flex h-8 shrink-0 items-center gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface-1)] px-3">
-        <h2 className="text-xs font-semibold tracking-tight text-[var(--fg-primary)]">Causal Swimlane</h2>
-        {scenarioAnalysis && (
-          <Badge tone="sterile" data-testid="scenario-banner">
-            What-If: {plural(scenario.cut.length, "cut")} · {plural(scenario.virtual_resets.length, "virtual reset")}
-            {(scenario.virtual_breaches?.length ?? 0) > 0 && ` · ${plural(scenario.virtual_breaches?.length ?? 0, "sim breach", "sim breaches")}`}
-          </Badge>
-        )}
-        <Legend healed={healedIds.size > 0} />
-      </div>
-
+    <section className="flex h-full min-w-0 flex-col bg-[var(--surface-1)]" aria-label="Contact timeline">
+      {/* Single consolidated 36px timeline dock header */}
       <div
-        className="flex h-8 shrink-0 flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface-0)] px-3 text-[11px]"
+        className="flex min-h-9 shrink-0 flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface-2)] px-3 py-1 text-[11px]"
         data-testid="swimlane-toolbar"
       >
-        <div className="inline-flex overflow-hidden rounded-[4px] border border-[var(--border-default)] bg-[var(--surface-1)]" role="group" aria-label="Contacts shown">
+        <h2 className="text-xs font-semibold text-[var(--fg-primary)]">Contact Timeline</h2>
+
+        {scenarioAnalysis && (
+          <Badge tone="sterile" data-testid="scenario-banner">
+            What-If: {plural(scenario.cut.length, "cut")}, {plural(scenario.virtual_resets.length, "virtual reset")}
+            {(scenario.virtual_breaches?.length ?? 0) > 0 && `, ${plural(scenario.virtual_breaches?.length ?? 0, "sim breach", "sim breaches")}`}
+          </Badge>
+        )}
+
+        <div className="inline-flex overflow-hidden rounded-[5px] border border-[var(--border-default)] bg-[var(--surface-1)]" role="group" aria-label="Contacts shown">
           {(["chain", "all"] as const).map((f) => (
             <button
               key={f}
@@ -213,11 +206,11 @@ export function SwimlaneView() {
               onClick={() => setLaneFilter(f)}
               aria-pressed={laneFilter === f}
               data-testid={`lane-filter-${f}`}
-              className={`px-2 py-0.5 text-[11px] transition-colors ${
-                laneFilter === f ? "bg-[var(--accent-muted)] font-medium text-[var(--fg-primary)]" : "text-[var(--fg-muted)] hover:text-[var(--fg-primary)]"
+              className={`px-2 py-0.5 text-[11px] transition-[background-color,color] ${
+                laneFilter === f ? "bg-[var(--accent-muted)] font-semibold text-[var(--accent-hover)]" : "text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]"
               }`}
             >
-              {f === "chain" ? "Causal chain" : "All contacts"}
+              {f === "chain" ? "Chain only" : "All contacts"}
             </button>
           ))}
         </div>
@@ -227,25 +220,32 @@ export function SwimlaneView() {
         </span>
 
         {inactiveCount >= 3 && (
-          <Button size="xs" variant="ghost" onClick={() => setShowInactive((v) => !v)} data-testid="toggle-inactive-lanes" className="border border-[var(--border-subtle)]">
-            {showInactive ? `Hide idle (${inactiveCount})` : `Show all lanes (+${inactiveCount})`}
+          <Button size="xs" variant="default" onClick={() => setShowInactive((v) => !v)} data-testid="toggle-inactive-lanes">
+            {showInactive ? `Hide idle (${inactiveCount})` : `+${inactiveCount} idle`}
           </Button>
+        )}
+
+        {healedIds.size > 0 && (
+          <span className="inline-flex items-center gap-1 text-[11px] text-[var(--fg-secondary)]" data-testid="legend-healed">
+            <span className="inline-block h-2 w-2 rounded-full border border-blue-600 bg-blue-100" />
+            <span>Self-healed</span>
+          </span>
         )}
 
         <div className="ml-auto inline-flex items-center gap-1">
           <Button size="xs" variant="default" data-testid="zoom-focus" onClick={() => setViewWindow(focusWindow(view, duration))}>
             <Crosshair className="h-3 w-3" />
-            <span>Focus chain</span>
+            <span>Focus</span>
           </Button>
-          <Button size="xs" variant="default" title="Zoom out" data-testid="zoom-out" onClick={() => setViewWindow({ from: win.from - span / 2, to: win.to + span / 2 })}>
+          <Button size="xs" variant="default" title="Zoom out" aria-label="Zoom out" data-testid="zoom-out" onClick={() => setViewWindow({ from: win.from - span / 2, to: win.to + span / 2 })}>
             <ZoomOut className="h-3 w-3" />
           </Button>
-          <Button size="xs" variant="default" title="Zoom in" data-testid="zoom-in" onClick={() => setViewWindow({ from: win.from + span / 4, to: win.to - span / 4 })}>
+          <Button size="xs" variant="default" title="Zoom in" aria-label="Zoom in" data-testid="zoom-in" onClick={() => setViewWindow({ from: win.from + span / 4, to: win.to - span / 4 })}>
             <ZoomIn className="h-3 w-3" />
           </Button>
           <Button size="xs" variant="default" data-testid="zoom-all" onClick={() => setViewWindow({ from: 0, to: duration })}>
             <Maximize2 className="h-3 w-3" />
-            <span>Whole video</span>
+            <span>Full video</span>
           </Button>
         </div>
       </div>
@@ -263,7 +263,7 @@ export function SwimlaneView() {
 
       <div
         ref={wrapRef}
-        className="min-h-0 flex-1 overflow-x-auto overflow-y-auto"
+        className="min-h-0 flex-1 overflow-x-auto overflow-y-auto bg-[var(--surface-1)]"
         onWheel={(e) => {
           if (!(e.ctrlKey || e.metaKey || e.shiftKey)) return;
           e.preventDefault();
@@ -282,7 +282,7 @@ export function SwimlaneView() {
           width={width}
           height={layout.height}
           role="img"
-          aria-label="Timeline of entity contacts coloured by sterility state"
+          aria-label="Timeline of physical contacts coloured by sterility state"
           data-testid="swimlane"
           className="block select-none"
           data-zoomed={zoomed ? "true" : "false"}
@@ -296,8 +296,8 @@ export function SwimlaneView() {
           {/* Time axis gridlines */}
           {ticks.map((t) => (
             <g key={t}>
-              <line x1={x(t)} x2={x(t)} y1={AXIS_H - 4} y2={layout.height} stroke="#1c1c22" />
-              <text x={x(t)} y={AXIS_H - 8} textAnchor="middle" className="fill-zinc-500 font-mono text-[10px]">
+              <line x1={x(t)} x2={x(t)} y1={AXIS_H - 4} y2={layout.height} stroke="#e2e8f0" />
+              <text x={x(t)} y={AXIS_H - 8} textAnchor="middle" className="fill-slate-500 font-mono text-[10px]">
                 {mmss(t)}
               </text>
             </g>
@@ -309,18 +309,20 @@ export function SwimlaneView() {
               const next = phases[i + 1]?.t_ms ?? duration;
               if (next < win.from || p.t_ms > win.to) return null;
               const left = Math.max(x(p.t_ms), LABEL_W);
-              const w = Math.min(x(next), LABEL_W + plotW) - left - 1;
-              const text = p.description.replace(/^Phase:\s*/i, "").replace(/\s+phase\b.*$/i, "");
-              const maxChars = Math.floor((w - 8) / 5.6);
-              const shown = text.length <= maxChars ? text : maxChars > 3 ? `${text.slice(0, maxChars - 1)}…` : "";
+              const w = Math.min(x(next), LABEL_W + plotW) - left - 2;
+              const text = cleanPhaseTitle(p.description);
+              const maxChars = Math.floor((w - 10) / 5.5);
+              const shown = text.length <= maxChars ? text : maxChars > 4 ? `${text.slice(0, maxChars - 1)}…` : "";
               return (
                 <g key={p.id}>
-                  <rect x={left} y={AXIS_H} width={Math.max(0, w)} height={PHASE_H - 4} rx={2} fill="#18181c" stroke="#26262e" strokeWidth={0.5}>
+                  <rect x={left} y={AXIS_H} width={Math.max(0, w)} height={PHASE_H - 4} rx={3} fill="#f1f5f9" stroke="#e2e8f0" strokeWidth={0.75}>
                     <title>{p.description}</title>
                   </rect>
-                  <text x={left + 5} y={AXIS_H + 10} className="pointer-events-none fill-zinc-400 text-[9.5px]">
-                    {shown}
-                  </text>
+                  {shown && (
+                    <text x={left + 6} y={AXIS_H + 10.5} className="pointer-events-none fill-slate-600 text-[9.5px] font-medium">
+                      {shown}
+                    </text>
+                  )}
                 </g>
               );
             })}
@@ -328,29 +330,33 @@ export function SwimlaneView() {
 
           {/* Group Headers & Entity Lanes */}
           {layout.groups.map((g) => (
-            <text key={g.kind} x={10} y={g.y + 13} className="fill-zinc-500 font-mono text-[9.5px] font-semibold uppercase tracking-wider">
-              {g.kind}
+            <text key={g.kind} x={12} y={g.y + 13} className="fill-slate-500 text-[10px] font-semibold">
+              :{g.kind}
             </text>
           ))}
 
           {layout.rows.map(({ entity, y }) => {
             const sf = entity.sterile_from_ms;
+            const short = shortEntityLabel(entity.id, entity.label);
             return (
               <g key={entity.id} data-entity={entity.id} className="pointer-events-none">
-                <rect x={LABEL_W} y={y + 3} width={plotW} height={ROW_H - 6} rx={3} fill="#121216" />
+                <rect x={LABEL_W} y={y + 3} width={plotW} height={ROW_H - 6} rx={4} fill="#f8fafc" stroke="#edf1f5" strokeWidth={0.75} />
                 {sf === null ? (
-                  <rect x={LABEL_W} y={y + 3} width={plotW} height={ROW_H - 6} rx={3} fill="#3f3f46" opacity={0.22} />
+                  <rect x={LABEL_W} y={y + 3} width={plotW} height={ROW_H - 6} rx={4} fill="#e2e8f0" opacity={0.6} />
                 ) : sf > win.from ? (
-                  <rect x={LABEL_W} y={y + 3} width={Math.min(plotW, x(sf) - LABEL_W)} height={ROW_H - 6} rx={3} fill="#3f3f46" opacity={0.22} />
+                  <rect x={LABEL_W} y={y + 3} width={Math.min(plotW, x(sf) - LABEL_W)} height={ROW_H - 6} rx={4} fill="#e2e8f0" opacity={0.6} />
                 ) : null}
-                <text x={12} y={y + ROW_H / 2 + 3.5} className="fill-zinc-200 text-[11px]">
+                <text x={12} y={y + ROW_H / 2 + 3.5} className="fill-slate-900 text-[11px] font-medium">
                   <title>{`${entity.label} (${entity.id})`}</title>
-                  {truncateLabel(entity.label, sf === null ? 21 : 25)}
+                  {short}
                 </text>
                 {sf === null && (
-                  <text x={LABEL_W - 10} y={y + ROW_H / 2 + 3} textAnchor="end" className="fill-zinc-500 font-mono text-[8.5px]">
-                    NS
-                  </text>
+                  <g>
+                    <rect x={LABEL_W - 60} y={y + 5.5} width={52} height={15} rx={3} fill="#f1f5f9" stroke="#cbd5e1" strokeWidth={0.75} />
+                    <text x={LABEL_W - 34} y={y + ROW_H / 2 + 2.5} textAnchor="middle" className="fill-slate-600 text-[8.5px] font-medium">
+                      Non-sterile
+                    </text>
+                  </g>
                 )}
               </g>
             );
@@ -366,11 +372,11 @@ export function SwimlaneView() {
                   key={`band-${b.id}`}
                   x={x(b.from)}
                   y={cy - ROW_H / 2 + 3}
-                  width={Math.max(2, x(b.to) - x(b.from))}
+                  width={Math.max(3, x(b.to) - x(b.from))}
                   height={ROW_H - 6}
-                  rx={3}
+                  rx={4}
                   fill="#f59e0b"
-                  opacity={0.14}
+                  opacity={0.18}
                   data-testid={`band-${b.id}`}
                 >
                   <title>{`Contaminated from ${mmss(b.from)} until ${b.to >= duration ? "end of video (no reset)" : `reset at ${mmss(b.to)}`}`}</title>
@@ -401,14 +407,14 @@ export function SwimlaneView() {
                       x2={vx}
                       y1={y1}
                       y2={y2}
-                      stroke="#ef4444"
+                      stroke="#dc2626"
                       strokeWidth={isSel ? 3 : 2.25}
                       strokeDasharray="4 3"
                     />
-                    <circle cx={vx} cy={y1} r={4} fill="#ef4444" stroke="#09090b" strokeWidth={1.5} />
-                    <circle cx={vx} cy={y2} r={4} fill="#ef4444" stroke="#09090b" strokeWidth={1.5} />
-                    <rect x={vx + 6} y={Math.min(y1, y2) - 10} width={86} height={14} rx={3} fill="#450a0a" stroke="#ef4444" strokeWidth={0.75} />
-                    <text x={vx + 10} y={Math.min(y1, y2)} className="fill-red-200 font-mono text-[8.5px] font-semibold">
+                    <circle cx={vx} cy={y1} r={4} fill="#dc2626" stroke="#ffffff" strokeWidth={1.5} />
+                    <circle cx={vx} cy={y2} r={4} fill="#dc2626" stroke="#ffffff" strokeWidth={1.5} />
+                    <rect x={vx + 6} y={Math.min(y1, y2) - 11} width={68} height={15} rx={3} fill="#fef2f2" stroke="#fca5a5" strokeWidth={0.9} />
+                    <text x={vx + 10} y={Math.min(y1, y2) - 1} className="fill-red-800 font-mono text-[8.5px] font-semibold">
                       SIM {mmss(vb.t_ms)}
                     </text>
                   </g>
@@ -436,12 +442,12 @@ export function SwimlaneView() {
                       width={9}
                       height={9}
                       transform={`rotate(45 ${mx} ${cy})`}
-                      fill={isSuspect ? "#ef4444" : "#10b981"}
-                      stroke={selected === ev.id ? "#f4f4f5" : "#09090b"}
+                      fill={isSuspect ? "#dc2626" : "#059669"}
+                      stroke={selected === ev.id ? "#0f172a" : "#ffffff"}
                       strokeWidth={1.5}
                     />
                     {canLabel && (
-                      <text x={mx + 8} y={cy - 6} className="fill-emerald-400 font-mono text-[8.5px] font-medium">
+                      <text x={mx + 8} y={cy - 6} className="fill-emerald-700 font-mono text-[8.5px] font-semibold">
                         {ev.type}
                       </text>
                     )}
@@ -459,8 +465,8 @@ export function SwimlaneView() {
               return (
                 <g key={`heal-${ev.id}`} className="cursor-pointer" onClick={() => selectEvent(ev.id)} data-testid="healed-marker" data-event={ev.id}>
                   <title>{`${mmss(ev.t_ms)} · Self-Healing${fix ? ` (${fix.anomaly_type}, pass ${fix.pass})` : ""}\n${fix?.rationale ?? ev.description}`}</title>
-                  <circle cx={hx} cy={cy} r={6.5} fill="#38bdf8" fillOpacity={0.14} stroke="#38bdf8" strokeWidth={1.5} />
-                  <path d={`M ${hx - 2.5} ${cy} H ${hx + 2.5} M ${hx} ${cy - 2.5} V ${cy + 2.5}`} stroke="#7dd3fc" strokeWidth={1.25} />
+                  <circle cx={hx} cy={cy} r={6.5} fill="#eff6ff" stroke="#2563eb" strokeWidth={1.5} />
+                  <path d={`M ${hx - 2.5} ${cy} H ${hx + 2.5} M ${hx} ${cy - 2.5} V ${cy + 2.5}`} stroke="#1d4ed8" strokeWidth={1.25} />
                 </g>
               );
             })}
@@ -472,8 +478,8 @@ export function SwimlaneView() {
               const vx = x(v.t_ms);
               return (
                 <g key={`v-${v.entity}-${v.t_ms}`}>
-                  <circle cx={vx} cy={cy} r={5.5} fill="none" stroke="#10b981" strokeWidth={1.75} strokeDasharray="2 2" />
-                  <text x={vx + 8} y={cy - 6} className="fill-emerald-300 font-mono text-[8.5px] font-medium">
+                  <circle cx={vx} cy={cy} r={5.5} fill="#ecfdf5" stroke="#059669" strokeWidth={1.75} strokeDasharray="2 2" />
+                  <text x={vx + 8} y={cy - 6} className="fill-emerald-700 font-mono text-[8.5px] font-semibold">
                     V-RESET
                   </text>
                 </g>
@@ -482,7 +488,7 @@ export function SwimlaneView() {
 
             {/* Selection cursor */}
             {selT !== undefined && (
-              <line x1={x(selT)} x2={x(selT)} y1={AXIS_H} y2={layout.height} stroke="#e4e4e7" strokeOpacity={0.35} strokeDasharray="3 3" />
+              <line x1={x(selT)} x2={x(selT)} y1={AXIS_H} y2={layout.height} stroke="#0d7a6f" strokeOpacity={0.5} strokeDasharray="3 3" />
             )}
 
             {/* Physical contact edges */}
@@ -499,8 +505,8 @@ export function SwimlaneView() {
               const isChainHop = s === "propagation" && hopOf.has(c.event_id);
               const isMutedProtocol = s === "protocol" && denseProtocol && !isSel && !isHi;
               const isMutedProp = s === "propagation" && !isChainHop && !isSel && !isHi;
-              const strokeW = isSel || isHi ? 2.75 : s === "breach" || isChainHop ? 2.25 : s === "saved" ? 2 : isMutedProtocol ? 1.1 : 1.35;
-              const strokeOp = isSel || isHi ? 1 : isMutedProtocol ? 0.25 : isMutedProp ? 0.45 : s === "breach" || isChainHop || s === "saved" ? 0.95 : 0.65;
+              const strokeW = isSel || isHi ? 3 : s === "breach" || isChainHop ? 2.25 : s === "saved" ? 2 : isMutedProtocol ? 1.1 : 1.4;
+              const strokeOp = isSel || isHi ? 1 : isMutedProtocol ? 0.25 : isMutedProp ? 0.5 : s === "breach" || isChainHop || s === "saved" ? 0.95 : 0.72;
               const dotR = isSel || isHi ? 4.5 : s === "breach" || isChainHop || s === "saved" ? 3.75 : isMutedProtocol ? 2 : 2.75;
 
               const midY = (y1 + y2) / 2;
@@ -515,7 +521,7 @@ export function SwimlaneView() {
                   className="cursor-pointer outline-none"
                   tabIndex={0}
                   role="button"
-                  aria-label={`${mmss(c.t_ms)} ${EDGE_STYLE[s].label}: ${c.from} and ${c.to}`}
+                  aria-label={`${mmss(c.t_ms)} ${EDGE_STYLE[s].label}: ${shortEntityLabel(c.from)} and ${shortEntityLabel(c.to)}`}
                   onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && selectEvent(c.event_id)}
                   onFocus={() => setHover(c.event_id)}
                   onBlur={() => setHover(null)}
@@ -529,7 +535,7 @@ export function SwimlaneView() {
                 >
                   <title>{edgeTitle(c, s)}</title>
                   <rect x={cx - 7} y={Math.min(y1, y2) - 6} width={14} height={Math.abs(y2 - y1) + 12} fill="transparent" data-testid="edge-hit" />
-                  {(isSel || isHi) && <line x1={cx} x2={cx} y1={y1} y2={y2} stroke="#f4f4f5" strokeOpacity={0.28} strokeWidth={7} strokeLinecap="round" />}
+                  {(isSel || isHi) && <line x1={cx} x2={cx} y1={y1} y2={y2} stroke="#0d7a6f" strokeOpacity={0.22} strokeWidth={8} strokeLinecap="round" />}
                   <line
                     x1={cx}
                     x2={cx}
@@ -541,30 +547,30 @@ export function SwimlaneView() {
                     strokeDasharray={s === "cut" ? "4 3" : undefined}
                     className={isSel ? "edge-flow" : undefined}
                   />
-                  <circle cx={cx} cy={y1} r={dotR} fill={color} fillOpacity={strokeOp} stroke="#09090b" strokeWidth={1.25} />
-                  <circle cx={cx} cy={y2} r={dotR} fill={color} fillOpacity={strokeOp} stroke="#09090b" strokeWidth={1.25} />
+                  <circle cx={cx} cy={y1} r={dotR} fill={color} fillOpacity={strokeOp} stroke="#ffffff" strokeWidth={1.25} />
+                  <circle cx={cx} cy={y2} r={dotR} fill={color} fillOpacity={strokeOp} stroke="#ffffff" strokeWidth={1.25} />
 
                   {s === "breach" && (
-                    <text x={cx + 6} y={Math.min(y1, y2) - 5} className="fill-red-400 font-mono text-[9.5px] font-semibold">
+                    <text x={cx + 6} y={Math.min(y1, y2) - 5} className="fill-red-700 font-mono text-[9.5px] font-semibold">
                       BREACH {mmss(c.t_ms)}
                     </text>
                   )}
 
                   {showHopBadge && (
                     <g>
-                      <circle cx={cx + 10} cy={midY} r={6.5} fill="#f59e0b" stroke="#09090b" strokeWidth={1} />
-                      <text x={cx + 10} y={midY + 3} textAnchor="middle" className="fill-zinc-950 font-mono text-[9px] font-bold">
+                      <circle cx={cx + 10} cy={midY} r={6.5} fill="#d97706" stroke="#ffffff" strokeWidth={1} />
+                      <text x={cx + 10} y={midY + 3} textAnchor="middle" className="fill-white font-mono text-[9px] font-bold">
                         {hopOf.get(c.event_id)}
                       </text>
                     </g>
                   )}
 
-                  {healed && <circle cx={cx} cy={Math.min(y1, y2) - 7} r={2.5} fill="#38bdf8" />}
+                  {healed && <circle cx={cx} cy={Math.min(y1, y2) - 7} r={2.5} fill="#2563eb" />}
 
                   {s === "cut" && (
                     <path
                       d={`M ${cx - 4} ${midY - 4} L ${cx + 4} ${midY + 4} M ${cx + 4} ${midY - 4} L ${cx - 4} ${midY + 4}`}
-                      stroke="#a1a1aa"
+                      stroke="#64748b"
                       strokeWidth={1.5}
                     />
                   )}
@@ -578,7 +584,7 @@ export function SwimlaneView() {
   );
 }
 
-const OV_H = 26;
+const OV_H = 18;
 
 /** Whole-video overview scrubber: contact density, breaches, chain hops, healed events, and draggable window. */
 function Overview(props: {
@@ -610,7 +616,7 @@ function Overview(props: {
     <svg
       width={width}
       height={OV_H}
-      className="block shrink-0 cursor-pointer select-none border-b border-[var(--border-subtle)] bg-[var(--surface-1)]"
+      className="block shrink-0 cursor-pointer select-none border-b border-[var(--border-subtle)] bg-[var(--surface-0)]"
       data-testid="swimlane-overview"
       role="slider"
       aria-label="Swimlane time window"
@@ -635,7 +641,7 @@ function Overview(props: {
       }}
       onPointerUp={() => (drag.current = null)}
     >
-      <text x={10} y={16} className="fill-zinc-500 font-mono text-[9.5px] font-semibold uppercase tracking-wider">
+      <text x={12} y={12} className="fill-slate-500 text-[9.5px] font-medium">
         Overview
       </text>
       {bins.map((b, i) =>
@@ -643,10 +649,10 @@ function Overview(props: {
           <rect
             key={i}
             x={LABEL_W + (i * plotW) / bins.length}
-            y={OV_H - 3 - (b / maxBin) * 16}
+            y={OV_H - 2 - (b / maxBin) * 11}
             width={Math.max(1, plotW / bins.length - 1)}
-            height={(b / maxBin) * 16}
-            fill="#3f3f46"
+            height={(b / maxBin) * 11}
+            fill="#cbd5e1"
           />
         ),
       )}
@@ -654,49 +660,25 @@ function Overview(props: {
         <rect
           key={e.id}
           x={ox(e.t_ms) - 1}
-          y={breaches.has(e.id) ? 2 : healed.has(e.id) && !chain.has(e.id) ? OV_H - 7 : 5}
+          y={breaches.has(e.id) ? 2 : healed.has(e.id) && !chain.has(e.id) ? OV_H - 6 : 3}
           width={2}
-          height={breaches.has(e.id) ? OV_H - 4 : 7}
-          fill={breaches.has(e.id) ? "#ef4444" : chain.has(e.id) ? "#f59e0b" : "#38bdf8"}
+          height={breaches.has(e.id) ? OV_H - 4 : 6}
+          fill={breaches.has(e.id) ? "#dc2626" : chain.has(e.id) ? "#d97706" : "#2563eb"}
         />
       ))}
-      {selectedT !== undefined && <line x1={ox(selectedT)} x2={ox(selectedT)} y1={0} y2={OV_H} stroke="#e4e4e7" strokeOpacity={0.7} />}
+      {selectedT !== undefined && <line x1={ox(selectedT)} x2={ox(selectedT)} y1={0} y2={OV_H} stroke="#0f172a" strokeOpacity={0.5} />}
       <rect
         x={ox(win.from)}
         y={1}
         width={Math.max(4, ox(win.to) - ox(win.from))}
         height={OV_H - 2}
-        rx={2}
-        fill="#38bdf8"
+        rx={3}
+        fill="#0d7a6f"
         fillOpacity={0.12}
-        stroke="#38bdf8"
-        strokeOpacity={0.75}
+        stroke="#0d7a6f"
+        strokeOpacity={0.8}
         data-testid="overview-window"
       />
     </svg>
-  );
-}
-
-function Legend({ healed }: { healed: boolean }) {
-  const items: EdgeState[] = ["sterile", "breach", "propagation", "saved"];
-  return (
-    <ul className="ml-auto hidden flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[var(--fg-muted)] sm:flex" data-testid="swimlane-legend">
-      {items.map((s) => (
-        <li key={s} className="flex items-center gap-1.5">
-          <span className="inline-block h-2 w-2 rounded-full" style={{ background: EDGE_STYLE[s].color }} />
-          <span>{EDGE_STYLE[s].label}</span>
-        </li>
-      ))}
-      <li className="flex items-center gap-1.5">
-        <span className="inline-block h-2 w-2 rotate-45 bg-emerald-500" />
-        <span>Reset</span>
-      </li>
-      {healed && (
-        <li className="flex items-center gap-1.5" data-testid="legend-healed">
-          <span className="inline-block h-2 w-2 rounded-full ring-1 ring-sky-400" />
-          <span>Self-healed</span>
-        </li>
-      )}
-    </ul>
   );
 }

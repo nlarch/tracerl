@@ -2,6 +2,7 @@ import { Clock, RotateCcw, Scissors } from "lucide-react";
 import { useMemo } from "react";
 import { diffScenario, runCausal } from "../domain/analysis";
 import type { Scenario, VirtualReset } from "../domain/oracle";
+import { shortEntityLabel } from "../lib/labels";
 import { fmtMs, mmss, plural } from "../lib/time";
 import { useApp } from "../store/appStore";
 import { Badge } from "./ui/Badge";
@@ -13,22 +14,21 @@ interface Link {
   from: string;
   to: string;
   hop: number;
-  /** Midpoint between the source's arrival and this hop: where a virtual reset would block it. */
   resetAt: number | null;
 }
 
 function Counter({ label, value, testId }: { label: string; value: number; testId: string }) {
   return (
-    <div className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-3">
-      <div className="font-mono text-2xl font-semibold text-emerald-400 tabular" data-testid={testId} data-value={value}>
+    <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-0)] p-3">
+      <div className="font-mono text-2xl font-semibold text-emerald-700 tabular" data-testid={testId} data-value={value}>
         {value}
       </div>
-      <div className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-[var(--fg-muted)]">{label}</div>
+      <div className="mt-0.5 text-xs font-medium text-[var(--fg-secondary)]">{label}</div>
     </div>
   );
 }
 
-/** Q4 counterfactuals: cut a contact or inject a virtual reset, re-run Q0/Q1/Q3 in WASM, zero mutation. */
+/** Q4 counterfactuals: cut a contact or insert a virtual reset, re-run Q0/Q1/Q3 in WASM, zero mutation. */
 export function WhatIfPanel() {
   const { cartridge, analysis, scenario, scenarioAnalysis, setScenario, selectedEventId, selectEvent } = useApp();
 
@@ -68,7 +68,10 @@ export function WhatIfPanel() {
   }, [cartridge, simBaseline, scenario.virtual_breaches]);
 
   if (!cartridge || !analysis || !simBaseline || !activeView) return null;
-  const label = (id: string): string => cartridge.seed.entities.find((e) => e.id === id)?.label ?? id;
+  const label = (id: string): string => {
+    const raw = cartridge.seed.entities.find((e) => e.id === id)?.label;
+    return shortEntityLabel(id, raw);
+  };
   const diff = scenarioAnalysis ? diffScenario(simBaseline, scenarioAnalysis) : null;
   const isCut = (id: string): boolean => scenario.cut.includes(id);
   const hasReset = (l: Link): boolean => scenario.virtual_resets.some((v) => v.entity === l.from && v.t_ms === l.resetAt);
@@ -90,18 +93,17 @@ export function WhatIfPanel() {
   const selectedInLinks = links.some((l) => l.event_id === selectedEventId);
 
   return (
-    <div className="grid gap-3 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" data-testid="whatif-panel">
-      <div className="space-y-2">
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" data-testid="whatif-panel">
+      <div className="space-y-2.5">
         <p className="text-xs text-[var(--fg-secondary)]">
-          Cut a contact (<code className="font-mono text-[var(--fg-primary)]">$cut</code>) or insert a virtual reset (
-          <code className="font-mono text-[var(--fg-primary)]">$virtual_resets</code>). Each intervention re-runs Q0 + Q1 + Q3 in Relate WASM with
-          zero database mutation.
+          Block a physical contact or insert a virtual glove/drape reset between steps. Relate WASM recomputes downstream contamination immediately
+          with zero database writes.
         </p>
 
         {selectedContact && !selectedInLinks && (
-          <div className="flex items-center gap-2 rounded-[4px] border border-[var(--border-default)] bg-[var(--surface-1)] px-2.5 py-1.5 text-xs">
+          <div className="flex items-center gap-2 rounded-[6px] border border-[var(--border-default)] bg-[var(--surface-0)] px-3 py-2 text-xs">
             <span className="text-[var(--fg-muted)]">Selected contact:</span>
-            <span className="font-mono text-[var(--fg-primary)] tabular">{mmss(selectedContact.t_ms)}</span>
+            <span className="font-mono font-medium text-[var(--fg-primary)] tabular">{mmss(selectedContact.t_ms)}</span>
             <span className="text-[var(--fg-secondary)]">
               {label(selectedContact.from)} ↔ {label(selectedContact.to)}
             </span>
@@ -114,7 +116,7 @@ export function WhatIfPanel() {
 
         {links.length === 0 && <p className="text-xs text-[var(--fg-muted)]">No contamination chain in this cartridge.</p>}
 
-        <ul className="max-h-[260px] divide-y divide-[var(--border-subtle)] overflow-y-auto rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-1)]">
+        <ul className="max-h-[340px] divide-y divide-[var(--border-subtle)] overflow-y-auto rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-1)]">
           {links.map((l) => {
             const cut = isCut(l.event_id);
             const rs = hasReset(l);
@@ -122,30 +124,30 @@ export function WhatIfPanel() {
             return (
               <li
                 key={`${l.event_id}>${l.to}`}
-                className={`flex flex-wrap items-center gap-2 px-2.5 py-1.5 text-xs transition-colors ${
+                className={`flex flex-wrap items-center gap-2 px-3 py-2 text-xs transition-[background-color] ${
                   cut
-                    ? "bg-[var(--surface-2)] text-[var(--fg-muted)] line-through"
+                    ? "bg-slate-100 text-[var(--fg-muted)] line-through"
                     : saved
-                      ? "bg-emerald-500/8"
+                      ? "bg-emerald-50/70"
                       : selectedEventId === l.event_id
-                        ? "bg-[var(--surface-2)]"
-                        : "hover:bg-[var(--surface-2)]/60"
+                        ? "bg-[var(--accent-muted)]/60"
+                        : "hover:bg-[var(--surface-0)]"
                 }`}
                 data-testid="whatif-link"
                 data-event={l.event_id}
                 onMouseEnter={() => selectEvent(l.event_id)}
               >
                 <span className="font-mono text-[11px] text-[var(--fg-muted)] tabular">{mmss(l.t_ms)}</span>
-                <Badge tone={l.hop === 0 ? "breach" : "propagation"}>{l.hop === 0 ? "BREACH" : `HOP ${l.hop}`}</Badge>
+                <Badge tone={l.hop === 0 ? "breach" : "propagation"}>{l.hop === 0 ? "Breach" : `Hop ${l.hop}`}</Badge>
                 <span className="text-[var(--fg-secondary)]">
-                  {label(l.from)} → <span className="font-medium text-[var(--fg-primary)]">{label(l.to)}</span>
+                  {label(l.from)} → <span className="font-semibold text-[var(--fg-primary)]">{label(l.to)}</span>
                 </span>
                 {saved && (
                   <Badge tone="sterile" className="no-underline">
-                    saved
+                    Saved
                   </Badge>
                 )}
-                <div className="ml-auto flex items-center gap-1 no-underline">
+                <div className="ml-auto flex items-center gap-1.5 no-underline">
                   <Button
                     size="xs"
                     variant={cut ? "primary" : "default"}
@@ -181,33 +183,33 @@ export function WhatIfPanel() {
         </ul>
       </div>
 
-      <div className="space-y-2.5">
-        <div className="grid grid-cols-2 gap-2">
+      <div className="space-y-3">
+        <div className="grid grid-cols-2 gap-2.5">
           <Counter label="Entities saved" value={diff?.saved.length ?? 0} testId="whatif-saved" />
           <Counter label="Protocol breaches prevented" value={diff?.protocolPrevented ?? 0} testId="whatif-prevented" />
         </div>
 
-        <div className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-2.5 text-xs text-[var(--fg-secondary)]">
+        <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-0)] p-3 text-xs text-[var(--fg-secondary)]">
           {diff ? (
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <p>
                 Still contaminated:{" "}
                 <span className="font-mono font-semibold text-[var(--fg-primary)] tabular">
                   {scenarioAnalysis?.contaminated.length ?? 0}
                 </span>{" "}
                 / {plural(simBaseline.contaminated.length, "entity", "entities")}
-                {diff.breachesPrevented > 0 && <> · breach origins removed: {diff.breachesPrevented}</>}
+                {diff.breachesPrevented > 0 && ` · breach origins removed: ${diff.breachesPrevented}`}
               </p>
-              {diff.saved.length > 0 && <p className="text-emerald-300">Saved: {diff.saved.map(label).join(", ")}</p>}
-              <p className="flex items-center gap-1 font-mono text-[11px] text-emerald-400 tabular" data-testid="whatif-latency">
-                <Clock className="h-3 w-3" />
+              {diff.saved.length > 0 && <p className="font-medium text-emerald-800">Saved: {diff.saved.map(label).join(", ")}</p>}
+              <p className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-emerald-700 tabular" data-testid="whatif-latency">
+                <Clock className="h-3.5 w-3.5" />
                 <span>Recomputed in {fmtMs(diff.ms)} WASM</span>
               </p>
             </div>
           ) : (
             <p>
               Baseline: {plural(simBaseline.contaminated.length, "contaminated entity", "contaminated entities")},{" "}
-              {plural(simBaseline.protocol.length, "protocol breach", "protocol breaches")}. Select a link to simulate.
+              {plural(simBaseline.protocol.length, "protocol breach", "protocol breaches")}. Cut a link or add a reset to simulate.
             </p>
           )}
         </div>

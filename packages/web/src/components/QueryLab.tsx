@@ -15,7 +15,6 @@ interface LabRun {
   title: string;
   cypher: string;
   params: Record<string, unknown>;
-  /** Live WASM wall-clock for every statement of this run. */
   ms: number;
   statements: number;
   columns: string[];
@@ -23,9 +22,17 @@ interface LabRun {
   error: string | null;
 }
 
+const HUMAN_QUERY_LABELS: Record<QueryId, { code: string; label: string }> = {
+  q0: { code: "Q0", label: "Breach origins" },
+  q1: { code: "Q1", label: "Contamination propagation" },
+  q2: { code: "Q2", label: "Hybrid search" },
+  q3: { code: "Q3", label: "Protocol violations" },
+  q4: { code: "Q4", label: "Counterfactual What-If" },
+  q5: { code: "Q5", label: "Surgery profile" },
+};
+
 const VEC_PREVIEW = 4;
 
-/** Params shown in the inspector: long vectors are abbreviated, never the query itself. */
 function paramsForDisplay(p: Record<string, unknown>): string {
   return JSON.stringify(
     p,
@@ -68,7 +75,6 @@ function p0First(engine: { run: (q: string, p?: Record<string, unknown> | null) 
   return typeof id === "string" ? id : null;
 }
 
-/** Canonical q1/q4 files explode on 1-hour graphs in WASM (see SYNC_NOTES.md): run them verbatim only on small cartridges. */
 const CANONICAL_Q4_MAX_CONTACTS = 300;
 
 export function QueryLab() {
@@ -79,7 +85,7 @@ export function QueryLab() {
   const { engine, seed } = cartridge;
 
   const exec = (id: QueryId, presetId?: string): void => {
-    const base = { id, title: QUERY_META[id].title };
+    const base = { id, title: `${HUMAN_QUERY_LABELS[id].code} · ${HUMAN_QUERY_LABELS[id].label}` };
     try {
       if (id === "q0") {
         const params = { cut: [] as string[] };
@@ -92,7 +98,7 @@ export function QueryLab() {
         setRun({
           ...base,
           cypher: Q1,
-          params: { frontier: "[{key, entity, t_ms, until}] — Q0 origins, then the previous hop's arrivals", cut: [], virtual_resets: [] },
+          params: { frontier: "[{key, entity, t_ms, until}] — Q0 origins, then previous hop arrivals", cut: [], virtual_resets: [] },
           ms: p.ms.q0 + p.ms.q1,
           statements: 1 + p.hops,
           columns: ["entity", "contaminated_at_ms", "witness_chain", "breach_source"],
@@ -153,9 +159,8 @@ export function QueryLab() {
   const mainQueries: QueryId[] = seed.contacts.length <= CANONICAL_Q4_MAX_CONTACTS ? ["q0", "q1", "q3", "q4", "q5"] : ["q0", "q1", "q3", "q5"];
 
   return (
-    <div className="space-y-2.5" data-testid="query-lab">
-      {/* Uniform horizontal query bar + inline Q2 WRRF preset strip */}
-      <div className="flex flex-col gap-1.5 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-2">
+    <div className="space-y-3" data-testid="query-lab">
+      <div className="flex flex-col gap-2 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-0)] p-2.5">
         <div className="flex flex-wrap items-center gap-1.5">
           {mainQueries.map((id) => (
             <Button
@@ -167,26 +172,26 @@ export function QueryLab() {
               title={QUERY_META[id].subtitle}
               data-testid={`run-${id}`}
             >
-              <span>{QUERY_META[id].title}</span>
+              <span className="font-mono text-[10px] text-[var(--fg-muted)]">{HUMAN_QUERY_LABELS[id].code}</span>
+              <span>{HUMAN_QUERY_LABELS[id].label}</span>
             </Button>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--border-subtle)] pt-1.5 text-[11px]">
-          <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
-            <Sparkles className="h-3 w-3 text-[var(--accent)]" />
-            Q2 Hybrid WRRF
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--border-subtle)] pt-2 text-[11px]">
+          <span className="inline-flex items-center gap-1 font-medium text-[var(--fg-secondary)]">
+            <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
+            Q2 Hybrid Search (WRRF):
           </span>
           {seed.preset_embeddings.map((p) => (
             <Button
               key={p.id}
               size="xs"
-              variant="ghost"
+              variant="default"
               active={run?.id === "q2" && run.title.includes(p.label)}
               onClick={() => exec("q2", p.id)}
               title={p.text}
               data-testid={`run-q2-${p.id}`}
-              className="border border-[var(--border-default)] bg-[var(--surface-2)]"
             >
               {p.label}
             </Button>
@@ -196,19 +201,20 @@ export function QueryLab() {
       </div>
 
       {!run && (
-        <p className="text-xs text-[var(--fg-muted)]">
-          Run any Cypher 25 query directly inside Relate WASM (:memory:) in this browser tab and inspect rows or swimlane highlights.
+        <p className="text-xs text-[var(--fg-secondary)]">
+          Execute any Cypher 25 query directly against Relate WASM (<code className="font-mono text-[var(--fg-primary)]">:memory:</code>) in this
+          browser tab. Click any returned row to focus its event on the timeline.
         </p>
       )}
 
       {run && (
-        <div className="space-y-2 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-2.5" data-testid="lab-result" key={`${run.title}-${run.ms}`}>
+        <div className="space-y-2.5 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-3" data-testid="lab-result" key={`${run.title}-${run.ms}`}>
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-xs font-semibold text-[var(--fg-primary)]">{run.title}</h3>
             {!run.error && (
-              <Badge tone="sterile" title="Wall-clock time of execute() in Relate WASM, measured in this browser" data-testid="latency-badge">
+              <Badge tone="sterile" title="Measured wall-clock time of execute() in Relate WASM" data-testid="latency-badge">
                 <Clock className="h-3 w-3" />
-                <span>
+                <span className="font-mono tabular">
                   {fmtMs(run.ms)} WASM{run.statements > 1 ? ` · ${run.statements} stmts` : ""}
                 </span>
               </Badge>
@@ -228,13 +234,13 @@ export function QueryLab() {
           </div>
 
           {run.error && (
-            <p role="alert" className="rounded-[4px] border border-red-500/40 bg-red-500/10 p-2 font-mono text-xs text-red-300">
+            <p role="alert" className="rounded-[6px] border border-red-200 bg-red-50 p-2 font-mono text-xs text-red-800">
               {run.error}
             </p>
           )}
 
           {showCypher && (
-            <p className="text-[11px] text-[var(--fg-muted)]" data-testid="cypher-source">
+            <p className="text-[11px] text-[var(--fg-secondary)]" data-testid="cypher-source">
               {run.id === "q1" || run.id === "q3"
                 ? `Web statement with the exact predicates of queries/${run.id === "q1" ? "q1_propagation" : "q3_protocol_breach"}.cypher (ADR-001 frontier batching; parity-tested in test/canonicalParity.test.ts).`
                 : `Executed verbatim from queries/${{ q0: "q0_breaches", q2: "q2_hybrid", q4: "q4_whatif", q5: "q5_signature" }[run.id as "q0" | "q2" | "q4" | "q5"]}.cypher.`}
@@ -244,19 +250,19 @@ export function QueryLab() {
           {showCypher && (
             <div className="grid gap-2 lg:grid-cols-[2fr_1fr]" data-testid="cypher-viewer">
               <CypherCode code={run.cypher} />
-              <pre className="max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-0)] p-2.5 font-mono text-[11px] text-amber-200/90">
+              <pre className="max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-[6px] border border-[var(--code-border)] bg-[var(--code-bg)] p-2.5 font-mono text-[11px] text-amber-300">
                 {paramsForDisplay(run.params)}
               </pre>
             </div>
           )}
 
           {run.rows.length > 0 && (
-            <div className="max-h-56 overflow-auto rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-0)]">
+            <div className="max-h-60 overflow-auto rounded-[6px] border border-[var(--border-subtle)] bg-[var(--surface-1)]">
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 border-b border-[var(--border-subtle)] bg-[var(--surface-2)] text-[10px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
+                <thead className="sticky top-0 border-b border-[var(--border-subtle)] bg-[var(--surface-2)] text-[11px] font-semibold text-[var(--fg-secondary)]">
                   <tr>
                     {run.columns.map((c) => (
-                      <th key={c} className="px-2.5 py-1.5 font-medium">
+                      <th key={c} className="px-2.5 py-1.5 font-mono text-[11px] font-medium">
                         {c}
                       </th>
                     ))}
@@ -266,9 +272,9 @@ export function QueryLab() {
                   {run.rows.map((r, i) => {
                     const ev = typeof r.event_id === "string" ? r.event_id : Array.isArray(r.witness_chain) ? String(r.witness_chain.at(-1)) : null;
                     return (
-                      <tr key={i} className="cursor-pointer transition-colors hover:bg-[var(--surface-2)]" onClick={() => ev && selectEvent(ev)}>
+                      <tr key={i} className="cursor-pointer transition-[background-color] hover:bg-[var(--surface-0)]" onClick={() => ev && selectEvent(ev)}>
                         {run.columns.map((c) => (
-                          <td key={c} className="px-2.5 py-1 font-mono text-[11px] text-[var(--fg-primary)] tabular">
+                          <td key={c} className="px-2.5 py-1.5 font-mono text-[11px] text-[var(--fg-primary)] tabular">
                             {/_ms$/.test(c) && typeof r[c] === "number" ? `${mmss(r[c] as number)}` : cell(c, r[c])}
                           </td>
                         ))}
