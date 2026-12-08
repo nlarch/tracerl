@@ -34,7 +34,7 @@ Video2Relate compiles raw dual-camera `.mp4` videos into portable, air-gapped **
 Hospital operating rooms are air-gapped and privacy-sensitive (HIPAA/GDPR): streaming live multi-camera OR video to a remote cloud graph server is unacceptable. Video2Relate uses a **hybrid dual-runtime architecture** tailored to Relate `v1.5.0` (verified empirically in [`RELATE_GROUND_TRUTH.md`](RELATE_GROUND_TRUTH.md)):
 
 1. **Persistent Single-File `.rl` Cartridges (`@relate/relate@1.5.0`):**
-   - Each surgery compiles into a self-contained `.rl` bundle (`cartridges/{038,007,008,038-4min}/scene.rl`), versioned alongside the code, opened natively in Node.js (`Database.open(path, { readOnly: true })`) and served over stdio MCP (`relate serve --database cartridges/<id>/scene.rl --mcp stdio --read-only --safe`).
+   - Each surgery compiles into a self-contained `.rl` bundle (`cartridges/{038,007,008,038-4min}/scene.rl`), versioned alongside the code, opened natively in Node.js (`Database.open(path, { readOnly: true })`) and served over stdio MCP (`relate serve --database cartridges/<id>/scene.rl --mcp stdio --read-only --query-timeout-secs 30`).
 2. **In-Browser `:memory:` WASM Hydration (`@relate/relate-wasm@1.5.0`):**
    - Because `@relate/relate-wasm@1.5.0` does not open `.rl` or Parquet files directly, the compiler deterministically exports a paired `scene.seed.json` (with IEEE-754 float16 base64 embeddings and pre-computed `preset_embeddings`) from the exact same ingestion schema. The static web app hydrates `new RelateDb()` in-memory with zero server, zero Web Worker OPFS lock, and zero API keys.
 
@@ -90,17 +90,17 @@ npx tsx packages/compiler/src/cli.ts build --from-cache cache/038 --id 038 --out
 ```
 
 ### In-Browser WASM Web App
-- **Public URL:** _Pending Vercel deployment (see [`SYNC_NOTES.md`](SYNC_NOTES.md))_
+- **Public URL:** [https://video2relate.vercel.app](https://video2relate.vercel.app) (zero API keys, instant in-browser `@relate/relate-wasm` hydration + animated 2D OR Spatial Twin)
 - **Run locally (0 API keys):**
   ```bash
   npm run dev --workspace=@v2r/web
   ```
-  Opens `cartridges/038` immediately in-browser via `@relate/relate-wasm` (`:memory:`), with Swimlane timeline, Query Lab, Causal Chain Replay (standalone + optional local `.mp4` drag-and-drop), What-If simulator, Multi-Surgery Diff, and Benchmark view.
+  Opens `cartridges/038` immediately in-browser via `@relate/relate-wasm` (`:memory:`), with Swimlane timeline, animated 2D OR Spatial Twin, Query Lab, Causal Chain Replay (standalone + optional local `.mp4` drag-and-drop), Counterfactual What-If & Timing Stress-Test simulator, Multi-Surgery Diff, and Benchmark view.
 
 ### Read-Only MCP Server
 Configured in [`.mcp.json`](.mcp.json) (`or-038`, `or-007`, `or-008`) — see [`docs/mcp.md`](docs/mcp.md) for copy-paste investigation prompts:
 ```bash
-relate serve --database cartridges/038/scene.rl --mcp stdio --read-only --safe --query-timeout-secs 30
+relate serve --database cartridges/038/scene.rl --mcp stdio --read-only --query-timeout-secs 30
 ```
 
 ---
@@ -118,29 +118,33 @@ All compiled Relate stores, compact WASM seeds, manifests, self-healing audit re
 | [`cache/{038,007,008,038-4min}/vlm/`](cache/038/vlm/) | Raw cached VLM JSON window responses enabling deterministic offline `build --from-cache` |
 | [`fixtures/toy-or/`](fixtures/toy-or/) | 16-event deterministic synthetic surgery fixture (`scene.rl`, `scene.seed.json`, `expected.json`) |
 | [`queries/`](queries/) | Shared parameterized Cypher 25 queries (`q0`–`q5`) and P5 anomaly audits (`queries/anomalies/`) |
-| [`registry/mmor-or.yaml`](registry/mmor-or.yaml) | Closed canonical entity & zone registry (`16` entities, `4` zones) |
-| [`bench/questions.yaml`](bench/questions.yaml) & [`bench/results/`](bench/results/summary.md) | 18 frozen graduated benchmark questions on `038` + raw outputs & summary table |
+| [`registry/mmor-or.yaml`](registry/mmor-or.yaml) | Closed canonical entity & zone registry (`17` entities incl. non-sterile `mako_console`, `4` zones) |
+| [`bench/questions.yaml`](bench/questions.yaml) & [`bench/results/`](bench/results/summary.md) | 12 clinically grounded causal benchmark questions on `038` + raw outputs & summary table |
 
-### Compiled Cartridge Metrics (Measured from `manifest.json` & `healing_report.json`)
+### Compiled Cartridge Metrics (Measured from `manifest.json`, `healing_report.json`, and `q5`)
+
+Clinical P3 resolution disambiguates the non-sterile Mako navigation console (`mako_console`) from the sterile draped robotic arm (`mako_robot`), separates routine circulating duties (back-of-gown ties, aseptic pack presentation, perimeter proximity, pre-drape setup, and post-operative undraping after `37:41`) from physical sterile breaches, and excludes passive `"remains draped"` observations from `reset_ms` — preserving all `:Event` nodes for full provenance and Q2 hybrid search.
 
 | Cartridge | Source Duration | Source `.mp4` | `.rl` Size | Compression | `seed.json` | Windows | Events | Contacts | P5 Fixes (`before -> after`) | Q0 Breaches | Protocol Breaches |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `038` (flagship) | 47m 13s | 264.7 MB | 11.47 MB | 23.08× | 827.5 KB | 63 | 519 | 411 | 25 (`25 -> 0`) | 33 | 357 |
-| `007` | 62m 29s | 334.6 MB | 10.04 MB | 33.33× | 721.3 KB | 83 | 454 | 373 | 4 (`4 -> 0`) | 41 | 155 |
-| `008` | 60m 49s | 329.2 MB | 10.35 MB | 31.82× | 742.7 KB | 81 | 468 | 397 | 0 (`0 -> 0`) | 27 | 242 |
-| `038-4min` | 4m 00s | 28.8 MB | 1.13 MB | 25.53× | 111.2 KB | 5 | 49 | 32 | 1 (`1 -> 0`) | 3 | 13 |
+| `038` (flagship) | 47m 13s | 264.7 MB | 11.49 MB | 23.04× | 827.1 KB | 63 | 520 | 392 | 25 (`25 -> 0`) | **2** *(02:05 reset-mitigated + 34:13 `BREACH_SUSPECT` contained)* | 0 |
+| `007` (nominal #1) | 62m 29s | 334.6 MB | 10.03 MB | 33.35× | 717.7 KB | 83 | 454 | 339 | 4 (`4 -> 0`) | **0** | 0 |
+| `008` (nominal #2) | 60m 49s | 329.2 MB | 10.34 MB | 31.84× | 741.3 KB | 81 | 468 | 382 | 0 (`0 -> 0`) | **0** | 0 |
+| `038-4min` (clip) | 4m 00s | 28.8 MB | 1.13 MB | 25.53× | 111.3 KB | 5 | 49 | 31 | 1 (`1 -> 0`) | **2** | 2 |
 
 ---
 
-## 5. Quantitative Benchmark (`038` — 47 min, 18 Questions)
+## 5. Quantitative Benchmark (`038` — 47 min, 12 Questions)
 
-Measured directly via `make bench` ([`bench/results/summary.md`](bench/results/summary.md)) across 18 frozen causal questions ([`bench/questions.yaml`](bench/questions.yaml)) covering primary breaches (Q0), 2–4 hop monotonic propagation & reset blocking (Q1), hybrid WRRF search (Q2), temporal negation (Q3), counterfactual What-If (Q4), and structural profile (Q5):
+Measured directly via `bench/` ([`bench/results/summary.md`](bench/results/summary.md)) across 12 clinically grounded questions ([`bench/questions.yaml`](bench/questions.yaml)) covering primary breaches (Q0), reset-blocked & contained vs. 4-hop counterfactual blast-radius propagation (Q1), hybrid WRRF retrieval (Q2), temporal negation (Q3), and counterfactual What-If (Q4). To prevent format bias, all runners are scored fairly using **Entity Set F1**, **±15 s temporal tolerance**, and **semantic negation credit** (prose negative answers receive full credit):
 
-| Runner | Questions | Exact Accuracy (%) | Hallucination Rate (%) | p50 Latency (ms) | p95 Latency (ms) | Total Tokens | USD Cost |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `video_llm` *(0.25 fps compact stream, `google/gemini-3.5-flash-lite`)* | 18 | 5.6 | 55.6 | 7336.65 | 24690.49 | 3321378 | $1.0099 |
-| `frame_rag` *(MiniLM retrieval + LLM synthesis)* | 18 | 11.1 | 22.2 | 648.17 | 1290.49 | 7849 | $0.0053 |
-| `relate_template` *(Cypher 25 on `cartridges/038/scene.rl`)* | 18 | **100.0** | **0.0** | **6.62** | **1149.36** | **0** | **$0.0000** |
+| Runner | Questions | Task Accuracy (±15s %) | Entity F1 (%) | Hallucination Rate (%) | p50 Latency (ms) | p95 Latency (ms) | Total Tokens | Query Cost (USD) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `video_llm` *(full 47-min video, `gemini-2.5-flash`)* | 12 | 16.7 | 31.8 | 50.0 | 7526.65 | 20064.61 | 2211768 | $0.6667 |
+| `frame_rag` *(MiniLM retrieval + `gemini-2.5-flash` synthesis)* | 12 | 41.7 | 41.7 | 41.7 | 726.11 | 1463.92 | 5783 | $0.0039 |
+| `relate_template` *(Cypher 25 on `cartridges/038/scene.rl`)* | 12 | **100.0** | **83.3** | **0.0** | **4.45** | **52.41** | **0** | **$0.0000** |
+
+> *Note on methodology:* `relate_template` queries the pre-compiled `.rl` cartridge (amortized one-time compilation cost over 63 windows; `$0.0000` and `4.45 ms` p50 per query afterward). Its `83.3%` Entity F1 reflects the two Q2 hybrid-search questions where `q2_hybrid.cypher` returns event IDs & timestamps without joining `INVOLVES` entity lists.
 
 ---
 
