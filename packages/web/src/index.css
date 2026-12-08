@@ -1,70 +1,77 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Neutral zinc surfaces (zero blue/indigo tint) */
+  --surface-0: #09090b;
+  --surface-1: #101013;
+  --surface-2: #18181c;
+  --surface-3: #222228;
+
+  /* Hairline borders */
+  --border-subtle: #202026;
+  --border-default: #2c2c34;
+  --border-strong: #3f3f4a;
+
+  /* Typography */
+  --fg-primary: #f4f4f5;
+  --fg-secondary: #a1a1aa;
+  --fg-muted: #71717a;
+
+  /* Single UI interaction accent */
+  --accent: #38bdf8;
+  --accent-muted: rgba(56, 189, 248, 0.14);
+
+  /* Clinical / graph semantic status tokens */
+  --status-breach: #ef4444;
+  --status-breach-muted: rgba(239, 68, 68, 0.12);
+  --status-propagation: #f59e0b;
+  --status-propagation-muted: rgba(245, 158, 11, 0.12);
+  --status-sterile: #10b981;
+  --status-sterile-muted: rgba(16, 185, 129, 0.12);
 }
 
 html,
 body,
 #root {
   height: 100%;
-  background-color: #080b10;
-  color: #e2e8f0;
+  background-color: var(--surface-0);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
 }
 
 .tabular {
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.animate-pop {
-  animation: pop-in 240ms ease-out both;
+/* Crisp 1px thin scrollbars inside IDE panes */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
+/* Single selected/active causal flow dash (never applied globally to hundreds of lines) */
 @keyframes dash {
   to {
     stroke-dashoffset: -16;
   }
 }
+
 .edge-flow {
   stroke-dasharray: 5 3;
-  animation: dash 0.8s linear infinite;
-}
-
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.75;
-  }
-  70% {
-    transform: scale(1.45);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.45);
-    opacity: 0;
-  }
-}
-.pulse-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pulse-ring 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  animation: dash 0.9s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-pop,
-  .edge-flow,
-  .pulse-ring {
+  .edge-flow {
     animation: none;
   }
 }

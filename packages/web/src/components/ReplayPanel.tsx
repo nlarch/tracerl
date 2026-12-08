@@ -1,14 +1,14 @@
+import { ChevronLeft, ChevronRight, Pause, Play, Upload } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { checkVideoDuration, checkVideoFile, clipFor, type VideoCheck } from "../lib/replay";
 import { mmss, plural } from "../lib/time";
 import { useApp } from "../store/appStore";
-import { STRESS_038_VIRTUAL_BREACH } from "./Headline";
 import { OrSpatialMap, type SpatialHop } from "./OrSpatialMap";
 import { CameraBadge } from "./ProvenancePanel";
+import { Badge } from "./ui/Badge";
+import { Button } from "./ui/Button";
 
 const STEP_MS = 1800;
-/** Autoplay the chain once per page load so a first-time visitor sees it move. */
-let autoplayed = false;
 
 interface LocalVideo {
   url: string;
@@ -17,12 +17,12 @@ interface LocalVideo {
 }
 
 /**
- * Causal Chain Replay paired with the animated 2D OR Spatial Twin.
+ * Causal Chain Replay paired with the 2D OR Spatial Twin.
  * Works 100% standalone with zero video required; optional local .mp4 drag-and-drop
  * stays client-side and auto-seeks to [t - 2 s, t + 2 s] in sync with the swimlane.
  */
 export function ReplayPanel() {
-  const { cartridge, analysis, scenario, scenarioAnalysis, setScenario, replayStep, setReplayStep, selectEvent, selectedEventId } = useApp();
+  const { cartridge, analysis, scenario, scenarioAnalysis, replayStep, setReplayStep, selectEvent, selectedEventId, tab } = useApp();
   const view = scenarioAnalysis ?? analysis;
   const [focus, setFocus] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -31,6 +31,7 @@ export function ReplayPanel() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const cardRefs = useRef<(HTMLLIElement | null)[]>([]);
   const stopAtRef = useRef<number | null>(null);
+  const interactedRef = useRef(false);
 
   const deepest = useMemo(
     () => (view ? [...view.contaminated].sort((a, b) => b.witness_chain.length - a.witness_chain.length || b.contaminated_at_ms - a.contaminated_at_ms)[0] : undefined),
@@ -70,11 +71,10 @@ export function ReplayPanel() {
   const step = Math.min(replayStep, Math.max(0, chain.length - 1));
   const current = chain[step];
 
-  // Sync swimlane cursor + video seek on step change.
+  // Sync swimlane cursor & video seek only after explicit user replay interaction.
   useEffect(() => {
-    if (!current) return;
-    const existsInSeed = cartridge?.seed.events.some((e) => e.id === current.id);
-    if (existsInSeed) selectEvent(current.id);
+    if (!current || !interactedRef.current) return;
+    selectEvent(current.id);
     cardRefs.current[step]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     const v = videoRef.current;
     if (v && video) {
@@ -83,32 +83,55 @@ export function ReplayPanel() {
       stopAtRef.current = clip.endS;
       void v.play().catch(() => undefined);
     }
-  }, [current, step, selectEvent, video, cartridge]);
+  }, [current, step, selectEvent, video]);
 
-  // Auto-advance.
+  // Auto-advance while playing.
   useEffect(() => {
     if (!playing) return;
     if (step >= chain.length - 1) {
       const t = window.setTimeout(() => setPlaying(false), STEP_MS);
       return () => window.clearTimeout(t);
     }
-    const t = window.setTimeout(() => setReplayStep(step + 1), video ? 4200 : STEP_MS);
+    const t = window.setTimeout(() => {
+      interactedRef.current = true;
+      setReplayStep(step + 1);
+    }, video ? 4200 : STEP_MS);
     return () => window.clearTimeout(t);
   }, [playing, step, chain.length, setReplayStep, video]);
+
+  // Keyboard step/play controls when Replay tab is active.
+  useEffect(() => {
+    if (tab !== "replay" || chain.length === 0) return;
+    const onKey = (e: KeyboardEvent): void => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === " ") {
+        e.preventDefault();
+        interactedRef.current = true;
+        if (!playing && step >= chain.length - 1) setReplayStep(0);
+        setPlaying((p) => !p);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        interactedRef.current = true;
+        setPlaying(false);
+        setReplayStep(Math.max(0, step - 1));
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        interactedRef.current = true;
+        setPlaying(false);
+        setReplayStep(Math.min(chain.length - 1, step + 1));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [tab, chain.length, playing, step, setReplayStep]);
 
   const videoUrl = video?.url ?? "";
   useEffect(() => {
     if (!videoUrl) return;
     return () => URL.revokeObjectURL(videoUrl);
   }, [videoUrl]);
-
-  useEffect(() => {
-    if (autoplayed || chain.length < 2) return;
-    autoplayed = true;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    setReplayStep(0);
-    setPlaying(true);
-  }, [chain.length, setReplayStep]);
 
   const onFile = useCallback(
     (file: File | undefined) => {
@@ -144,60 +167,74 @@ export function ReplayPanel() {
   };
 
   const label = (id: string): string => cartridge.seed.entities.find((e) => e.id === id)?.label ?? id;
-  const isStress038 = Boolean(scenario.virtual_breaches?.some((vb) => vb.event_id === STRESS_038_VIRTUAL_BREACH.event_id));
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]" data-testid="replay-panel">
+    <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]" data-testid="replay-panel">
       {/* Left column: Causal Chain Stepper */}
-      <div className="space-y-3">
+      <div className="flex flex-col gap-2">
         {chain.length === 0 ? (
-          <div className="space-y-3 rounded-lg border border-slate-800 bg-[#0b1018] p-4" data-testid="replay-empty">
-            <p className="text-sm text-slate-300">
-              No active contamination chain in this cartridge{scenarioAnalysis ? " under the current What-If scenario" : ""}.
+          <div className="space-y-1.5 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-3" data-testid="replay-empty">
+            <p className="text-xs font-medium text-[var(--fg-primary)]">
+              No active contamination chain{scenarioAnalysis ? " under the current What-If scenario" : ""}.
             </p>
-            <p className="text-xs text-slate-400">
+            <p className="text-[11px] text-[var(--fg-muted)]">
               Click any contact in the swimlane or entity on the 2D OR Spatial Twin to inspect its provenance.
             </p>
           </div>
         ) : (
           <>
-            <div className="flex flex-wrap items-center gap-2">
-              <button
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Button
+                size="xs"
+                variant="danger"
                 onClick={() => {
+                  interactedRef.current = true;
                   if (!playing && step >= chain.length - 1) setReplayStep(0);
                   setPlaying((p) => !p);
                 }}
-                className="rounded-md bg-red-600 px-3 py-1.5 text-xs font-semibold text-white shadow hover:bg-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-400"
                 data-testid="replay-play"
               >
-                {playing ? "❚❚ Pause" : step > 0 && step < chain.length - 1 ? "▶ Resume" : "▶ Replay chain"}
-              </button>
-              <button
-                className="rounded px-2 py-1 text-xs text-slate-300 ring-1 ring-slate-700 hover:bg-slate-800 disabled:opacity-40"
-                onClick={() => setReplayStep(Math.max(0, step - 1))}
+                {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+                <span>{playing ? "Pause" : step > 0 && step < chain.length - 1 ? "Resume" : "Replay chain"}</span>
+              </Button>
+              <Button
+                size="xs"
+                variant="default"
+                onClick={() => {
+                  interactedRef.current = true;
+                  setPlaying(false);
+                  setReplayStep(Math.max(0, step - 1));
+                }}
                 disabled={step === 0}
                 aria-label="Previous step"
               >
-                ◀
-              </button>
-              <button
-                className="rounded px-2 py-1 text-xs text-slate-300 ring-1 ring-slate-700 hover:bg-slate-800 disabled:opacity-40"
-                onClick={() => setReplayStep(Math.min(chain.length - 1, step + 1))}
+                <ChevronLeft className="h-3.5 w-3.5" />
+              </Button>
+              <Button
+                size="xs"
+                variant="default"
+                onClick={() => {
+                  interactedRef.current = true;
+                  setPlaying(false);
+                  setReplayStep(Math.min(chain.length - 1, step + 1));
+                }}
                 disabled={step >= chain.length - 1}
                 aria-label="Next step"
                 data-testid="replay-next"
               >
-                ▶
-              </button>
-              <span className="font-mono text-xs text-slate-400 tabular" data-testid="replay-progress">
+                <ChevronRight className="h-3.5 w-3.5" />
+              </Button>
+              <span className="px-1 font-mono text-[11px] text-[var(--fg-secondary)] tabular" data-testid="replay-progress">
                 {step + 1}/{chain.length}
               </span>
-              <label className="ml-auto flex items-center gap-2 text-xs text-slate-400">
-                Target
+
+              <label className="ml-auto flex items-center gap-1.5 text-[11px] text-[var(--fg-muted)]">
+                <span>Target</span>
                 <select
-                  className="rounded border border-slate-700 bg-[#0d121a] px-2 py-1 text-slate-100"
+                  className="h-6 rounded-[4px] border border-[var(--border-default)] bg-[var(--surface-2)] px-2 font-mono text-[11px] text-[var(--fg-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                   value={focusRow?.entity ?? ""}
                   onChange={(e) => {
+                    interactedRef.current = true;
                     setFocus(e.target.value);
                     setReplayStep(0);
                     setPlaying(false);
@@ -205,7 +242,7 @@ export function ReplayPanel() {
                   data-testid="replay-focus"
                 >
                   {view.contaminated.map((c) => (
-                    <option key={c.entity} value={c.entity}>
+                    <option key={c.entity} value={c.entity} className="bg-[var(--surface-1)]">
                       {label(c.entity)} ({plural(c.witness_chain.length - 1, "hop")})
                     </option>
                   ))}
@@ -213,22 +250,7 @@ export function ReplayPanel() {
               </label>
             </div>
 
-            {cartridge.id === "038" && chain.length === 1 && !isStress038 && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs text-amber-200">
-                <span>
-                  <b>Contained incident:</b> Mako resection ended at 30:55, so the 34:13 breach caused 0 downstream hops.
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setScenario({ cut: [], virtual_resets: [], virtual_breaches: [STRESS_038_VIRTUAL_BREACH] })}
-                  className="rounded border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 font-semibold text-amber-100 hover:bg-amber-500/25"
-                >
-                  Simulate at 22:40 →
-                </button>
-              </div>
-            )}
-
-            <ol className="relative max-h-[340px] space-y-2 overflow-y-auto border-l border-slate-800 pl-4 pr-1">
+            <ol className="relative max-h-[290px] space-y-1.5 overflow-y-auto border-l border-[var(--border-default)] pl-3.5 pr-1">
               {chain.map((c, i) => {
                 const state = i < step ? "past" : i === step ? "current" : "future";
                 return (
@@ -238,40 +260,37 @@ export function ReplayPanel() {
                       cardRefs.current[i] = el;
                     }}
                     onClick={() => {
+                      interactedRef.current = true;
                       setReplayStep(i);
                       setPlaying(false);
-                      if (cartridge.seed.events.some((e) => e.id === c.id)) selectEvent(c.id);
+                      selectEvent(c.id);
                     }}
-                    className={`relative cursor-pointer rounded-lg border p-2.5 transition-all duration-200 ${
+                    className={`relative cursor-pointer rounded-[4px] border px-2.5 py-2 transition-colors ${
                       state === "current"
-                        ? `animate-pop bg-[#111824] shadow-lg shadow-black/40 ${i === 0 ? "border-red-500/60" : "border-amber-500/60"}`
+                        ? i === 0
+                          ? "border-red-500/60 bg-[var(--surface-2)]"
+                          : "border-amber-500/60 bg-[var(--surface-2)]"
                         : state === "past"
-                          ? "border-slate-800 bg-[#0b0f17] opacity-80"
-                          : "border-slate-800/60 bg-[#090c12] opacity-45"
+                          ? "border-[var(--border-subtle)] bg-[var(--surface-1)] opacity-80 hover:opacity-100"
+                          : "border-[var(--border-subtle)] bg-[var(--surface-0)] opacity-55 hover:opacity-85"
                     }`}
                     data-testid="replay-card"
                     data-state={state}
                   >
                     <span
-                      className={`absolute top-3.5 -left-[21px] h-2.5 w-2.5 rounded-full ring-4 ring-[#080b10] ${
-                        i === 0 ? "bg-red-500" : state === "future" ? "bg-slate-700" : "bg-amber-400"
+                      className={`absolute top-3 -left-[18px] h-2 w-2 rounded-full ring-2 ring-[var(--surface-0)] ${
+                        i === 0 ? "bg-red-500" : state === "future" ? "bg-[var(--border-strong)]" : "bg-amber-400"
                       }`}
                     />
-                    <div className="mb-1 flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-sm font-semibold tabular">{mmss(c.t_ms)}</span>
+                    <div className="mb-0.5 flex flex-wrap items-center gap-1.5">
+                      <span className="font-mono text-xs font-semibold text-[var(--fg-primary)] tabular">{mmss(c.t_ms)}</span>
                       <CameraBadge camera={c.camera} />
-                      <span
-                        className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
-                          i === 0 ? "bg-red-500/20 text-red-300" : "bg-amber-500/20 text-amber-200"
-                        }`}
-                      >
-                        {i === 0 ? "BREACH" : `HOP ${c.hop}`}
-                      </span>
-                      <span className="text-xs text-slate-400">
-                        {c.from} → <b className="text-slate-200">{c.to}</b>
+                      <Badge tone={i === 0 ? "breach" : "propagation"}>{i === 0 ? "BREACH" : `HOP ${c.hop}`}</Badge>
+                      <span className="text-[11px] text-[var(--fg-muted)]">
+                        {c.from} → <span className="font-medium text-[var(--fg-primary)]">{c.to}</span>
                       </span>
                     </div>
-                    <p className="text-xs leading-relaxed text-slate-300">{c.description}</p>
+                    <p className="text-[11px] leading-snug text-[var(--fg-secondary)]">{c.description}</p>
                   </li>
                 );
               })}
@@ -280,13 +299,13 @@ export function ReplayPanel() {
         )}
       </div>
 
-      {/* Right column: Animated 2D OR Spatial Twin + Compact Optional Local .mp4 Sync */}
-      <div className="space-y-2.5">
+      {/* Right column: 2D OR Spatial Twin + Compact Local .mp4 Sync */}
+      <div className="space-y-2">
         {video?.url ? (
           <video
             ref={videoRef}
             src={video.url}
-            className="w-full rounded-lg border border-slate-800 bg-black"
+            className="w-full rounded-[4px] border border-[var(--border-subtle)] bg-black"
             muted
             playsInline
             controls
@@ -326,10 +345,9 @@ export function ReplayPanel() {
           onSelectEntity={handleSelectEntity}
         />
 
-        {/* Compact, unobtrusive local .mp4 drop bar (never uploaded) */}
         <div
-          className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs transition ${
-            dragOver ? "border-teal-400 bg-teal-500/10" : "border-slate-800 bg-[#0b0f17]"
+          className={`flex flex-wrap items-center justify-between gap-2 rounded-[4px] border px-2.5 py-1.5 text-[11px] transition-colors ${
+            dragOver ? "border-emerald-400 bg-emerald-500/10" : "border-[var(--border-subtle)] bg-[var(--surface-1)]"
           }`}
           onDragOver={(e) => {
             e.preventDefault();
@@ -343,27 +361,26 @@ export function ReplayPanel() {
           }}
           data-testid="video-drop"
         >
-          <span className="text-slate-400">
+          <span className="text-[var(--fg-muted)]">
             {video?.url ? (
               <>
-                Synced local file: <code className="text-slate-200">{video.name}</code>
+                Synced local file: <code className="font-mono text-[var(--fg-primary)]">{video.name}</code>
               </>
             ) : (
-              <>Optional: drop local MM-OR <code className="text-slate-300">.mp4</code> to sync clips (never uploaded)</>
+              <>
+                Optional: drop local MM-OR <code className="font-mono text-[var(--fg-secondary)]">.mp4</code> to sync video clips (client-side only)
+              </>
             )}
           </span>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             {video?.url && (
-              <button
-                type="button"
-                onClick={() => setVideo(null)}
-                className="rounded px-2 py-0.5 text-[11px] text-slate-400 ring-1 ring-slate-700 hover:text-slate-200"
-              >
+              <Button size="xs" variant="ghost" onClick={() => setVideo(null)} className="border border-[var(--border-subtle)]">
                 Unload
-              </button>
+              </Button>
             )}
-            <label className="cursor-pointer rounded border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:bg-slate-700">
-              {video?.url ? "Replace .mp4" : "Choose .mp4"}
+            <label className="inline-flex h-6 cursor-pointer items-center gap-1 rounded-[4px] border border-[var(--border-default)] bg-[var(--surface-2)] px-2 text-[11px] font-medium text-[var(--fg-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-3)]">
+              <Upload className="h-3 w-3" />
+              <span>{video?.url ? "Replace .mp4" : "Choose .mp4"}</span>
               <input
                 type="file"
                 accept="video/mp4,video/*"
@@ -376,7 +393,7 @@ export function ReplayPanel() {
           {video?.checks && video.checks.length > 0 && (
             <ul className="w-full space-y-0.5 text-left text-[11px]" data-testid="video-checks">
               {video.checks.map((c, i) => (
-                <li key={i} className={c.level === "error" ? "text-red-400" : c.level === "warn" ? "text-amber-300" : "text-teal-300"}>
+                <li key={i} className={c.level === "error" ? "text-red-400" : c.level === "warn" ? "text-amber-300" : "text-emerald-300"}>
                   {c.message}
                 </li>
               ))}

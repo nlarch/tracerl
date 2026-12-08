@@ -1,3 +1,4 @@
+import { Clock, Code2, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { RelateQueryError } from "../db/engine";
 import { propagate } from "../domain/propagate";
@@ -5,6 +6,9 @@ import { decodeVector } from "../domain/vectors";
 import { fmtMs, mmss, plural } from "../lib/time";
 import { CRITICAL_TARGETS, Q0, Q1, Q2, Q2_LIMIT, Q3, Q4, Q5, QUERY_META, type QueryId } from "../queries/cypher";
 import { useApp } from "../store/appStore";
+import { Badge } from "./ui/Badge";
+import { Button } from "./ui/Button";
+import { CypherCode } from "./ui/CypherCode";
 
 interface LabRun {
   id: QueryId;
@@ -58,7 +62,6 @@ function cell(col: string, v: unknown): string {
   return typeof v === "object" ? JSON.stringify(v) : String(v);
 }
 
-/** First breach origin event id (Q0), used as the default cut of the canonical Q4 demo run. */
 function p0First(engine: { run: (q: string, p?: Record<string, unknown> | null) => { rows: Record<string, unknown>[] } }): string | null {
   const r = engine.run(Q0, { cut: [] });
   const id = r.rows[0]?.event_id;
@@ -102,13 +105,22 @@ export function QueryLab() {
         if (!preset) throw new Error("This cartridge ships no preset embeddings.");
         const params = { qvec: decodeVector(preset.vector, seed.embedding.encoding), qtext: preset.text, limit: Q2_LIMIT };
         const r = engine.run(Q2, params);
-        // Causal expansion: entities involved in each hit (from the seed's INVOLVES edges).
         const byId = new Map(seed.events.map((e) => [e.id, e]));
         const rows = r.rows.map((row) => {
           const ev = byId.get(String(row.event_id));
           return { ...row, entities: ev ? [ev.actor, ...ev.targets].filter((x): x is string => !!x) : [] };
         });
-        setRun({ ...base, title: `${base.title} — “${preset.label}”`, cypher: Q2, params, ms: r.wallMs, statements: 1, columns: [...r.columns, "entities"], rows, error: null });
+        setRun({
+          ...base,
+          title: `${base.title} — “${preset.label}”`,
+          cypher: Q2,
+          params,
+          ms: r.wallMs,
+          statements: 1,
+          columns: [...r.columns, "entities"],
+          rows,
+          error: null,
+        });
         setHighlight(r.rows.map((x) => String(x.event_id)));
         const top = r.rows[0]?.event_id;
         if (typeof top === "string") selectEvent(top);
@@ -123,7 +135,6 @@ export function QueryLab() {
         setRun({ ...base, cypher: Q3, params, ms: p.ms.q0 + p.ms.q1 + r.wallMs, statements: 2 + p.hops, columns: r.columns, rows: r.rows, error: null });
         setHighlight(r.rows.map((x) => String(x.event_id)));
       } else if (id === "q4") {
-        // Canonical queries/q4_whatif.cypher, verbatim: cut the first breach, zero mutation.
         const first = p0First(engine);
         const params = { cut: first ? [first] : [], virtual_resets: [] as { entity: string; t_ms: number }[], critical_targets: [...CRITICAL_TARGETS] };
         const r = engine.run(Q4, params);
@@ -139,115 +150,125 @@ export function QueryLab() {
     }
   };
 
-  const btn =
-    "group flex flex-col items-start rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-left transition hover:border-slate-500 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400";
-  const active = (id: QueryId): string => (run?.id === id ? " border-sky-500/70 bg-sky-500/10" : "");
+  const mainQueries: QueryId[] = seed.contacts.length <= CANONICAL_Q4_MAX_CONTACTS ? ["q0", "q1", "q3", "q4", "q5"] : ["q0", "q1", "q3", "q5"];
 
   return (
-    <div className="space-y-3" data-testid="query-lab">
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-        {(["q0", "q1"] as const).map((id) => (
-          <button key={id} className={btn + active(id)} onClick={() => exec(id)} data-testid={`run-${id}`}>
-            <span className="text-sm font-semibold text-slate-100">{QUERY_META[id].title}</span>
-            <span className="text-[11px] text-slate-400">{QUERY_META[id].subtitle}</span>
-          </button>
-        ))}
-        <div className={`${btn} cursor-default${active("q2")}`}>
-          <span className="text-sm font-semibold text-slate-100">{QUERY_META.q2.title}</span>
-          <span className="mb-1 text-[11px] text-slate-400">Preset embeddings · 0 model download</span>
-          <div className="flex flex-wrap gap-1">
-            {seed.preset_embeddings.map((p) => (
-              <button
-                key={p.id}
-                onClick={() => exec("q2", p.id)}
-                className="rounded-full bg-slate-800 px-2 py-0.5 text-[11px] text-sky-200 ring-1 ring-slate-600 hover:bg-sky-900/50 focus-visible:outline focus-visible:outline-sky-400"
-                title={p.text}
-                data-testid={`run-q2-${p.id}`}
-              >
-                {p.label}
-              </button>
-            ))}
-            {seed.preset_embeddings.length === 0 && <span className="text-[11px] text-slate-500">no presets in this cartridge</span>}
-          </div>
+    <div className="space-y-2.5" data-testid="query-lab">
+      {/* Uniform horizontal query bar + inline Q2 WRRF preset strip */}
+      <div className="flex flex-col gap-1.5 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {mainQueries.map((id) => (
+            <Button
+              key={id}
+              size="sm"
+              variant="default"
+              active={run?.id === id}
+              onClick={() => exec(id)}
+              title={QUERY_META[id].subtitle}
+              data-testid={`run-${id}`}
+            >
+              <span>{QUERY_META[id].title}</span>
+            </Button>
+          ))}
         </div>
-        <button className={btn + active("q3")} onClick={() => exec("q3")} data-testid="run-q3">
-          <span className="text-sm font-semibold text-slate-100">{QUERY_META.q3.title}</span>
-          <span className="text-[11px] text-slate-400">{QUERY_META.q3.subtitle}</span>
-        </button>
-        {seed.contacts.length <= CANONICAL_Q4_MAX_CONTACTS && (
-          <button className={btn + active("q4")} onClick={() => exec("q4")} data-testid="run-q4">
-            <span className="text-sm font-semibold text-slate-100">{QUERY_META.q4.title}</span>
-            <span className="text-[11px] text-slate-400">queries/q4_whatif.cypher verbatim · cut breach #1</span>
-          </button>
-        )}
-        <button className={btn + active("q5")} onClick={() => exec("q5")} data-testid="run-q5">
-          <span className="text-sm font-semibold text-slate-100">{QUERY_META.q5.title}</span>
-          <span className="text-[11px] text-slate-400">queries/q5_signature.cypher verbatim</span>
-        </button>
+
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--border-subtle)] pt-1.5 text-[11px]">
+          <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
+            <Sparkles className="h-3 w-3 text-[var(--accent)]" />
+            Q2 Hybrid WRRF
+          </span>
+          {seed.preset_embeddings.map((p) => (
+            <Button
+              key={p.id}
+              size="xs"
+              variant="ghost"
+              active={run?.id === "q2" && run.title.includes(p.label)}
+              onClick={() => exec("q2", p.id)}
+              title={p.text}
+              data-testid={`run-q2-${p.id}`}
+              className="border border-[var(--border-default)] bg-[var(--surface-2)]"
+            >
+              {p.label}
+            </Button>
+          ))}
+          {seed.preset_embeddings.length === 0 && <span className="text-[var(--fg-muted)]">No preset embeddings in this cartridge</span>}
+        </div>
       </div>
 
-      {!run && <p className="text-sm text-slate-400">Pick a query: it runs as real Cypher 25 inside Relate WASM, in this tab, and lights up the swimlane.</p>}
+      {!run && (
+        <p className="text-xs text-[var(--fg-muted)]">
+          Run any Cypher 25 query directly inside Relate WASM (:memory:) in this browser tab and inspect rows or swimlane highlights.
+        </p>
+      )}
 
       {run && (
-        <div className="animate-pop space-y-2 rounded-lg border border-slate-800 bg-slate-950/60 p-3" data-testid="lab-result" key={`${run.title}-${run.ms}`}>
+        <div className="space-y-2 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-2.5" data-testid="lab-result" key={`${run.title}-${run.ms}`}>
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-sm font-semibold">{run.title}</h3>
+            <h3 className="text-xs font-semibold text-[var(--fg-primary)]">{run.title}</h3>
             {!run.error && (
-              <span
-                className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-300 ring-1 ring-emerald-500/40"
-                title="Wall-clock time of execute() in Relate WASM, measured in this browser"
-                data-testid="latency-badge"
-              >
-                ⚡ {fmtMs(run.ms)} WASM{run.statements > 1 ? ` · ${run.statements} statements` : ""}
-              </span>
+              <Badge tone="sterile" title="Wall-clock time of execute() in Relate WASM, measured in this browser" data-testid="latency-badge">
+                <Clock className="h-3 w-3" />
+                <span>
+                  {fmtMs(run.ms)} WASM{run.statements > 1 ? ` · ${run.statements} stmts` : ""}
+                </span>
+              </Badge>
             )}
-            <span className="text-[11px] text-slate-400">{plural(run.rows.length, "row")}</span>
-            <button
-              className="ml-auto rounded px-2 py-0.5 text-[11px] text-slate-300 ring-1 ring-slate-700 hover:bg-slate-800"
+            <span className="font-mono text-[11px] text-[var(--fg-muted)] tabular">{plural(run.rows.length, "row")}</span>
+            <Button
+              size="xs"
+              variant="default"
+              className="ml-auto"
               onClick={() => setShowCypher((v) => !v)}
               aria-expanded={showCypher}
               data-testid="toggle-cypher"
             >
-              {showCypher ? "Hide" : "Show"} Cypher 25
-            </button>
+              <Code2 className="h-3 w-3" />
+              <span>{showCypher ? "Hide Cypher 25" : "Show Cypher 25"}</span>
+            </Button>
           </div>
+
           {run.error && (
-            <p role="alert" className="rounded bg-red-950/60 p-2 font-mono text-xs text-red-300">
+            <p role="alert" className="rounded-[4px] border border-red-500/40 bg-red-500/10 p-2 font-mono text-xs text-red-300">
               {run.error}
             </p>
           )}
+
           {showCypher && (
-            <p className="text-[11px] text-slate-400" data-testid="cypher-source">
+            <p className="text-[11px] text-[var(--fg-muted)]" data-testid="cypher-source">
               {run.id === "q1" || run.id === "q3"
                 ? `Web statement with the exact predicates of queries/${run.id === "q1" ? "q1_propagation" : "q3_protocol_breach"}.cypher (ADR-001 frontier batching; parity-tested in test/canonicalParity.test.ts).`
                 : `Executed verbatim from queries/${{ q0: "q0_breaches", q2: "q2_hybrid", q4: "q4_whatif", q5: "q5_signature" }[run.id as "q0" | "q2" | "q4" | "q5"]}.cypher.`}
             </p>
           )}
+
           {showCypher && (
             <div className="grid gap-2 lg:grid-cols-[2fr_1fr]" data-testid="cypher-viewer">
-              <pre className="max-h-72 overflow-auto rounded bg-slate-900 p-2 font-mono text-[11px] leading-relaxed text-sky-100">{run.cypher}</pre>
-              <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-words rounded bg-slate-900 p-2 font-mono text-[11px] text-amber-100">{paramsForDisplay(run.params)}</pre>
+              <CypherCode code={run.cypher} />
+              <pre className="max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-0)] p-2.5 font-mono text-[11px] text-amber-200/90">
+                {paramsForDisplay(run.params)}
+              </pre>
             </div>
           )}
+
           {run.rows.length > 0 && (
-            <div className="max-h-64 overflow-auto rounded border border-slate-800">
+            <div className="max-h-56 overflow-auto rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-0)]">
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 bg-slate-900 text-slate-400">
+                <thead className="sticky top-0 border-b border-[var(--border-subtle)] bg-[var(--surface-2)] text-[10px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
                   <tr>
                     {run.columns.map((c) => (
-                      <th key={c} className="px-2 py-1 font-medium">
+                      <th key={c} className="px-2.5 py-1.5 font-medium">
                         {c}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800">
+                <tbody className="divide-y divide-[var(--border-subtle)]">
                   {run.rows.map((r, i) => {
                     const ev = typeof r.event_id === "string" ? r.event_id : Array.isArray(r.witness_chain) ? String(r.witness_chain.at(-1)) : null;
                     return (
-                      <tr key={i} className="cursor-pointer hover:bg-slate-800/60" onClick={() => ev && selectEvent(ev)}>
+                      <tr key={i} className="cursor-pointer transition-colors hover:bg-[var(--surface-2)]" onClick={() => ev && selectEvent(ev)}>
                         {run.columns.map((c) => (
-                          <td key={c} className="px-2 py-1 font-mono text-slate-200">
+                          <td key={c} className="px-2.5 py-1 font-mono text-[11px] text-[var(--fg-primary)] tabular">
                             {/_ms$/.test(c) && typeof r[c] === "number" ? `${mmss(r[c] as number)}` : cell(c, r[c])}
                           </td>
                         ))}
@@ -258,7 +279,8 @@ export function QueryLab() {
               </table>
             </div>
           )}
-          {!run.error && run.rows.length === 0 && <p className="text-xs text-slate-400">No rows: nothing matches in this cartridge.</p>}
+
+          {!run.error && run.rows.length === 0 && <p className="text-xs text-[var(--fg-muted)]">No rows matched in this cartridge.</p>}
         </div>
       )}
     </div>

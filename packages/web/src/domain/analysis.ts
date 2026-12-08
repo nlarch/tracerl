@@ -72,13 +72,13 @@ export function diffScenario(baseline: Analysis, scenario: Analysis): WhatIfDiff
 export type EdgeState = "sterile" | "nonsterile" | "breach" | "propagation" | "protocol" | "saved" | "cut";
 
 export const EDGE_STYLE: Record<EdgeState, { color: string; label: string }> = {
-  sterile: { color: "#14b8a6", label: "Sterile" },
-  nonsterile: { color: "#475569", label: "Non-sterile" },
+  sterile: { color: "#10b981", label: "Sterile" },
+  nonsterile: { color: "#52525b", label: "Non-sterile" },
   breach: { color: "#ef4444", label: "Breach" },
   propagation: { color: "#f59e0b", label: "Propagation" },
   protocol: { color: "#dc2626", label: "Critical (Q3)" },
-  saved: { color: "#2dd4bf", label: "Saved (What-If)" },
-  cut: { color: "#64748b", label: "Cut" },
+  saved: { color: "#10b981", label: "Saved (What-If)" },
+  cut: { color: "#71717a", label: "Cut" },
 };
 
 export function chainEventIds(a: Analysis): Set<string> {

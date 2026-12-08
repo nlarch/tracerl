@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { runCausal, type Analysis } from "../domain/analysis";
 import type { Scenario } from "../domain/oracle";
-import type { CartridgeIndex } from "../domain/schema";
+import type { CartridgeIndex, SeedPayload } from "../domain/schema";
 import { loadCartridge, loadIndex, type LoadedCartridge } from "../db/wasmClient";
 
 export type Tab = "lab" | "replay" | "whatif" | "diff" | "bench";
@@ -17,9 +17,26 @@ export const DENSE_CONTACTS = 150;
 /** Above this duration the swimlane opens zoomed on the primary chain. */
 const LONG_VIDEO_MS = 10 * 60_000;
 
+/** Anchor breach matching focusWindow: deepest multi-hop chain origin, or latest confirmed breach. */
+function anchorBreachId(analysis: Analysis, seed: SeedPayload): string | null {
+  const deepest = [...analysis.contaminated].sort(
+    (a, b) => b.witness_chain.length - a.witness_chain.length || b.contaminated_at_ms - a.contaminated_at_ms,
+  )[0];
+  return (
+    (deepest && deepest.witness_chain.length > 1
+      ? deepest.witness_chain[0]
+      : analysis.breaches.at(-1)?.event_id) ??
+    analysis.breaches[0]?.event_id ??
+    seed.events[0]?.id ??
+    null
+  );
+}
+
 /** Window around the primary causal chain (or latest confirmed breach if contained), padded, at least 3 min. */
 export function focusWindow(analysis: Analysis, durationMs: number): TimeWindow {
-  const deepest = [...analysis.contaminated].sort((a, b) => b.witness_chain.length - a.witness_chain.length || b.contaminated_at_ms - a.contaminated_at_ms)[0];
+  const deepest = [...analysis.contaminated].sort(
+    (a, b) => b.witness_chain.length - a.witness_chain.length || b.contaminated_at_ms - a.contaminated_at_ms,
+  )[0];
   const anchorBreach =
     (deepest && deepest.witness_chain.length > 1
       ? analysis.breaches.find((b) => b.event_id === deepest.witness_chain[0])
@@ -142,12 +159,6 @@ export const useApp = create<AppState>((set, get) => ({
       const ta = performance.now();
       const analysis = runCausal(c.engine, c.seed, EMPTY);
       const firstAnalysisMs = performance.now() - ta;
-      const deepest = [...analysis.contaminated].sort((a, b) => b.witness_chain.length - a.witness_chain.length)[0];
-      const firstChainEvent =
-        (deepest && deepest.witness_chain.length > 1 ? deepest.witness_chain[0] : analysis.breaches.at(-1)?.event_id) ??
-        analysis.breaches[0]?.event_id ??
-        c.seed.events[0]?.id ??
-        null;
       set({
         cartridge: c,
         analysis,
@@ -160,12 +171,15 @@ export const useApp = create<AppState>((set, get) => ({
           totalMs: get().boot ? performance.now() - t0 : performance.now(),
           cached: wasCached,
         },
-        selectedEventId: firstChainEvent,
+        selectedEventId: anchorBreachId(analysis, c.seed),
         highlight: new Set(),
         scenario: EMPTY,
         scenarioAnalysis: null,
         replayStep: 0,
-        viewWindow: c.seed.cartridge.duration_ms > LONG_VIDEO_MS ? focusWindow(analysis, c.seed.cartridge.duration_ms) : { from: 0, to: c.seed.cartridge.duration_ms },
+        viewWindow:
+          c.seed.cartridge.duration_ms > LONG_VIDEO_MS
+            ? focusWindow(analysis, c.seed.cartridge.duration_ms)
+            : { from: 0, to: c.seed.cartridge.duration_ms },
         laneFilter: c.seed.contacts.length > DENSE_CONTACTS && analysis.breaches.length > 0 ? "chain" : "all",
       });
       const url = new URL(window.location.href);
@@ -182,27 +196,45 @@ export const useApp = create<AppState>((set, get) => ({
     // Keep the selection on screen: re-center the swimlane window when it falls outside.
     const c = get().cartridge;
     const ev = c?.seed.events.find((e) => e.id === selectedEventId);
+    const vb = get().scenario.virtual_breaches?.find((v) => v.event_id === selectedEventId);
+    const tMs = ev?.t_ms ?? vb?.t_ms;
     const w = get().viewWindow;
-    if (c && ev && (ev.t_ms < w.from || ev.t_ms > w.to)) {
+    if (c && tMs !== undefined && (tMs < w.from || tMs > w.to)) {
       const span = w.to - w.from;
-      set({ selectedEventId, viewWindow: clampWindow({ from: ev.t_ms - span / 2, to: ev.t_ms + span / 2 }, c.seed.cartridge.duration_ms) });
-    } else set({ selectedEventId });
+      set({
+        selectedEventId,
+        viewWindow: clampWindow({ from: tMs - span / 2, to: tMs + span / 2 }, c.seed.cartridge.duration_ms),
+      });
+    } else {
+      set({ selectedEventId });
+    }
   },
   setHighlight: (ids) => set({ highlight: new Set(ids) }),
   setScenario: (scenario) => {
     const c = get().cartridge;
+    const base = get().analysis;
     if (!c) return;
+    const prevHadVirtual = (get().scenario.virtual_breaches?.length ?? 0) > 0;
     const hasVirtualBreaches = (scenario.virtual_breaches?.length ?? 0) > 0;
     const empty = scenario.cut.length === 0 && scenario.virtual_resets.length === 0 && !hasVirtualBreaches;
     const nextAnalysis = empty ? null : runCausal(c.engine, c.seed, scenario);
-    const nextWindow =
-      nextAnalysis && hasVirtualBreaches
-        ? focusWindow(nextAnalysis, c.seed.cartridge.duration_ms)
-        : get().viewWindow;
+    let nextWindow = get().viewWindow;
+    let nextSelected = get().selectedEventId;
+    if (nextAnalysis && hasVirtualBreaches) {
+      nextWindow = focusWindow(nextAnalysis, c.seed.cartridge.duration_ms);
+      nextSelected = scenario.virtual_breaches?.[0]?.event_id ?? nextSelected;
+    } else if (!nextAnalysis && prevHadVirtual && base) {
+      nextWindow =
+        c.seed.cartridge.duration_ms > LONG_VIDEO_MS
+          ? focusWindow(base, c.seed.cartridge.duration_ms)
+          : { from: 0, to: c.seed.cartridge.duration_ms };
+      nextSelected = anchorBreachId(base, c.seed);
+    }
     set({
       scenario,
       scenarioAnalysis: nextAnalysis,
       viewWindow: nextWindow,
+      selectedEventId: nextSelected,
       replayStep: 0,
     });
   },

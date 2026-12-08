@@ -19,9 +19,16 @@
     "mcp:prompts": "tsx scripts/mcpPrompts.ts"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@relate/relate-wasm": "1.5.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.89.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-resizable-panels": "^4.27.2",
+    "tailwind-merge": "^3.7.3",
     "zod": "4.6.7",
     "zustand": "5.1.0"
   },

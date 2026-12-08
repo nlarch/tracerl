@@ -3,6 +3,7 @@ import { signatureOf, type Signature } from "../domain/signature";
 import type { Manifest } from "../domain/schema";
 import { fmtBytes, fmtMs, mmss } from "../lib/time";
 import { useApp } from "../store/appStore";
+import { Button } from "./ui/Button";
 
 type Metric = { key: keyof Signature; label: string; fmt?: (v: number | null) => string; higherIsWorse?: boolean };
 
@@ -34,7 +35,6 @@ const ARTIFACTS: { label: string; get: (m: Manifest) => string }[] = [
 export function DiffView() {
   const { index, ensureLoaded, cartridge } = useApp();
   const available = index?.cartridges.filter((c) => c.path) ?? [];
-  // Real surgeries first (038 / 007 / 008), synthetic fixtures only as a fallback.
   const [picked, setPicked] = useState<string[]>(() =>
     [...available.filter((c) => !c.synthetic), ...available.filter((c) => c.synthetic && c.id !== "sim-1h")].slice(0, 3).map((c) => c.id),
   );
@@ -68,51 +68,65 @@ export function DiffView() {
 
   const pending = index?.cartridges.filter((c) => !c.path) ?? [];
   return (
-    <div className="space-y-3" data-testid="diff-view">
-      <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-slate-400">Compare:</span>
+    <div className="space-y-2.5" data-testid="diff-view">
+      <div className="flex flex-wrap items-center gap-1.5 text-xs">
+        <span className="text-[11px] text-[var(--fg-muted)]">Compare:</span>
         {available.map((c) => {
           const on = picked.includes(c.id);
           return (
-            <button
+            <Button
               key={c.id}
+              size="xs"
+              variant="default"
+              active={on}
               onClick={() => setPicked(on ? picked.filter((x) => x !== c.id) : [...picked, c.id])}
-              className={`rounded-full px-2 py-0.5 ring-1 ${on ? "bg-sky-500/20 text-sky-200 ring-sky-500/50" : "text-slate-400 ring-slate-700 hover:text-slate-200"}`}
               aria-pressed={on}
+              className="font-mono"
             >
               {c.id}
-            </button>
+            </Button>
           );
         })}
-        {pending.length > 0 && (
-          <span className="text-slate-500">· pending backend cartridges: {pending.map((c) => c.id).join(", ")}</span>
-        )}
+        {pending.length > 0 && <span className="text-[11px] text-[var(--fg-muted)]">· pending: {pending.map((c) => c.id).join(", ")}</span>}
       </div>
-      {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
-      {picked.length < 2 && <p className="text-sm text-slate-400">Pick at least two cartridges.</p>}
+
+      {error && (
+        <p role="alert" className="text-xs text-red-300">
+          {error}
+        </p>
+      )}
+      {picked.length < 2 && <p className="text-xs text-[var(--fg-muted)]">Pick at least two cartridges to compare.</p>}
       {picked.length >= 1 && (
-        <div className="overflow-auto rounded border border-slate-800">
-          <table className="w-full text-left text-sm" data-testid="diff-table">
-            <thead className="bg-slate-900 text-xs text-slate-400">
+        <div className="overflow-auto rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-1)]">
+          <table className="w-full text-left text-xs" data-testid="diff-table">
+            <thead className="border-b border-[var(--border-subtle)] bg-[var(--surface-2)] text-[10px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
               <tr>
-                <th className="px-3 py-2 font-medium">Q5 signature</th>
+                <th className="px-3 py-1.5 font-medium">Q5 signature</th>
                 {picked.map((id) => (
-                  <th key={id} className={`px-3 py-2 font-mono font-medium ${id === cartridge?.id ? "text-slate-100" : ""}`}>
+                  <th
+                    key={id}
+                    className={`px-3 py-1.5 text-right font-mono font-medium ${id === cartridge?.id ? "text-[var(--fg-primary)]" : ""}`}
+                  >
                     {id}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-[var(--border-subtle)]">
               {METRICS.map((m) => {
                 const vals = picked.map((id) => sigs[id]?.[m.key] ?? null);
                 const nums = vals.filter((v): v is number => typeof v === "number");
                 const worst = m.higherIsWorse && nums.length > 1 && new Set(nums).size > 1 ? Math.max(...nums) : null;
                 return (
-                  <tr key={m.key}>
-                    <td className="px-3 py-1.5 text-slate-300">{m.label}</td>
+                  <tr key={m.key} className="hover:bg-[var(--surface-2)]/50">
+                    <td className="px-3 py-1 text-[var(--fg-secondary)]">{m.label}</td>
                     {vals.map((v, i) => (
-                      <td key={picked[i]} className={`px-3 py-1.5 font-mono tabular ${worst !== null && v === worst ? "font-semibold text-red-300" : "text-slate-100"}`}>
+                      <td
+                        key={picked[i]}
+                        className={`px-3 py-1 text-right font-mono tabular ${
+                          worst !== null && v === worst ? "font-semibold text-red-400" : "text-[var(--fg-primary)]"
+                        }`}
+                      >
                         {v === null && !sigs[picked[i] ?? ""] ? "…" : m.fmt ? m.fmt(v as number | null) : String(v)}
                       </td>
                     ))}
@@ -120,19 +134,19 @@ export function DiffView() {
                 );
               })}
               {ARTIFACTS.map((a) => (
-                <tr key={a.label}>
-                  <td className="px-3 py-1.5 text-slate-300">{a.label}</td>
+                <tr key={a.label} className="hover:bg-[var(--surface-2)]/50">
+                  <td className="px-3 py-1 text-[var(--fg-secondary)]">{a.label}</td>
                   {picked.map((id) => (
-                    <td key={id} className="px-3 py-1.5 font-mono tabular text-slate-100">
+                    <td key={id} className="px-3 py-1 text-right font-mono text-[var(--fg-primary)] tabular">
                       {mans[id] ? a.get(mans[id]) : "…"}
                     </td>
                   ))}
                 </tr>
               ))}
-              <tr>
-                <td className="px-3 py-1.5 text-xs text-slate-500">Q5 + Q0/Q1/Q3 latency (WASM)</td>
+              <tr className="bg-[var(--surface-0)]/60">
+                <td className="px-3 py-1 text-[11px] text-[var(--fg-muted)]">Q5 + Q0/Q1/Q3 latency (WASM)</td>
                 {picked.map((id) => (
-                  <td key={id} className="px-3 py-1.5 font-mono text-xs text-emerald-300">
+                  <td key={id} className="px-3 py-1 text-right font-mono text-[11px] text-emerald-400 tabular">
                     {sigs[id] ? fmtMs(sigs[id].ms) : "…"}
                   </td>
                 ))}
