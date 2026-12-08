@@ -1,16 +1,21 @@
 {
   "question_id": "q038_09",
   "runner_id": "video_llm",
-  "answer_text": "The primary surgeon grabs the Mako robotic arm to begin bone resection at timestamp 1625s.",
+  "answer_text": "The scrub nurse hands over the Mako registration probe to the primary surgeon at 11:34.",
   "cited_entities": [
-    "Mako robotic arm"
+    "scrub nurse",
+    "primary surgeon",
+    "Mako registration probe"
   ],
   "cited_timestamps_ms": [
-    1625000
+    701600,
+    702000,
+    703000,
+    704000
   ],
-  "latency_ms": 13360.797,
-  "input_tokens": 184168,
-  "output_tokens": 74,
-  "usd_cost": 0.055435,
+  "latency_ms": 9064.253,
+  "input_tokens": 184161,
+  "output_tokens": 113,
+  "usd_cost": 0.055531,
   "cached": false
 }

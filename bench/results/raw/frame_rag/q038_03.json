@@ -2,11 +2,13 @@
   "question_id": "q038_03",
   "runner_id": "frame_rag",
   "answer_text": "none",
-  "cited_entities": [],
+  "cited_entities": [
+    "mako_robot"
+  ],
   "cited_timestamps_ms": [],
-  "latency_ms": 1247.987,
-  "input_tokens": 322,
-  "output_tokens": 31,
-  "usd_cost": 0.000174,
+  "latency_ms": 552.326,
+  "input_tokens": 386,
+  "output_tokens": 42,
+  "usd_cost": 0.000221,
   "cached": false
 }

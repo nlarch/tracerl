@@ -1,12 +1,12 @@
 {
   "question_id": "q038_04",
   "runner_id": "frame_rag",
-  "answer_text": "none",
+  "answer_text": "None",
   "cited_entities": [],
   "cited_timestamps_ms": [],
-  "latency_ms": 483.782,
-  "input_tokens": 381,
+  "latency_ms": 489.91,
+  "input_tokens": 386,
   "output_tokens": 31,
-  "usd_cost": 0.000192,
+  "usd_cost": 0.000193,
   "cached": false
 }

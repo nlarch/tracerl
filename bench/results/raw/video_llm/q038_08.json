@@ -1,17 +1,18 @@
 {
   "question_id": "q038_08",
   "runner_id": "video_llm",
-  "answer_text": "Around 2053s, the non-sterile circulator touches the draped Mako robot arm.",
+  "answer_text": "The surgical phase transitions to postoperative as the patient is undraped starting from 06:01 to 06:17.",
   "cited_entities": [
-    "circulator",
-    "Mako robot"
+    "patient",
+    "drape"
   ],
   "cited_timestamps_ms": [
-    2053000
+    361400,
+    377400
   ],
-  "latency_ms": 6567.123,
-  "input_tokens": 184168,
-  "output_tokens": 79,
-  "usd_cost": 0.055448,
+  "latency_ms": 8051.598,
+  "input_tokens": 184159,
+  "output_tokens": 91,
+  "usd_cost": 0.055475,
   "cached": false
 }

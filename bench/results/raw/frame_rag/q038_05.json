@@ -1,12 +1,18 @@
 {
   "question_id": "q038_05",
   "runner_id": "frame_rag",
-  "answer_text": "There are no sterile entities reported as contaminated downstream starting from t=172000ms.",
-  "cited_entities": [],
-  "cited_timestamps_ms": [],
-  "latency_ms": 501.395,
-  "input_tokens": 378,
-  "output_tokens": 50,
-  "usd_cost": 0.000238,
+  "answer_text": "Based on the provided video events, there are no recorded time-monotonic contacts or downstream events involving the Mako robot following the 1,360,000 ms timestamp, aside from a later sterile field breach involving the non-sterile circulator touching the draped Mako robot at 2,053,000 ms.",
+  "cited_entities": [
+    "mako_robot",
+    "non-sterile circulator"
+  ],
+  "cited_timestamps_ms": [
+    1360000,
+    2053000
+  ],
+  "latency_ms": 977.144,
+  "input_tokens": 381,
+  "output_tokens": 142,
+  "usd_cost": 0.000469,
   "cached": false
 }

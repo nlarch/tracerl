@@ -109,12 +109,41 @@ describe("benchmark harness A/B/C1 dry-run & scoring (T1.7 offline prep)", () =>
       runner_id: "relate_template",
       total_questions: 0,
       exact_accuracy_pct: 0,
+      semantic_accuracy_pct: 0,
+      mean_entity_f1_pct: 0,
       hallucination_rate_pct: 0,
       latency_p50_ms: 0,
       latency_p95_ms: 0,
       total_tokens: 0,
       total_usd_cost: 0,
     });
+
+    // Fair semantic scoring: prose negation & ±15 s timestamps receive full semantic credit
+    const qNone = {
+      ...q1,
+      expected_entities: [],
+      expected_timestamps_ms: [],
+      expected_exact_answer: "none",
+    };
+    const proseNone = scoreAnswer(
+      qNone,
+      {
+        question_id: qNone.id,
+        runner_id: "video_llm",
+        answer_text: "No other sterile entities are contaminated downstream before the drape reset.",
+        cited_entities: [],
+        cited_timestamps_ms: [],
+        latency_ms: 2500,
+        input_tokens: 1000,
+        output_tokens: 20,
+        usd_cost: 0.01,
+        cached: false,
+      },
+      { registry, durationMs: 80_000 },
+    );
+    expect(proseNone.exact_match).toBe(false);
+    expect(proseNone.semantic_match).toBe(true);
+    expect(proseNone.hallucinated).toBe(false);
 
     const tmpYamlDir = mkdtempSync(join(tmpdir(), "v2r-bad-yaml-"));
     try {

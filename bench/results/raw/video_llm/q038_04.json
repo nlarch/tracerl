@@ -1,17 +1,17 @@
 {
   "question_id": "q038_04",
   "runner_id": "video_llm",
-  "answer_text": "Following the contamination of the mako_robot at t=125000ms, no other sterile entities are contaminated downstream before the drape reset at t=160000ms.",
+  "answer_text": "Following the breach at 34:13, no downstream sterile entities are contaminated before postoperative undraping begins at 37:41, as the contamination remains contained.",
   "cited_entities": [
     "mako_robot"
   ],
   "cited_timestamps_ms": [
-    125000,
-    160000
+    2053000,
+    2261000
   ],
-  "latency_ms": 10223.592,
-  "input_tokens": 184188,
-  "output_tokens": 102,
-  "usd_cost": 0.055511,
+  "latency_ms": 11349.698,
+  "input_tokens": 184205,
+  "output_tokens": 99,
+  "usd_cost": 0.055509,
   "cached": false
 }

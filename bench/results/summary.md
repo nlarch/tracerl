@@ -1,7 +1,7 @@
 # Benchmark Summary — Cartridge `038`
 
-| Runner | Questions | Exact Accuracy (%) | Hallucination Rate (%) | p50 Latency (ms) | p95 Latency (ms) | Total Tokens | USD Cost |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| video_llm | 18 | 5.6 | 55.6 | 7336.65 | 24690.49 | 3321378 | $1.0099 |
-| frame_rag | 18 | 11.1 | 22.2 | 648.17 | 1290.49 | 7849 | $0.0053 |
-| relate_template | 18 | 100.0 | 0.0 | 6.62 | 1149.36 | 0 | $0.0000 |
+| Runner | Questions | Task Accuracy (±15s %) | Entity F1 (%) | Hallucination Rate (%) | p50 Latency (ms) | p95 Latency (ms) | Total Tokens | Query Cost (USD) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| video_llm | 12 | 16.7 | 31.8 | 50.0 | 7526.65 | 20064.61 | 2211768 | $0.6667 |
+| frame_rag | 12 | 41.7 | 41.7 | 41.7 | 726.11 | 1463.92 | 5783 | $0.0039 |
+| relate_template | 12 | 100.0 | 83.3 | 0.0 | 4.45 | 52.41 | 0 | $0.0000 |

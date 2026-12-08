@@ -42,6 +42,12 @@ export type RunnerAnswer = z.infer<typeof RunnerAnswerSchema>;
 
 export interface ScoredQuestionResult extends RunnerAnswer {
   exact_match: boolean;
+  /** Semantic / tolerance-based pass: entity F1 >= 0.75 & timestamps within ±15s, or semantic negation credit. */
+  semantic_match: boolean;
+  /** Set F1 score (0..1) on canonical entity IDs cited vs expected. */
+  entity_f1: number;
+  /** Temporal accuracy (0..1): fraction of expected timestamps matched within ±15s. */
+  temporal_acc_15s: number;
   hallucinated: boolean;
   hallucination_reasons: string[];
 }
@@ -50,6 +56,8 @@ export interface RunnerMetrics {
   runner_id: RunnerId;
   total_questions: number;
   exact_accuracy_pct: number;
+  semantic_accuracy_pct: number;
+  mean_entity_f1_pct: number;
   hallucination_rate_pct: number;
   latency_p50_ms: number;
   latency_p95_ms: number;

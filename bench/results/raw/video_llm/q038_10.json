@@ -1,17 +1,18 @@
 {
   "question_id": "q038_10",
   "runner_id": "video_llm",
-  "answer_text": "Around 2475s (2475000ms), surgical staff perform postoperative cleanup and preparation for C-arm imaging.",
+  "answer_text": "After the saw_handpiece is contaminated at 25:49 (1549000 ms), it contacts the patient_site at 26:01 (1561000 ms) without any intervening STERILIZE or REPLACE reset.",
   "cited_entities": [
-    "c_arm",
-    "operating_table"
+    "saw_handpiece",
+    "patient_site"
   ],
   "cited_timestamps_ms": [
-    2475000
+    1549000,
+    1561000
   ],
-  "latency_ms": 10753.178,
-  "input_tokens": 184164,
-  "output_tokens": 89,
-  "usd_cost": 0.055472,
+  "latency_ms": 8172.705,
+  "input_tokens": 184208,
+  "output_tokens": 127,
+  "usd_cost": 0.05558,
   "cached": false
 }

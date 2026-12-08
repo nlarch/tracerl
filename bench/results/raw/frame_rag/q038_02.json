@@ -1,21 +1,16 @@
 {
   "question_id": "q038_02",
   "runner_id": "frame_rag",
-  "answer_text": "Based on the provided video events, there are no non-sterile to sterile breach contacts reported, only zone exits and entries by the surgeon_main and surgeon_assist.",
+  "answer_text": "Based on the provided video events and captions, there are no specific non-sterile to sterile breaches documented during active intraoperative surgery aside from the mentioned setup drape contact, other than routine gown and glove removals for transitioning states (such as the scrub nurse regowning at 2486000 ms).",
   "cited_entities": [
-    "surgeon_main",
-    "surgeon_assist"
+    "scrub nurse"
   ],
   "cited_timestamps_ms": [
-    359000,
-    816000,
-    818000,
-    1958000,
-    2099000
+    2486000
   ],
-  "latency_ms": 749.546,
-  "input_tokens": 338,
-  "output_tokens": 129,
-  "usd_cost": 0.000424,
+  "latency_ms": 852.274,
+  "input_tokens": 408,
+  "output_tokens": 114,
+  "usd_cost": 0.000407,
   "cached": false
 }

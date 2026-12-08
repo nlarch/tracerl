@@ -1,19 +1,15 @@
 {
   "question_id": "q038_02",
   "runner_id": "relate_template",
-  "answer_text": "anesthesiologist->patient_site@2261500,anesthesiologist->patient_site@2292000,c_arm->surgeon_assist@2528000",
+  "answer_text": "circulator->mako_robot@2053000",
   "cited_entities": [
-    "anesthesiologist",
-    "c_arm",
-    "patient_site",
-    "surgeon_assist"
+    "circulator",
+    "mako_robot"
   ],
   "cited_timestamps_ms": [
-    2261500,
-    2292000,
-    2528000
+    2053000
   ],
-  "latency_ms": 1.703,
+  "latency_ms": 1.415,
   "input_tokens": 0,
   "output_tokens": 0,
   "usd_cost": 0,

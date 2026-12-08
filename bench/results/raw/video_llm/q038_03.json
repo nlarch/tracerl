@@ -1,12 +1,17 @@
 {
   "question_id": "q038_03",
   "runner_id": "video_llm",
-  "answer_text": "None",
-  "cited_entities": [],
-  "cited_timestamps_ms": [],
-  "latency_ms": 24494.977,
-  "input_tokens": 184161,
-  "output_tokens": 31,
-  "usd_cost": 0.055326,
+  "answer_text": "After the circulator touches the drape on mako_robot at 02:05 and the scrub nurse re-drapes it at 02:40, the contamination is reset by the new sterile drape. No sterile entities are contaminated downstream from that contact.",
+  "cited_entities": [
+    "mako_robot"
+  ],
+  "cited_timestamps_ms": [
+    125000,
+    160000
+  ],
+  "latency_ms": 6875.285,
+  "input_tokens": 184219,
+  "output_tokens": 116,
+  "usd_cost": 0.055556,
   "cached": false
 }

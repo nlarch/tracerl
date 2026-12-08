@@ -1,16 +1,14 @@
 {
   "question_id": "q038_11",
   "runner_id": "frame_rag",
-  "answer_text": "The primary surgeon hands the robotic saw handpiece back to the scrub nurse at 1863000 ms.",
+  "answer_text": "Based on the provided video events, there is no mention of the implant tray contacting a critical sterile target after 1542000 ms.",
   "cited_entities": [
-    "038-ev-0328"
+    "implant_tray"
   ],
-  "cited_timestamps_ms": [
-    1863000
-  ],
-  "latency_ms": 554.49,
-  "input_tokens": 405,
-  "output_tokens": 83,
-  "usd_cost": 0.000329,
+  "cited_timestamps_ms": [],
+  "latency_ms": 638.798,
+  "input_tokens": 395,
+  "output_tokens": 71,
+  "usd_cost": 0.000296,
   "cached": false
 }

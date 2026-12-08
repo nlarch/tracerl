@@ -1,12 +1,18 @@
 {
   "question_id": "q038_02",
   "runner_id": "video_llm",
-  "answer_text": "Excluding circulator breaches, no non-sterile to sterile breach contacts remain in surgery 038.",
-  "cited_entities": [],
-  "cited_timestamps_ms": [],
-  "latency_ms": 7246.662,
-  "input_tokens": 184184,
-  "output_tokens": 51,
-  "usd_cost": 0.055383,
+  "answer_text": "During active intraoperative surgery around 10:49 to 11:04, a circulating (non-sterile) staff member reaches across or comes into direct close contact with the sterile surgical field/drapes while handling items, representing a non-sterile to sterile breach.",
+  "cited_entities": [
+    "circulating nurse",
+    "sterile field"
+  ],
+  "cited_timestamps_ms": [
+    649000,
+    664000
+  ],
+  "latency_ms": 7414.201,
+  "input_tokens": 184193,
+  "output_tokens": 123,
+  "usd_cost": 0.055565,
   "cached": false
 }

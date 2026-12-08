@@ -1,12 +1,15 @@
 {
   "question_id": "q038_10",
   "runner_id": "relate_template",
-  "answer_text": "038-ev-0460",
-  "cited_entities": [],
-  "cited_timestamps_ms": [
-    2475000
+  "answer_text": "saw_handpiece->surgeon_main@1863000",
+  "cited_entities": [
+    "saw_handpiece",
+    "surgeon_main"
   ],
-  "latency_ms": 4.058,
+  "cited_timestamps_ms": [
+    1863000
+  ],
+  "latency_ms": 0.584,
   "input_tokens": 0,
   "output_tokens": 0,
   "usd_cost": 0,

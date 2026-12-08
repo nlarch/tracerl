@@ -1,12 +1,15 @@
 {
   "question_id": "q038_11",
   "runner_id": "relate_template",
-  "answer_text": "038-ev-0328",
-  "cited_entities": [],
-  "cited_timestamps_ms": [
-    1863000
+  "answer_text": "implant_tray->surgeon_main@1980000",
+  "cited_entities": [
+    "implant_tray",
+    "surgeon_main"
   ],
-  "latency_ms": 4.192,
+  "cited_timestamps_ms": [
+    1980000
+  ],
+  "latency_ms": 0.602,
   "input_tokens": 0,
   "output_tokens": 0,
   "usd_cost": 0,

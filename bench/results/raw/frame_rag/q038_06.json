@@ -1,12 +1,12 @@
 {
   "question_id": "q038_06",
   "runner_id": "frame_rag",
-  "answer_text": "There are no sterile entities recorded as contaminated downstream from t=176000ms in the provided video captions.",
+  "answer_text": "Based on the provided video captions and events, there are no mentions of contacts or events occurring at 1366000 ms (22:46) or later involving the main surgeon and downstream sterile entities.",
   "cited_entities": [],
   "cited_timestamps_ms": [],
-  "latency_ms": 520.314,
-  "input_tokens": 350,
-  "output_tokens": 54,
-  "usd_cost": 0.00024,
+  "latency_ms": 885.056,
+  "input_tokens": 483,
+  "output_tokens": 75,
+  "usd_cost": 0.000332,
   "cached": false
 }

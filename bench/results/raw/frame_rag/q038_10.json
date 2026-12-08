@@ -1,16 +1,16 @@
 {
   "question_id": "q038_10",
   "runner_id": "frame_rag",
-  "answer_text": "The event ID for postoperative cleanup and C-arm imaging preparation around 2475s is 038-ev-0460.",
+  "answer_text": "No, after the robotic saw handpiece is involved in a handover at 31:03 (1863000 ms), there is no record of it contacting any critical sterile target.",
   "cited_entities": [
-    "038-ev-0460"
+    "saw_handpiece"
   ],
   "cited_timestamps_ms": [
-    2475000
+    1863000
   ],
-  "latency_ms": 786.726,
-  "input_tokens": 465,
-  "output_tokens": 90,
-  "usd_cost": 0.000365,
+  "latency_ms": 816.529,
+  "input_tokens": 388,
+  "output_tokens": 94,
+  "usd_cost": 0.000351,
   "cached": false
 }

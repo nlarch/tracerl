@@ -1,12 +1,12 @@
 {
   "question_id": "q038_01",
   "runner_id": "frame_rag",
-  "answer_text": "There are no recorded non-sterile to sterile primary breach contacts in the provided snippets.",
+  "answer_text": "Based on the provided video window captions and event snippets, there are no recorded instances of intraoperative non-sterile to sterile physical breaches on draped surfaces during surgery 038.",
   "cited_entities": [],
   "cited_timestamps_ms": [],
-  "latency_ms": 1290.495,
-  "input_tokens": 334,
-  "output_tokens": 46,
-  "usd_cost": 0.000215,
+  "latency_ms": 1463.919,
+  "input_tokens": 364,
+  "output_tokens": 65,
+  "usd_cost": 0.000272,
   "cached": false
 }
