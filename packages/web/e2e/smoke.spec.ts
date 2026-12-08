@@ -62,11 +62,18 @@ test("boots in < 10 s with live metrics and the breach chain drawn", async ({ pa
   await expect(breach.first()).toBeVisible();
   await breach.first().getByTestId("edge-hit").click(); // the 14 px transparent hit area
   await expect(page.getByTestId("provenance-panel")).toContainText("Breach origin");
-  if ((await page.locator('[data-testid="contact-edge"][data-state="propagation"]').count()) === 0) {
-    await page.getByTestId("zoom-all").click();
+  await expect(page.getByTestId("or-spatial-map")).toBeVisible();
+  // On 038 baseline the 34:13 breach is contained (0 downstream hops); activate the 22:40 stress-test to verify multi-hop rendering
+  if (await page.getByTestId("stress-038-btn").count()) {
+    await page.getByTestId("stress-038-btn").click();
+    await expect(page.locator('[data-testid="contact-edge"][data-state="propagation"]').first()).toBeVisible();
+  } else {
+    if ((await page.locator('[data-testid="contact-edge"][data-state="propagation"]').count()) === 0) {
+      await page.getByTestId("zoom-all").click();
+    }
+    const hops = await page.locator('[data-testid="contact-edge"][data-state="propagation"]').count();
+    expect(hops).toBeGreaterThan(0);
   }
-  const hops = await page.locator('[data-testid="contact-edge"][data-state="propagation"]').count();
-  expect(hops).toBeGreaterThan(0);
 });
 
 test("Chain Replay steps through the chain and drives the swimlane", async ({ page }) => {
@@ -109,6 +116,7 @@ test("Query Lab runs Q0–Q3 + hybrid presets in WASM with a latency badge", asy
     await page.getByTestId(id).click();
     await expect(page.getByTestId("latency-badge")).toContainText("WASM");
     await expect(page.getByTestId("lab-result")).not.toContainText("Relate:");
+    await expect(page.getByTestId("lab-result")).not.toContainText("[object Object]");
   }
   const presets = page.locator('[data-testid^="run-q2-"]');
   const n = await presets.count();

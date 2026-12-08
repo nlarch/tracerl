@@ -15,21 +15,25 @@ export function App() {
   }, [init]);
 
   return (
-    <div className="flex min-h-full flex-col">
-      <header className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-slate-800 px-4 py-3">
-        <div className="flex items-baseline gap-2">
-          <h1 className="text-xl font-bold tracking-tight">
+    <div className="flex min-h-full flex-col bg-[#080b10] text-slate-100">
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-800/80 bg-[#0a0e15] px-5 py-2.5">
+        <div className="flex items-baseline gap-2.5">
+          <h1 className="text-lg font-semibold tracking-tight text-slate-100">
             Video2<span className="text-red-400">Relate</span>
           </h1>
-          <span className="text-xs text-slate-400">surgical video → causal graph, queried in your browser</span>
+          <span className="hidden text-xs text-slate-500 md:inline">Surgical Black Box · Local Causal Memory</span>
         </div>
         {cartridge && (
           <span
-            className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${cartridge.manifest.synthetic ? "bg-violet-500/15 text-violet-300 ring-1 ring-violet-500/40" : "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/40"}`}
+            className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
+              cartridge.manifest.synthetic
+                ? "border-slate-700 bg-slate-900 text-slate-300"
+                : "border-teal-500/30 bg-teal-500/10 text-teal-300"
+            }`}
             data-testid="cartridge-badge"
             title={cartridge.manifest.title}
           >
-            {cartridge.manifest.synthetic ? "SYNTHETIC FIXTURE" : "MM-OR"} · {cartridge.id}
+            {cartridge.manifest.synthetic ? "SYNTHETIC" : "MM-OR"} · {cartridge.id}
           </span>
         )}
         <CartridgeSelector />
@@ -37,7 +41,7 @@ export function App() {
           <MetricsBar />
         </div>
       </header>
-      <main className="flex-1 space-y-4 px-4 py-4" data-testid="app-main" data-status={status}>
+      <main className="mx-auto w-full max-w-[1440px] flex-1 space-y-4 px-5 py-4" data-testid="app-main" data-status={status}>
         {status === "booting" && !cartridge && (
           <div className="flex items-center gap-3 text-slate-300" data-testid="boot-loading">
             <span className="h-3 w-3 animate-ping rounded-full bg-red-400" />

@@ -72,13 +72,13 @@ export function diffScenario(baseline: Analysis, scenario: Analysis): WhatIfDiff
 export type EdgeState = "sterile" | "nonsterile" | "breach" | "propagation" | "protocol" | "saved" | "cut";
 
 export const EDGE_STYLE: Record<EdgeState, { color: string; label: string }> = {
-  sterile: { color: "#22c55e", label: "Sterile contact" },
-  nonsterile: { color: "#3b82f6", label: "Non-sterile contact" },
-  breach: { color: "#ef4444", label: "Breach origin" },
-  propagation: { color: "#f59e0b", label: "Contamination propagation" },
-  protocol: { color: "#f472b6", label: "Critical contact (Q3)" },
-  saved: { color: "#2dd4bf", label: "Saved (what-if)" },
-  cut: { color: "#64748b", label: "Cut (what-if)" },
+  sterile: { color: "#14b8a6", label: "Sterile" },
+  nonsterile: { color: "#475569", label: "Non-sterile" },
+  breach: { color: "#ef4444", label: "Breach" },
+  propagation: { color: "#f59e0b", label: "Propagation" },
+  protocol: { color: "#dc2626", label: "Critical (Q3)" },
+  saved: { color: "#2dd4bf", label: "Saved (What-If)" },
+  cut: { color: "#64748b", label: "Cut" },
 };
 
 export function chainEventIds(a: Analysis): Set<string> {
@@ -102,13 +102,16 @@ export function classifyContacts(
   const scenBreach = scenario ? new Set(scenario.breaches.map((b) => b.event_id)) : null;
   const protocolIds = new Set(baseline.protocol.map((p) => p.event_id));
   const scenProtocol = scenario ? new Set(scenario.protocol.map((p) => p.event_id)) : null;
+  const hasVirtualBreach = (sc?.virtual_breaches?.length ?? 0) > 0;
   const out = new Map<SeedContact, EdgeState>();
   for (const c of seed.contacts) {
     let s: EdgeState;
     if (sc?.cut.includes(c.event_id)) s = "cut";
     else if (breachIds.has(c.event_id)) s = scenBreach && !scenBreach.has(c.event_id) ? "saved" : "breach";
     else if (chainIds.has(c.event_id)) s = scenChain && !scenChain.has(c.event_id) ? "saved" : "propagation";
+    else if (hasVirtualBreach && scenChain?.has(c.event_id)) s = "propagation";
     else if (protocolIds.has(c.event_id)) s = scenProtocol && !scenProtocol.has(c.event_id) ? "saved" : "protocol";
+    else if (hasVirtualBreach && scenProtocol?.has(c.event_id)) s = "protocol";
     else if (!sterileAt(c.from, c.t_ms) || !sterileAt(c.to, c.t_ms)) s = "nonsterile";
     else s = "sterile";
     out.set(c, s);

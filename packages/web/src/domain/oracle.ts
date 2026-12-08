@@ -12,9 +12,19 @@ export interface VirtualReset {
   t_ms: number;
 }
 
+export interface VirtualBreach {
+  event_id: string;
+  source: string;
+  target: string;
+  t_ms: number;
+  label?: string;
+}
+
 export interface Scenario {
   cut: string[];
   virtual_resets: VirtualReset[];
+  /** Optional hypothetical breach origins injected for counterfactual timing stress-tests (0 DB mutation). */
+  virtual_breaches?: VirtualBreach[];
 }
 
 export const BASELINE: Scenario = { cut: [], virtual_resets: [] };

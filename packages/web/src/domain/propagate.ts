@@ -87,10 +87,15 @@ export function propagate(engine: RelateEngine, seed: SeedPayload, sc: Scenario,
   };
 
   const q0 = engine.run(Q0, { cut: sc.cut });
-  const breaches: BreachRow[] = z
-    .array(Q0Row)
-    .parse(q0.rows)
-    .map((r) => ({ event_id: r.event_id, t_ms: r.t_ms, source: r.non_sterile_entity, target: r.sterile_entity, camera: r.camera, confidence: r.confidence }));
+  const breaches: BreachRow[] = [
+    ...z
+      .array(Q0Row)
+      .parse(q0.rows)
+      .map((r) => ({ event_id: r.event_id, t_ms: r.t_ms, source: r.non_sterile_entity, target: r.sterile_entity, camera: r.camera, confidence: r.confidence })),
+    ...(sc.virtual_breaches ?? [])
+      .filter((vb) => !sc.cut.includes(vb.event_id))
+      .map((vb) => ({ event_id: vb.event_id, t_ms: vb.t_ms, source: vb.source, target: vb.target, camera: "AB", confidence: 1 })),
+  ].sort((a, b) => a.t_ms - b.t_ms || a.event_id.localeCompare(b.event_id));
 
   const byKey = new Map<string, Arrival>();
   // Exact cross-level dominance inside one root (same excluded root): an arrival

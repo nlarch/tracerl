@@ -9,6 +9,8 @@ html,
 body,
 #root {
   height: 100%;
+  background-color: #080b10;
+  color: #e2e8f0;
 }
 
 .tabular {
@@ -26,7 +28,7 @@ body,
   }
 }
 .animate-pop {
-  animation: pop-in 260ms ease-out both;
+  animation: pop-in 240ms ease-out both;
 }
 
 @keyframes dash {
@@ -39,9 +41,30 @@ body,
   animation: dash 0.8s linear infinite;
 }
 
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-pop,
-  .edge-flow {
+  .edge-flow,
+  .pulse-ring {
     animation: none;
   }
 }

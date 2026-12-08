@@ -2,7 +2,7 @@ import { useState } from "react";
 import { RelateQueryError } from "../db/engine";
 import { propagate } from "../domain/propagate";
 import { decodeVector } from "../domain/vectors";
-import { fmtMs, mmss } from "../lib/time";
+import { fmtMs, mmss, plural } from "../lib/time";
 import { CRITICAL_TARGETS, Q0, Q1, Q2, Q2_LIMIT, Q3, Q4, Q5, QUERY_META, type QueryId } from "../queries/cypher";
 import { useApp } from "../store/appStore";
 
@@ -33,8 +33,26 @@ function paramsForDisplay(p: Record<string, unknown>): string {
   );
 }
 
+function formatItem(item: unknown): string {
+  if (item === null || item === undefined) return "—";
+  if (typeof item !== "object") return String(item);
+  const rec = item as Record<string, unknown>;
+  if (typeof rec.t_ms === "number" && typeof rec.description === "string") {
+    return `${mmss(rec.t_ms)} ${rec.description}`;
+  }
+  return JSON.stringify(rec);
+}
+
 function cell(col: string, v: unknown): string {
-  if (Array.isArray(v)) return v.join(/chain|path/.test(col) ? " → " : ", ");
+  if (Array.isArray(v)) {
+    if (v.length === 0) return "—";
+    if (typeof v[0] === "object" && v[0] !== null) {
+      const first = formatItem(v[0]);
+      const last = v.length > 1 ? formatItem(v[v.length - 1]) : null;
+      return v.length <= 2 ? v.map(formatItem).join(" · ") : `${plural(v.length, col.replace(/s$/, ""))} (${first} → ${last})`;
+    }
+    return v.join(/chain|path/.test(col) ? " → " : ", ");
+  }
   if (typeof v === "number" && !Number.isInteger(v)) return v.toFixed(5);
   if (v === null || v === undefined) return "—";
   return typeof v === "object" ? JSON.stringify(v) : String(v);
@@ -183,7 +201,7 @@ export function QueryLab() {
                 ⚡ {fmtMs(run.ms)} WASM{run.statements > 1 ? ` · ${run.statements} statements` : ""}
               </span>
             )}
-            <span className="text-[11px] text-slate-400">{run.rows.length} rows</span>
+            <span className="text-[11px] text-slate-400">{plural(run.rows.length, "row")}</span>
             <button
               className="ml-auto rounded px-2 py-0.5 text-[11px] text-slate-300 ring-1 ring-slate-700 hover:bg-slate-800"
               onClick={() => setShowCypher((v) => !v)}

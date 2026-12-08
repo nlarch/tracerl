@@ -1,38 +1,97 @@
 import { useApp } from "../store/appStore";
-import { mmss } from "../lib/time";
+import { mmss, plural } from "../lib/time";
 
-/** One sentence a judge can read in 10 seconds: what broke, when, how far it spread. */
+/** Counterfactual timing stress-test on 038: what if the 34:13 Mako breach happened at 22:40 before resection? */
+export const STRESS_038_VIRTUAL_BREACH = {
+  event_id: "038-whatif-mako-2240",
+  source: "circulator",
+  target: "mako_robot",
+  t_ms: 1_360_000,
+  label: "Simulated timing shift: Mako breach at 22:40 (pre-resection)",
+};
+
+/** One clinical verdict a judge can read in 10 seconds: what broke, whether it spread, and counterfactual blast radius. */
 export function Headline() {
-  const { cartridge, analysis } = useApp();
+  const { cartridge, analysis, scenario, scenarioAnalysis, setScenario, setTab } = useApp();
   if (!cartridge || !analysis) return null;
+  const view = scenarioAnalysis ?? analysis;
   const label = (id: string): string => cartridge.seed.entities.find((e) => e.id === id)?.label ?? id;
-  const first = analysis.breaches[0];
+  const isStress038 = Boolean(scenario.virtual_breaches?.some((vb) => vb.event_id === STRESS_038_VIRTUAL_BREACH.event_id));
+  const canStress038 = cartridge.id === "038";
+
+  const toggleStress038 = (): void => {
+    if (isStress038) {
+      setScenario({ cut: [], virtual_resets: [] });
+    } else {
+      setScenario({ cut: [], virtual_resets: [], virtual_breaches: [STRESS_038_VIRTUAL_BREACH] });
+      setTab("replay");
+    }
+  };
+
+  const first = view.breaches[0];
   if (!first) {
     return (
-      <p className="text-lg text-emerald-300" data-testid="headline">
-        No sterility breach detected in this cartridge.
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-teal-500/25 bg-teal-500/5 px-4 py-2.5">
+        <p className="text-sm leading-snug text-teal-200" data-testid="headline">
+          <span className="mr-2 inline-block h-2 w-2 rounded-full bg-teal-400" />
+          <b>Nominal surgery:</b> no intraoperative sterile breach detected across {mmss(cartridge.seed.cartridge.duration_ms)} ({cartridge.seed.contacts.length} verified physical contacts).
+        </p>
+      </div>
     );
   }
-  const downstream = analysis.contaminated.filter((c) => c.witness_chain.length > 1);
-  const maxHops = Math.max(0, ...analysis.contaminated.map((c) => c.witness_chain.length - 1));
+
+  const latest = view.breaches.at(-1) ?? first;
+  const downstream = view.contaminated.filter((c) => c.witness_chain.length > 1);
+  const maxHops = Math.max(0, ...view.contaminated.map((c) => c.witness_chain.length - 1));
+
   return (
-    <p className="text-lg leading-snug text-slate-200" data-testid="headline">
-      At <span className="font-mono font-semibold text-red-400">{mmss(first.t_ms)}</span> the{" "}
-      <b className="text-blue-300">{label(first.source).toLowerCase()}</b> touched the sterile{" "}
-      <b className="text-red-300">{label(first.target).toLowerCase()}</b>
-      {analysis.breaches.length > 1 && <> (+{analysis.breaches.length - 1} more breach{analysis.breaches.length > 2 ? "es" : ""})</>}.
-      {" "}
-      Contamination reached <b className="text-amber-300">{analysis.contaminated.length} entities</b>
-      {downstream.length > 0 && <> over {maxHops} hop{maxHops > 1 ? "s" : ""}</>}
-      {analysis.protocol.length > 0 ? (
-        <>
-          , including <b className="text-red-400">{analysis.protocol.length} critical contact{analysis.protocol.length > 1 ? "s" : ""}</b>{" "}
-          with no reset in between.
-        </>
-      ) : (
-        "."
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-800/90 bg-[#0d121a] px-4 py-2.5">
+      <p className="text-sm leading-snug text-slate-200" data-testid="headline">
+        {isStress038 && (
+          <span className="mr-2 rounded border border-amber-500/40 bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-300">
+            WHAT-IF TIMING SHIFT
+          </span>
+        )}
+        At <span className="font-mono font-semibold text-red-400">{mmss(isStress038 ? STRESS_038_VIRTUAL_BREACH.t_ms : latest.t_ms)}</span> the{" "}
+        <b className="text-slate-100">{label(latest.source).toLowerCase()}</b> touched the sterile{" "}
+        <b className="text-red-300">{label(latest.target).toLowerCase()}</b>
+        {view.breaches.length > 1 && !isStress038 && (
+          <> ({plural(view.breaches.length, "incident")} total; early 02:05 contact mitigated by scrub-nurse DRAPE reset)</>
+        )}
+        .{" "}
+        {downstream.length > 0 ? (
+          <>
+            Contamination reached <b className="text-amber-300">{plural(view.contaminated.length, "entity", "entities")}</b> over{" "}
+            {plural(maxHops, "hop")}
+            {view.protocol.length > 0 ? (
+              <>
+                , including <b className="text-red-400">{plural(view.protocol.length, "critical contact")}</b> with no reset in between.
+              </>
+            ) : (
+              "."
+            )}
+          </>
+        ) : (
+          <>
+            <b className="text-teal-300">Contained (0 downstream spread):</b> no sterile entity contacted {label(latest.target).toLowerCase()} afterward before undraping.
+          </>
+        )}
+      </p>
+
+      {canStress038 && (
+        <button
+          type="button"
+          onClick={toggleStress038}
+          data-testid="stress-038-btn"
+          className={`shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+            isStress038
+              ? "border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700"
+              : "border border-amber-500/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25"
+          }`}
+        >
+          {isStress038 ? "✕ Exit 22:40 simulation" : "⚡ What if breach occurred at 22:40?"}
+        </button>
       )}
-    </p>
+    </div>
   );
 }

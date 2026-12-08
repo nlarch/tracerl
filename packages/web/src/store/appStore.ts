@@ -17,11 +17,16 @@ export const DENSE_CONTACTS = 150;
 /** Above this duration the swimlane opens zoomed on the primary chain. */
 const LONG_VIDEO_MS = 10 * 60_000;
 
-/** Window around the primary causal chain (first breach → last hop), padded, at least 3 min. */
+/** Window around the primary causal chain (or latest confirmed breach if contained), padded, at least 3 min. */
 export function focusWindow(analysis: Analysis, durationMs: number): TimeWindow {
-  const first = analysis.breaches[0]?.t_ms;
+  const deepest = [...analysis.contaminated].sort((a, b) => b.witness_chain.length - a.witness_chain.length || b.contaminated_at_ms - a.contaminated_at_ms)[0];
+  const anchorBreach =
+    (deepest && deepest.witness_chain.length > 1
+      ? analysis.breaches.find((b) => b.event_id === deepest.witness_chain[0])
+      : analysis.breaches.at(-1)) ?? analysis.breaches[0];
+  const first = anchorBreach?.t_ms;
   if (first === undefined) return { from: 0, to: durationMs };
-  const primary = analysis.contaminated.filter((c) => c.witness_chain[0] === analysis.breaches[0]?.event_id);
+  const primary = analysis.contaminated.filter((c) => c.witness_chain[0] === anchorBreach?.event_id);
   const last = Math.max(first, ...primary.map((c) => c.contaminated_at_ms));
   const pad = Math.max(30_000, (last - first) * 0.15);
   const minSpan = 180_000;
@@ -48,6 +53,8 @@ interface BootTimings {
   hydrateMs: number;
   firstAnalysisMs: number;
   totalMs: number;
+  /** True when switched to an already-hydrated :memory: cartridge (0 ms re-hydration). */
+  cached: boolean;
 }
 
 interface AppState {
@@ -130,11 +137,17 @@ export const useApp = create<AppState>((set, get) => ({
     const t0 = performance.now();
     set({ status: "booting", error: null });
     try {
+      const wasCached = Boolean(get().loaded[id]);
       const c = await get().ensureLoaded(id);
       const ta = performance.now();
       const analysis = runCausal(c.engine, c.seed, EMPTY);
       const firstAnalysisMs = performance.now() - ta;
-      const firstChainEvent = analysis.contaminated.at(-1)?.witness_chain[0] ?? analysis.breaches[0]?.event_id ?? null;
+      const deepest = [...analysis.contaminated].sort((a, b) => b.witness_chain.length - a.witness_chain.length)[0];
+      const firstChainEvent =
+        (deepest && deepest.witness_chain.length > 1 ? deepest.witness_chain[0] : analysis.breaches.at(-1)?.event_id) ??
+        analysis.breaches[0]?.event_id ??
+        c.seed.events[0]?.id ??
+        null;
       set({
         cartridge: c,
         analysis,
@@ -142,10 +155,10 @@ export const useApp = create<AppState>((set, get) => ({
         boot: {
           wasmInitMs: c.timings.wasmInitMs,
           fetchMs: c.timings.fetchMs,
-          hydrateMs: c.timings.hydration.wallMs,
+          hydrateMs: wasCached ? 0 : c.timings.hydration.wallMs,
           firstAnalysisMs,
-          // first boot: time since navigation start (what a visitor waits); switches: switch duration
           totalMs: get().boot ? performance.now() - t0 : performance.now(),
+          cached: wasCached,
         },
         selectedEventId: firstChainEvent,
         highlight: new Set(),
@@ -153,7 +166,7 @@ export const useApp = create<AppState>((set, get) => ({
         scenarioAnalysis: null,
         replayStep: 0,
         viewWindow: c.seed.cartridge.duration_ms > LONG_VIDEO_MS ? focusWindow(analysis, c.seed.cartridge.duration_ms) : { from: 0, to: c.seed.cartridge.duration_ms },
-        laneFilter: c.seed.contacts.length > DENSE_CONTACTS ? "chain" : "all",
+        laneFilter: c.seed.contacts.length > DENSE_CONTACTS && analysis.breaches.length > 0 ? "chain" : "all",
       });
       const url = new URL(window.location.href);
       url.searchParams.set("cartridge", id);
@@ -179,8 +192,19 @@ export const useApp = create<AppState>((set, get) => ({
   setScenario: (scenario) => {
     const c = get().cartridge;
     if (!c) return;
-    const empty = scenario.cut.length === 0 && scenario.virtual_resets.length === 0;
-    set({ scenario, scenarioAnalysis: empty ? null : runCausal(c.engine, c.seed, scenario) });
+    const hasVirtualBreaches = (scenario.virtual_breaches?.length ?? 0) > 0;
+    const empty = scenario.cut.length === 0 && scenario.virtual_resets.length === 0 && !hasVirtualBreaches;
+    const nextAnalysis = empty ? null : runCausal(c.engine, c.seed, scenario);
+    const nextWindow =
+      nextAnalysis && hasVirtualBreaches
+        ? focusWindow(nextAnalysis, c.seed.cartridge.duration_ms)
+        : get().viewWindow;
+    set({
+      scenario,
+      scenarioAnalysis: nextAnalysis,
+      viewWindow: nextWindow,
+      replayStep: 0,
+    });
   },
   setReplayStep: (replayStep) => set({ replayStep }),
   setViewWindow: (w) => {

@@ -54,7 +54,7 @@ export function BenchPanel() {
             </table>
           </div>
           <p className="text-[11px] text-slate-500">
-            Source: <code>{t.source}</code> (measured by the bench/ harness on 18 frozen questions; copied verbatim at build time).
+            Source: <code>{t.source}</code> (measured live by the <code>bench/</code> harness with ±15 s temporal tolerance & Entity Set F1; copied verbatim at build time).
           </p>
         </div>
       ))}

@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { classifyContacts, EDGE_STYLE, type EdgeState } from "../domain/analysis";
 import type { EntityKind, SeedContact, SeedEntity } from "../domain/schema";
 import { RESET_TYPES } from "../domain/schema";
-import { mmss } from "../lib/time";
+import { mmss, plural } from "../lib/time";
 import { focusWindow, useApp, type TimeWindow } from "../store/appStore";
 
 const KIND_ORDER: EntityKind[] = ["Actor", "Equipment", "Instrument"];
@@ -42,14 +42,37 @@ export function SwimlaneView() {
     useApp();
   const [wrapRef, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<string | null>(null);
+  const [showInactive, setShowInactive] = useState(false);
+
+  const activeEntityIds = useMemo(() => {
+    const s = new Set<string>();
+    if (!cartridge) return s;
+    for (const c of cartridge.seed.contacts) {
+      s.add(c.from);
+      s.add(c.to);
+    }
+    for (const e of cartridge.seed.events) {
+      if (RESET_TYPES.includes(e.type) || e.type === "BREACH_SUSPECT") {
+        if (e.actor) s.add(e.actor);
+        for (const t of e.targets) s.add(t);
+      }
+    }
+    return s;
+  }, [cartridge]);
+
+  const inactiveCount = useMemo(() => {
+    if (!cartridge) return 0;
+    return cartridge.seed.entities.filter((e) => !activeEntityIds.has(e.id)).length;
+  }, [cartridge, activeEntityIds]);
 
   const layout = useMemo(() => {
     if (!cartridge) return null;
+    const hideUnused = !showInactive && inactiveCount >= 3;
     const rows: Row[] = [];
     const groups: { kind: EntityKind; y: number }[] = [];
     let y = AXIS_H + PHASE_H;
     for (const kind of KIND_ORDER) {
-      const ents = cartridge.seed.entities.filter((e) => e.kind === kind);
+      const ents = cartridge.seed.entities.filter((e) => e.kind === kind && (!hideUnused || activeEntityIds.has(e.id)));
       if (ents.length === 0) continue;
       groups.push({ kind, y });
       y += GROUP_H;
@@ -59,7 +82,7 @@ export function SwimlaneView() {
       }
     }
     return { rows, groups, height: y + 8 };
-  }, [cartridge]);
+  }, [cartridge, showInactive, inactiveCount, activeEntityIds]);
 
   if (!cartridge || !analysis || !layout) return null;
   const { seed } = cartridge;
@@ -124,7 +147,8 @@ export function SwimlaneView() {
         <span className="text-xs text-slate-400">click any contact for its provenance</span>
         {scenarioAnalysis && (
           <span className="rounded-full bg-teal-500/15 px-2 py-0.5 text-[11px] font-semibold text-teal-300 ring-1 ring-teal-500/40" data-testid="scenario-banner">
-            What-If scenario: {scenario.cut.length} cut · {scenario.virtual_resets.length} virtual reset
+            What-If: {plural(scenario.cut.length, "cut")} · {plural(scenario.virtual_resets.length, "virtual reset")}
+            {(scenario.virtual_breaches?.length ?? 0) > 0 && ` · ${plural(scenario.virtual_breaches?.length ?? 0, "simulated breach", "simulated breaches")}`}
           </span>
         )}
         <Legend healed={healedIds.size > 0} />
@@ -146,6 +170,16 @@ export function SwimlaneView() {
         <span className="text-slate-500" data-testid="lane-count">
           {contacts.length} of {seed.contacts.length} contacts · {mmss(win.from)}–{mmss(win.to)}
         </span>
+        {inactiveCount >= 3 && (
+          <button
+            type="button"
+            onClick={() => setShowInactive((v) => !v)}
+            className="rounded px-2 py-0.5 text-slate-400 ring-1 ring-slate-700 hover:bg-slate-800 hover:text-slate-200"
+            data-testid="toggle-inactive-lanes"
+          >
+            {showInactive ? `Hide inactive (${inactiveCount})` : `Show inactive (${inactiveCount})`}
+          </button>
+        )}
         <div className="ml-auto inline-flex items-center gap-1">
           <ZoomBtn label="Focus chain" testId="zoom-focus" onClick={() => setViewWindow(focusWindow(view, duration))} />
           <ZoomBtn label="−" title="Zoom out" testId="zoom-out" onClick={() => setViewWindow({ from: win.from - span / 2, to: win.to + span / 2 })} />
@@ -273,33 +307,40 @@ export function SwimlaneView() {
               </rect>
             );
           })}
-          {/* Reset & suspect markers */}
-          {markers.map((ev) => {
-            const who = ev.type === "REGLOVE" || ev.type === "REGOWN" || ev.type === "BREACH_SUSPECT" ? ev.actor : ev.targets[0];
-            const cy = who ? rowY.get(who) : undefined;
-            if (cy === undefined) return null;
-            const isSuspect = ev.type === "BREACH_SUSPECT";
-            return (
-              <g key={ev.id} className="cursor-pointer" onClick={() => selectEvent(ev.id)} data-event={ev.id}>
-                <title>{`${mmss(ev.t_ms)} · ${ev.type}\n${ev.description}`}</title>
-                <rect
-                  x={x(ev.t_ms) - 5}
-                  y={cy - 5}
-                  width={10}
-                  height={10}
-                  transform={`rotate(45 ${x(ev.t_ms)} ${cy})`}
-                  fill={isSuspect ? "#ef4444" : "#a78bfa"}
-                  stroke={selected === ev.id ? "#fff" : "#0f172a"}
-                  strokeWidth={1.5}
-                />
-                {!isSuspect && showMarkerLabels && (
-                  <text x={x(ev.t_ms) + 8} y={cy - 7} className="fill-violet-300 text-[9px] font-semibold">
-                    ↺ {ev.type}
-                  </text>
-                )}
-              </g>
-            );
-          })}
+          {/* Reset & suspect markers (collision-guarded text labels) */}
+          {(() => {
+            const lastLabelXByRow = new Map<string, number>();
+            return markers.map((ev) => {
+              const who = ev.type === "REGLOVE" || ev.type === "REGOWN" || ev.type === "BREACH_SUSPECT" ? ev.actor : ev.targets[0];
+              const cy = who ? rowY.get(who) : undefined;
+              if (cy === undefined || !who) return null;
+              const isSuspect = ev.type === "BREACH_SUSPECT";
+              const mx = x(ev.t_ms);
+              const prevX = lastLabelXByRow.get(who) ?? -Infinity;
+              const canLabel = !isSuspect && showMarkerLabels && mx - prevX >= 72;
+              if (canLabel) lastLabelXByRow.set(who, mx);
+              return (
+                <g key={ev.id} className="cursor-pointer" onClick={() => selectEvent(ev.id)} data-event={ev.id}>
+                  <title>{`${mmss(ev.t_ms)} · ${ev.type}\n${ev.description}`}</title>
+                  <rect
+                    x={mx - 5}
+                    y={cy - 5}
+                    width={10}
+                    height={10}
+                    transform={`rotate(45 ${mx} ${cy})`}
+                    fill={isSuspect ? "#ef4444" : "#14b8a6"}
+                    stroke={selected === ev.id ? "#fff" : "#080b10"}
+                    strokeWidth={1.5}
+                  />
+                  {canLabel && (
+                    <text x={mx + 8} y={cy - 7} className="fill-teal-300 text-[9px] font-semibold">
+                      ↺ {ev.type}
+                    </text>
+                  )}
+                </g>
+              );
+            });
+          })()}
           {healedMarkers.map((ev) => {
             const cy = ev.actor ? rowY.get(ev.actor) : ev.targets[0] ? rowY.get(ev.targets[0]) : undefined;
             if (cy === undefined) return null;
@@ -512,26 +553,22 @@ function Overview(props: {
 }
 
 function Legend({ healed }: { healed: boolean }) {
-  const items: EdgeState[] = ["sterile", "nonsterile", "breach", "propagation", "protocol", "saved", "cut"];
+  const items: EdgeState[] = ["sterile", "breach", "propagation", "saved"];
   return (
-    <ul className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-300" data-testid="swimlane-legend">
+    <ul className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400" data-testid="swimlane-legend">
       {items.map((s) => (
         <li key={s} className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: EDGE_STYLE[s].color }} />
+          <span className="inline-block h-2 w-2 rounded-full" style={{ background: EDGE_STYLE[s].color }} />
           {EDGE_STYLE[s].label}
         </li>
       ))}
       <li className="flex items-center gap-1">
-        <span className="inline-block h-2.5 w-2.5 rotate-45 bg-violet-400" />
+        <span className="inline-block h-2 w-2 rotate-45 bg-teal-400" />
         Reset
-      </li>
-      <li className="flex items-center gap-1">
-        <span className="inline-block h-2.5 w-4 rounded-sm bg-amber-500/30" />
-        Contaminated
       </li>
       {healed && (
         <li className="flex items-center gap-1" data-testid="legend-healed">
-          <span className="inline-block h-2.5 w-2.5 rounded-full ring-2 ring-cyan-400" />
+          <span className="inline-block h-2 w-2 rounded-full ring-2 ring-cyan-400" />
           Self-healed
         </li>
       )}

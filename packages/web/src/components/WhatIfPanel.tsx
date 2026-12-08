@@ -1,8 +1,9 @@
 import { useMemo } from "react";
-import { diffScenario } from "../domain/analysis";
+import { diffScenario, runCausal } from "../domain/analysis";
 import type { Scenario, VirtualReset } from "../domain/oracle";
-import { fmtMs, mmss } from "../lib/time";
+import { fmtMs, mmss, plural } from "../lib/time";
 import { useApp } from "../store/appStore";
+import { STRESS_038_VIRTUAL_BREACH } from "./Headline";
 import { AnimatedNumber } from "./AnimatedNumber";
 
 interface Link {
@@ -30,11 +31,23 @@ function Counter({ label, value, tone, testId }: { label: string; value: number;
 export function WhatIfPanel() {
   const { cartridge, analysis, scenario, scenarioAnalysis, setScenario, selectedEventId, selectEvent } = useApp();
 
+  const simBaseline = useMemo(() => {
+    if (!cartridge || !analysis) return null;
+    if (!scenario.virtual_breaches || scenario.virtual_breaches.length === 0) return analysis;
+    return runCausal(cartridge.engine, cartridge.seed, {
+      cut: [],
+      virtual_resets: [],
+      virtual_breaches: scenario.virtual_breaches,
+    });
+  }, [cartridge, analysis, scenario.virtual_breaches]);
+
+  const activeView = scenarioAnalysis ?? analysis;
   const links = useMemo<Link[]>(() => {
-    if (!cartridge || !analysis) return [];
+    if (!cartridge || !simBaseline) return [];
     const evT = new Map(cartridge.seed.events.map((e) => [e.id, e.t_ms]));
+    for (const vb of scenario.virtual_breaches ?? []) evT.set(vb.event_id, vb.t_ms);
     const seen = new Map<string, Link>();
-    for (const c of analysis.contaminated) {
+    for (const c of simBaseline.contaminated) {
       c.witness_chain.forEach((id, i) => {
         const key = `${id}>${c.witness_path[i] ?? ""}`;
         if (seen.has(key)) return;
@@ -51,11 +64,12 @@ export function WhatIfPanel() {
       });
     }
     return [...seen.values()].sort((a, b) => a.t_ms - b.t_ms || a.hop - b.hop);
-  }, [cartridge, analysis]);
+  }, [cartridge, simBaseline, scenario.virtual_breaches]);
 
-  if (!cartridge || !analysis) return null;
+  if (!cartridge || !analysis || !simBaseline || !activeView) return null;
   const label = (id: string): string => cartridge.seed.entities.find((e) => e.id === id)?.label ?? id;
-  const diff = scenarioAnalysis ? diffScenario(analysis, scenarioAnalysis) : null;
+  const isStress038 = Boolean(scenario.virtual_breaches?.some((vb) => vb.event_id === STRESS_038_VIRTUAL_BREACH.event_id));
+  const diff = scenarioAnalysis ? diffScenario(simBaseline, scenarioAnalysis) : null;
   const isCut = (id: string): boolean => scenario.cut.includes(id);
   const hasReset = (l: Link): boolean => scenario.virtual_resets.some((v) => v.entity === l.from && v.t_ms === l.resetAt);
 
@@ -92,6 +106,20 @@ export function WhatIfPanel() {
             </span>
             <button onClick={() => toggleCut(selectedContact.event_id)} className="ml-auto rounded bg-slate-800 px-2 py-0.5 ring-1 ring-slate-600 hover:bg-slate-700">
               {isCut(selectedContact.event_id) ? "Restore" : "✂ Cut"}
+            </button>
+          </div>
+        )}
+        {cartridge.id === "038" && !isStress038 && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs text-amber-200">
+            <span>
+              <b>Counterfactual Timing Stress-Test:</b> What if the 34:13 Mako breach happened at 22:40 before robotic resection?
+            </span>
+            <button
+              type="button"
+              onClick={() => setScenario({ cut: [], virtual_resets: [], virtual_breaches: [STRESS_038_VIRTUAL_BREACH] })}
+              className="rounded border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 font-semibold text-amber-100 hover:bg-amber-500/25"
+            >
+              Inject 22:40 breach →
             </button>
           </div>
         )}
@@ -164,7 +192,7 @@ export function WhatIfPanel() {
           {diff ? (
             <>
               <p>
-                Still contaminated: <b>{scenarioAnalysis?.contaminated.length ?? 0}</b> / {analysis.contaminated.length} entities
+                Still contaminated: <b>{scenarioAnalysis?.contaminated.length ?? 0}</b> / {plural(simBaseline.contaminated.length, "entity", "entities")}
                 {diff.breachesPrevented > 0 && <> · breach origins removed: {diff.breachesPrevented}</>}
               </p>
               {diff.saved.length > 0 && <p className="mt-1 text-teal-300">Saved: {diff.saved.map(label).join(", ")}</p>}
@@ -173,7 +201,10 @@ export function WhatIfPanel() {
               </p>
             </>
           ) : (
-            <p>Baseline: {analysis.contaminated.length} contaminated entities, {analysis.protocol.length} protocol breach(es). Pick a link to simulate.</p>
+            <p>
+              Baseline: {plural(simBaseline.contaminated.length, "contaminated entity", "contaminated entities")},{" "}
+              {plural(simBaseline.protocol.length, "protocol breach", "protocol breaches")}. Pick a link to simulate.
+            </p>
           )}
         </div>
         <button
