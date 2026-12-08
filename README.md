@@ -5,6 +5,23 @@
 > *`.rl` is to causal video reasoning what `.srt` is to subtitles.*
 > A 47–62 minute multi-camera surgery weighs 265–335 MB as `.mp4`; its compiled `.rl` causal cartridge weighs ~10–11.5 MB (`23–33×` smaller), boots offline with zero API keys, and answers 4-hop temporal sterility queries in milliseconds with exact video timestamp provenance.
 
+### Why Local-First: the LLM Queries the Graph, Never the Patient Video
+Operating-room footage cannot be sent to a cloud video model: it shows the patient's body, the staff's faces, and it falls under HIPAA / GDPR health-data rules. That disqualifies the obvious "just ask a Video-LLM" approach in a real hospital *before* it even fails on accuracy.
+
+Video2Relate's core value is to **turn the video into a database once, where the video lives, and let every AI question hit the database instead of the video**:
+
+1. **Compile once, on-site.** The `.mp4` is compiled into a `.rl` cartridge: closed-registry role IDs (`surgeon_main`, `circulator`, `mako_robot`, ...), zones, timestamped events and contacts. **No pixels, no frames, no faces** are stored, and timestamps are relative to the start of the surgery (anchored on `2000-01-01`, not the real date).
+2. **Query forever, on the `.rl`.** When an LLM agent needs to check an infection / sterility risk, it calls the read-only MCP server (`relate serve --read-only`) and runs Cypher on the cartridge. It reads *"`circulator` contacted `mako_robot` at 34:13, no `REGLOVE` in between"*, never the patient image. The same holds for the CLI and the in-browser WASM app (the optional `.mp4` replay is opened locally with `URL.createObjectURL` and is never uploaded).
+
+| | Raw OR video (`.mp4`) | Video2Relate cartridge (`.rl`) |
+|---|---|---|
+| Patient / staff images | Yes | **No** (structured events only) |
+| What the LLM agent reads | Nothing (never exposed) | Read-only Cypher results via MCP |
+| Needs to leave the hospital | Never | Optional (it is the only thing that can) |
+| Write access for the agent | — | None (`--read-only`, writes rejected) |
+
+> **Honest scope (prototype vs. hospital deployment).** In this hackathon, the one-time perception step (P2) ran on **public MM-OR research videos** through a cloud VLM (`google/gemini-3.5-flash-lite` via OpenRouter). In a hospital, that single step has to run **on-prem** (open-weights VLM on a local GPU): perception sits behind one interface, `PerceptionProvider` ([`packages/compiler/src/vlm.ts`](packages/compiler/src/vlm.ts)), so it is the only component to swap; graph schema, Cypher queries, web app and MCP server stay unchanged and already run 100% locally today with zero API keys (`make demo`). Two limits remain: event `description` fields are short VLM-written captions (constrained by the closed-registry prompt, but a de-identification pass would be required for clinical use), and if the querying agent is itself a cloud LLM, the query *results* (role IDs, timestamps, captions) leave the site, never the video. With a local LLM, nothing leaves.
+
 ---
 
 ## 1. Use Case
@@ -31,7 +48,7 @@ Video2Relate compiles raw dual-camera `.mp4` videos into portable, air-gapped **
 ## 2. How It Uses Relate
 
 ### Storage Mode Choice & Why Local-First Relate Beats Server Databases
-Hospital operating rooms are air-gapped and privacy-sensitive (HIPAA/GDPR): streaming live multi-camera OR video to a remote cloud graph server is unacceptable. Video2Relate uses a **hybrid dual-runtime architecture** tailored to Relate `v1.5.0` (verified empirically in [`RELATE_GROUND_TRUTH.md`](RELATE_GROUND_TRUTH.md)):
+Hospital operating rooms are privacy-sensitive (HIPAA/GDPR), often with no outbound network: streaming multi-camera OR video to a remote cloud graph server is unacceptable, and so is a server database holding derived patient-care data off-site. Relate is embedded (single-file `.rl`, Node, CLI, browser WASM), so the graph lives next to the video on a hospital workstation, with no database server to operate (see [Why Local-First](#why-local-first-the-llm-queries-the-graph-never-the-patient-video)). Video2Relate uses a **hybrid dual-runtime architecture** tailored to Relate `v1.5.0` (verified empirically in [`RELATE_GROUND_TRUTH.md`](RELATE_GROUND_TRUTH.md)):
 
 1. **Persistent Single-File `.rl` Cartridges (`@relate/relate@1.5.0`):**
    - Each surgery compiles into a self-contained `.rl` bundle (`cartridges/{038,007,008,038-4min}/scene.rl`), versioned alongside the code, opened natively in Node.js (`Database.open(path, { readOnly: true })`) and served over stdio MCP (`relate serve --database cartridges/<id>/scene.rl --mcp stdio --read-only --query-timeout-secs 30`).
