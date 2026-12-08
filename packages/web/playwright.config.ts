@@ -20,8 +20,12 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         viewport: { width: 1440, height: 900 },
-        // Optional override when the bundled browser revision is not installed (e.g. a system Chrome).
-        launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
+        // SwiftShader enables WebGL2 rendering in headless Chromium without physical GPU hardware;
+        // optional PW_CHROMIUM_PATH overrides executable when bundled revision is absent.
+        launchOptions: {
+          ...(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}),
+          args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+        },
       },
     },
   ],

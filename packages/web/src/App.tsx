@@ -162,7 +162,7 @@ export function App() {
           (isDesktop ? (
             <div className="min-h-0 flex-1">
               <Group orientation="vertical" id="v2r-main-split">
-                <Panel defaultSize="48%" minSize="28%">
+                <Panel defaultSize="46%" minSize="28%">
                   <Group orientation="horizontal" id="v2r-top-split">
                     <Panel defaultSize="76%" minSize="45%">
                       <SwimlaneView />
@@ -174,7 +174,7 @@ export function App() {
                   </Group>
                 </Panel>
                 <Separator className="h-[3px] bg-[var(--border-subtle)] transition-colors hover:bg-[var(--accent)] focus-visible:bg-[var(--accent)] focus-visible:outline-none" />
-                <Panel defaultSize="52%" minSize="30%">
+                <Panel defaultSize="54%" minSize="30%">
                   <Workbench />
                 </Panel>
               </Group>
