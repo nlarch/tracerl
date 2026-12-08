@@ -105,14 +105,118 @@ export function hasResetBetween(
 
 const ACTOR_RESET_TYPES: ReadonlySet<EventType> = new Set<EventType>(["REGLOVE", "REGOWN"]);
 
+const PASSIVE_RESET_RE =
+  /\b(remains?\s+(fully\s+)?(prepped\s+and\s+)?(sterile[- ]?)?draped|is\s+(visibly\s+)?covered\s+in|confirmed\s+as\s+(fully\s+)?draped|verified\s+as\s+(fully\s+)?draped|already\s+draped|maintained\s+in\s+sterile\s+position|are\s+pre-draped|are\s+covered\s+with\s+sterile|at\s+the\s+start\s+of\s+the\s+(window|video|recording|procedure)|removes?\s+(her|his|their)\s+sterile\s+gown|lead\s+apron)\b/i;
+
+const POSTOP_START_RE =
+  /\b(transitions?\s+to\s+postoperative|postoperative\s+phase\s+is\s+(ongoing|in\s+progress)|removing\s+the\s+sterile\s+drapes\s+from\s+the\s+patient)\b/i;
+
+const MAKO_CONSOLE_RE =
+  /\b(console|monitor|screen|terminal|computer|workstation|display|navigation\s+display|non-sterile\s+base|non-sterile\s+side|non-sterile\s+portion|non-sterile\s+inner|non-sterile\s+robotic|bottom\s+non-sterile|lower\s+portion\s+of\s+the\s+plastic\s+drape|base\/drape\s+setup|robot\s+base|cables\s+near\s+the\s+mako|outer\s+bay|near\s+bay|near\s+the\s+perimeter|peripheral\s+equipment|equipment\s+controls)\b/i;
+
+const ASEPTIC_GOWN_TIE_RE =
+  /\b(tying|ties|secures?\s+the\s+back|securing.*gown|from\s+behind.*gown|gown\/hood|adjusts?\s+sterile\s+surgical\s+gown)\b/i;
+
+const ASEPTIC_PRESENTATION_RE =
+  /\b(presents?\s+a?\s*sterile|unboxes?\s+and\s+presents|opens?\s+(and\s+hands\s+over|a\s+sterile\s+package)|hands\s+a\s+sterile\s+pack|hands\s+item\s+or\s+interacts\s+near|additional\s+sterile\s+drapes\s+or\s+items\s+near|assisting\s+the\s+scrub\s+nurse\s+with\s+securing.*drape)\b/i;
+
+const PROXIMITY_ONLY_RE =
+  /\b(walks?\s+(near|past)|stands?\s+near|standing\s+near|moves?\s+near|approaches|remains?\s+near|monitors?\s+.*\s+near|supervising|attends?\s+to\s+the\s+mako|moving\s+supply\s+trays\s+near|handling\s+equipment\s+container\s+at\s+room\s+perimeter|unsterile\s+table\s+cart|lower\s+shelf|onto\s+the\s+shelf|supply\s+area|peripheral\s+equipment|equipment\s+in\s+the\s+peripheral|suction\s+tubing\s+along\s+the\s+floor|unsterile\s+drape\s+components|non-sterile\s+side|non-sterile\s+perimeter|computer\s+workstation|computer\s+console)\b/i;
+
+const C_ARM_IMAGING_RE = /\bc-arm\b/i;
+
+export type BoundaryInteractionClass =
+  | "physical_contact"
+  | "aseptic_assist"
+  | "proximity"
+  | "pre_drape_setup"
+  | "postop_undraping";
+
+/**
+ * Returns true if a DRAPE/REGOWN/REGLOVE event description is merely a passive
+ * status observation ("remains draped", "is covered in sterile drapes") or a
+ * de-gowning / lead-apron event rather than an active restorative sterility reset.
+ */
+export function isPassiveResetDescription(description?: string): boolean {
+  if (!description) return false;
+  return PASSIVE_RESET_RE.test(description);
+}
+
+/**
+ * Returns true when an event referencing `mako_robot` actually describes interaction
+ * with the non-sterile Mako navigation console, monitor, cables, or base.
+ */
+export function shouldRemapToMakoConsole(description: string): boolean {
+  return MAKO_CONSOLE_RE.test(description);
+}
+
+/**
+ * Detects the earliest postoperative undraping timestamp (in ms) from surgical events,
+ * or `null` if the recording does not enter a postoperative undraping phase.
+ */
+export function detectPostopStartMs(
+  events: readonly Pick<EventNode, "type" | "t_ms" | "description">[],
+): number | null {
+  let earliest = Infinity;
+  for (const ev of events) {
+    if (POSTOP_START_RE.test(ev.description)) {
+      if (ev.t_ms < earliest) {
+        earliest = ev.t_ms;
+      }
+    }
+  }
+  return Number.isFinite(earliest) ? earliest : null;
+}
+
+/**
+ * Classifies a candidate contact between two entities when one side is non-sterile
+ * and the other side is sterile, separating true intraoperative physical sterile-field
+ * breaches from routine clinical duties, proximity observations, pre-drape setup,
+ * and post-operative undraping.
+ */
+export function classifyBoundaryInteraction(options: {
+  eventType: EventType;
+  description: string;
+  nonSterileId: string;
+  sterileId: string;
+  nonSterilePolicy: SterilePolicy;
+  t_ms: number;
+  postopStartMs: number | null;
+}): BoundaryInteractionClass {
+  const { eventType, description, nonSterilePolicy, t_ms, postopStartMs } = options;
+  if (postopStartMs !== null && t_ms >= postopStartMs) {
+    return "postop_undraping";
+  }
+  if (eventType === "BREACH_SUSPECT") {
+    return "physical_contact";
+  }
+  // Pre-drape setup: undraped after_event:DRAPE equipment (e.g., mako_robot / c_arm)
+  // positioned by surgical staff prior to draping is setup, not a sterile breach.
+  if (nonSterilePolicy === "after_event:DRAPE") {
+    return "pre_drape_setup";
+  }
+  if (ASEPTIC_GOWN_TIE_RE.test(description) || ASEPTIC_PRESENTATION_RE.test(description)) {
+    return "aseptic_assist";
+  }
+  if (PROXIMITY_ONLY_RE.test(description) || C_ARM_IMAGING_RE.test(description)) {
+    return "proximity";
+  }
+  // Routine outer-bay / non-sterile positioning of Mako unit near end of setup/procedure
+  if (/\binteracts\s+with\s+the\s+mako\s+robotic\s+arm\s+positioning\b/i.test(description)) {
+    return "proximity";
+  }
+  return "physical_contact";
+}
+
 /**
  * Extracts sorted, deduplicated reset timestamps (`REPLACE | STERILIZE | REGLOVE | REGOWN | DRAPE`)
  * per entity from canonical events and `INVOLVES` edges.
  * - `REGLOVE` / `REGOWN` reset the `actor` entity.
  * - `DRAPE` / `STERILIZE` / `REPLACE` reset `target` entities (or `actor` if no targets exist).
+ * - Passive status confirmations ("remains draped", "is visibly covered") and de-gowning are excluded.
  */
 export function extractEntityResets(
-  events: readonly Pick<EventNode, "id" | "type" | "t_ms">[],
+  events: readonly (Pick<EventNode, "id" | "type" | "t_ms"> & { description?: string })[],
   involves: readonly InvolvesEdge[],
 ): Map<string, number[]> {
   const involvesByEvent = new Map<string, InvolvesEdge[]>();
@@ -137,6 +241,9 @@ export function extractEntityResets(
 
   for (const ev of events) {
     if (!RESET_EVENT_TYPES.has(ev.type)) {
+      continue;
+    }
+    if (isPassiveResetDescription(ev.description)) {
       continue;
     }
     const edges = involvesByEvent.get(ev.id) ?? [];

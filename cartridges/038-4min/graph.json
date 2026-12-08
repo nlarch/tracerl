@@ -9,7 +9,7 @@
     "vlm_model": "google/gemini-3.5-flash",
     "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
     "registry_version": "0.1.0",
-    "compiled_at": "2026-12-07T23:02:26.281Z",
+    "compiled_at": "2026-12-08T00:00:00.000Z",
     "healing_fixes_count": 1
   },
   "entities": [
@@ -68,15 +68,22 @@
       "reset_ms": []
     },
     {
+      "id": "mako_console",
+      "kind": "Equipment",
+      "role": "Mako navigation console & monitor (non-sterile)",
+      "visual_signature": "Non-sterile rolling computer console, touchscreen navigation monitor, and lower robot base operated from outer perimeter",
+      "sterile_field": false,
+      "sterile_from_ms": null,
+      "reset_ms": []
+    },
+    {
       "id": "mako_robot",
       "kind": "Equipment",
       "role": "Stryker Mako robotic arm",
       "visual_signature": "Articulated white/grey robotic arm; becomes sterile once covered in clear sterile drape",
       "sterile_field": true,
       "sterile_from_ms": 0,
-      "reset_ms": [
-        0
-      ]
+      "reset_ms": []
     },
     {
       "id": "mayo_stand",
@@ -94,10 +101,7 @@
       "visual_signature": "Exposed orthopedic joint area framed by sterile surgical drapes on operating table",
       "sterile_field": true,
       "sterile_from_ms": 45000,
-      "reset_ms": [
-        45000,
-        135000
-      ]
+      "reset_ms": []
     },
     {
       "id": "retractor",
@@ -19828,14 +19832,6 @@
       "event_id": "038-4min-ev-0024",
       "camera": "B",
       "confidence": 0.9
-    },
-    {
-      "from": "circulator",
-      "to": "instrument_table",
-      "t_ms": 111000,
-      "event_id": "038-4min-ev-0025",
-      "camera": "B",
-      "confidence": 0.85
     },
     {
       "from": "surgeon_assist",

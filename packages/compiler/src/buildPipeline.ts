@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import {
   HealingReportSchema,
@@ -51,6 +51,8 @@ export interface BuildFromCacheOptions {
   embedder?: Embedder;
   maxHealPasses?: number;
   healer?: HealingHook;
+  /** Preserve video_file, video_sha256, video_size_bytes, duration_ms from existing outDir/manifest.json if present. */
+  preserveExistingMeta?: boolean;
 }
 
 export interface BuildResult {
@@ -65,15 +67,21 @@ export interface BuildResult {
  * Requires zero API keys and produces byte-identical `graph.json` across runs.
  */
 export async function buildFromCache(options: BuildFromCacheOptions): Promise<BuildResult> {
+  const existingManifestPath = join(options.outDir, "manifest.json");
+  const existingMeta =
+    options.preserveExistingMeta && existsSync(existingManifestPath)
+      ? (JSON.parse(readFileSync(existingManifestPath, "utf8")) as Partial<Manifest>)
+      : null;
+
   const {
     cacheDir,
     registryPath,
     outDir,
     cartridgeId = basename(cacheDir),
-    videoFile = `${basename(cacheDir)}.mp4`,
-    videoSha256 = "cached-offline-build",
-    videoSizeBytes = 0,
-    compiledAt = "2026-12-07T00:00:00.000Z",
+    videoFile = existingMeta?.video_file ?? `${basename(cacheDir)}.mp4`,
+    videoSha256 = existingMeta?.video_sha256 ?? "cached-offline-build",
+    videoSizeBytes = existingMeta?.video_size_bytes ?? 0,
+    compiledAt = "2026-12-08T00:00:00.000Z",
     embedder = createMockEmbedder(),
     maxHealPasses = 2,
     healer,
@@ -82,7 +90,7 @@ export async function buildFromCache(options: BuildFromCacheOptions): Promise<Bu
   const registry = loadRegistry(registryPath);
   const { outputs, vlmModel, promptHash } = loadCachedVlmOutputs(cacheDir);
   const maxWinEnd = outputs.reduce((mx, w) => Math.max(mx, w.t_end_ms), 0);
-  const durationMs = options.durationMs ?? maxWinEnd;
+  const durationMs = options.durationMs ?? existingMeta?.duration_ms ?? maxWinEnd;
 
   const { graph: mergedGraph, rejectedUnknownIds } = await mergeWindowsToCanonicalGraph({
     cartridgeId,

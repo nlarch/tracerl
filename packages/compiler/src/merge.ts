@@ -1,10 +1,14 @@
 import {
   CanonicalGraphSchema,
+  classifyBoundaryInteraction,
   computeSterileFromMs,
   createMockEmbedder,
+  detectPostopStartMs,
   extractEntityResets,
+  isBreachContact,
   isKnownEntity,
   msToAnchoredIso,
+  shouldRemapToMakoConsole,
   type Camera,
   type CanonicalGraph,
   type ContactEdge,
@@ -76,6 +80,8 @@ export async function mergeWindowsToCanonicalGraph(
   } = options;
 
   const zoneIdSet = new Set(registry.zones.map((z) => z.id));
+  const hasMakoConsole = isKnownEntity(registry, "mako_console");
+  const registryById = new Map(registry.entities.map((e) => [e.id, e]));
   const rejectedSet = new Set<string>();
   const validCandidates: CandidateEvent[] = [];
 
@@ -116,8 +122,21 @@ export async function mergeWindowsToCanonicalGraph(
         bad = true;
       }
       if (!bad) {
+        // Disambiguate non-sterile Mako navigation console/monitor/base from the sterile draped robotic arm
+        // when operated by non-sterile perimeter staff (circulator / anesthesiologist).
+        const actorPolicy = registryById.get(ev.actor)?.sterile_policy;
+        const remapConsole =
+          hasMakoConsole &&
+          actorPolicy === "never_sterile" &&
+          ev.type !== "BREACH_SUSPECT" &&
+          ev.type !== "DRAPE" &&
+          shouldRemapToMakoConsole(ev.description);
+        const mappedActor = remapConsole && ev.actor === "mako_robot" ? "mako_console" : ev.actor;
+        const mappedTargets = remapConsole
+          ? entityTargets.map((t) => (t === "mako_robot" ? "mako_console" : t))
+          : entityTargets;
         validCandidates.push({
-          event: { ...ev, zone: resolvedZone, targets: [...entityTargets].sort() },
+          event: { ...ev, actor: mappedActor, zone: resolvedZone, targets: [...mappedTargets].sort() },
           window_id: win.window_id,
         });
       }
@@ -185,7 +204,7 @@ export async function mergeWindowsToCanonicalGraph(
   const embeddings = await embedder.embedBatch(merged.map((m) => m.event.description));
   const eventNodes: EventNode[] = [];
   const involves: InvolvesEdge[] = [];
-  const contacts: ContactEdge[] = [];
+  const rawContacts: Array<ContactEdge & { eventType: VlmEvent["type"]; description: string }> = [];
   const openZoneEntries = new Map<string, { zone_id: string; from_ms: number; camera: Camera }>();
   const inZones: InZoneEdge[] = [];
 
@@ -224,13 +243,15 @@ export async function mergeWindowsToCanonicalGraph(
     if (isContactEvent && ev.targets.length > 0) {
       for (const target of ev.targets) {
         if (target === ev.actor) continue;
-        contacts.push({
+        rawContacts.push({
           from: ev.actor,
           to: target,
           t_ms: ev.t_ms,
           event_id: id,
           camera: ev.camera,
           confidence: ev.confidence,
+          eventType: ev.type,
+          description: ev.description,
         });
       }
       if (ev.type === "HANDOVER" && ev.targets.length > 1) {
@@ -239,13 +260,15 @@ export async function mergeWindowsToCanonicalGraph(
             const ta = ev.targets[a];
             const tb = ev.targets[b];
             if (ta && tb) {
-              contacts.push({
+              rawContacts.push({
                 from: ta,
                 to: tb,
                 t_ms: ev.t_ms,
                 event_id: id,
                 camera: ev.camera,
                 confidence: ev.confidence,
+                eventType: ev.type,
+                description: ev.description,
               });
             }
           }
@@ -323,6 +346,45 @@ export async function mergeWindowsToCanonicalGraph(
         reset_ms: resetsByEntity.get(reg.id) ?? [],
       };
     });
+
+  // Filter non-breach routine boundary observations (proximity, aseptic gown-tie / peel-pack,
+  // pre-drape robot positioning, postoperative undraping) from contamination-transmitting CONTACT edges.
+  // All Event nodes & INVOLVES edges remain preserved in the graph for full provenance & Q2 search.
+  const entityById = new Map(entities.map((e) => [e.id, e]));
+  const postopStartMs = detectPostopStartMs(eventNodes);
+  const contacts: ContactEdge[] = [];
+  for (const rc of rawContacts) {
+    const entA = entityById.get(rc.from);
+    const entB = entityById.get(rc.to);
+    if (entA && entB) {
+      const breachCheck = isBreachContact(entA, entB, rc.t_ms);
+      if (breachCheck.breach) {
+        const nonSterileId = breachCheck.nonSterileSide === "a" ? rc.from : rc.to;
+        const sterileId = breachCheck.sterileSide === "a" ? rc.from : rc.to;
+        const nonSterilePolicy = registryById.get(nonSterileId)?.sterile_policy ?? "never_sterile";
+        const cls = classifyBoundaryInteraction({
+          eventType: rc.eventType,
+          description: rc.description,
+          nonSterileId,
+          sterileId,
+          nonSterilePolicy,
+          t_ms: rc.t_ms,
+          postopStartMs,
+        });
+        if (cls !== "physical_contact") {
+          continue;
+        }
+      }
+    }
+    contacts.push({
+      from: rc.from,
+      to: rc.to,
+      t_ms: rc.t_ms,
+      event_id: rc.event_id,
+      camera: rc.camera,
+      confidence: rc.confidence,
+    });
+  }
 
   const graph = CanonicalGraphSchema.parse({
     cartridge: {

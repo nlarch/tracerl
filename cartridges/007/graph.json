@@ -9,7 +9,7 @@
     "vlm_model": "google/gemini-3.5-flash-lite",
     "prompt_hash": "697e0021001bebc5f754e0990cbc523effb54a503876979f73fcd77426f4e7fc",
     "registry_version": "0.1.0",
-    "compiled_at": "2026-12-07T23:19:45.702Z",
+    "compiled_at": "2026-12-08T00:00:00.000Z",
     "healing_fixes_count": 4
   },
   "entities": [
@@ -65,9 +65,16 @@
       "visual_signature": "Large blue-draped rectangular table holding orthopedic trays",
       "sterile_field": true,
       "sterile_from_ms": 0,
-      "reset_ms": [
-        1000
-      ]
+      "reset_ms": []
+    },
+    {
+      "id": "mako_console",
+      "kind": "Equipment",
+      "role": "Mako navigation console & monitor (non-sterile)",
+      "visual_signature": "Non-sterile rolling computer console, touchscreen navigation monitor, and lower robot base operated from outer perimeter",
+      "sterile_field": false,
+      "sterile_from_ms": null,
+      "reset_ms": []
     },
     {
       "id": "mako_robot",
@@ -80,12 +87,6 @@
         978000,
         991000,
         1620000,
-        1665000,
-        1800000,
-        1980000,
-        2160000,
-        2520000,
-        2745000,
         3105000
       ]
     },
@@ -97,7 +98,6 @@
       "sterile_field": true,
       "sterile_from_ms": 0,
       "reset_ms": [
-        1000,
         45000
       ]
     },
@@ -117,10 +117,7 @@
         1512000,
         1530600,
         1538000,
-        1800000,
-        1980000,
         2160000,
-        2745000,
         3105000,
         3375500,
         3390000,
@@ -181485,14 +181482,6 @@
       "confidence": 0.9
     },
     {
-      "from": "surgeon_assist",
-      "to": "mako_robot",
-      "t_ms": 153000,
-      "event_id": "007-ev-0010",
-      "camera": "A",
-      "confidence": 0.88
-    },
-    {
       "from": "scrub_nurse",
       "to": "instrument_table",
       "t_ms": 174000,
@@ -181533,22 +181522,6 @@
       "confidence": 0.95
     },
     {
-      "from": "surgeon_main",
-      "to": "mako_robot",
-      "t_ms": 231000,
-      "event_id": "007-ev-0018",
-      "camera": "A",
-      "confidence": 0.92
-    },
-    {
-      "from": "scrub_nurse",
-      "to": "mako_robot",
-      "t_ms": 236000,
-      "event_id": "007-ev-0019",
-      "camera": "AB",
-      "confidence": 0.85
-    },
-    {
       "from": "scrub_nurse",
       "to": "instrument_table",
       "t_ms": 242000,
@@ -181557,36 +181530,12 @@
       "confidence": 0.94
     },
     {
-      "from": "surgeon_main",
-      "to": "mako_robot",
-      "t_ms": 268000,
-      "event_id": "007-ev-0022",
-      "camera": "A",
-      "confidence": 0.93
-    },
-    {
       "from": "scrub_nurse",
       "to": "mayo_stand",
       "t_ms": 270000,
       "event_id": "007-ev-0023",
       "camera": "B",
       "confidence": 0.95
-    },
-    {
-      "from": "surgeon_assist",
-      "to": "mako_robot",
-      "t_ms": 276000,
-      "event_id": "007-ev-0024",
-      "camera": "AB",
-      "confidence": 0.92
-    },
-    {
-      "from": "surgeon_assist",
-      "to": "mako_robot",
-      "t_ms": 291000,
-      "event_id": "007-ev-0025",
-      "camera": "A",
-      "confidence": 0.93
     },
     {
       "from": "scrub_nurse",
@@ -181814,7 +181763,7 @@
     },
     {
       "from": "circulator",
-      "to": "mako_robot",
+      "to": "mako_console",
       "t_ms": 490000,
       "event_id": "007-ev-0056",
       "camera": "A",
@@ -181829,36 +181778,12 @@
       "confidence": 0.9
     },
     {
-      "from": "surgeon_main",
-      "to": "mako_robot",
-      "t_ms": 512000,
-      "event_id": "007-ev-0059",
-      "camera": "AB",
-      "confidence": 0.93
-    },
-    {
       "from": "scrub_nurse",
       "to": "implant_tray",
       "t_ms": 525000,
       "event_id": "007-ev-0060",
       "camera": "B",
       "confidence": 0.91
-    },
-    {
-      "from": "surgeon_main",
-      "to": "mako_robot",
-      "t_ms": 538000,
-      "event_id": "007-ev-0061",
-      "camera": "AB",
-      "confidence": 0.92
-    },
-    {
-      "from": "surgeon_main",
-      "to": "mako_robot",
-      "t_ms": 541200,
-      "event_id": "007-ev-0062",
-      "camera": "AB",
-      "confidence": 0.95
     },
     {
       "from": "scrub_nurse",
@@ -181877,14 +181802,6 @@
       "confidence": 0.9
     },
     {
-      "from": "surgeon_main",
-      "to": "mako_robot",
-      "t_ms": 546000,
-      "event_id": "007-ev-0065",
-      "camera": "AB",
-      "confidence": 0.94
-    },
-    {
       "from": "scrub_nurse",
       "to": "mayo_stand",
       "t_ms": 549500,
@@ -181893,28 +181810,12 @@
       "confidence": 0.93
     },
     {
-      "from": "surgeon_main",
-      "to": "mako_robot",
-      "t_ms": 553000,
-      "event_id": "007-ev-0067",
-      "camera": "AB",
-      "confidence": 0.95
-    },
-    {
       "from": "scrub_nurse",
       "to": "suction_tube",
       "t_ms": 555000,
       "event_id": "007-ev-0068",
       "camera": "B",
       "confidence": 0.91
-    },
-    {
-      "from": "surgeon_main",
-      "to": "mako_robot",
-      "t_ms": 558500,
-      "event_id": "007-ev-0069",
-      "camera": "AB",
-      "confidence": 0.94
     },
     {
       "from": "scrub_nurse",
@@ -181933,36 +181834,12 @@
       "confidence": 0.9
     },
     {
-      "from": "surgeon_main",
-      "to": "mako_robot",
-      "t_ms": 615000,
-      "event_id": "007-ev-0073",
-      "camera": "AB",
-      "confidence": 0.96
-    },
-    {
       "from": "scrub_nurse",
       "to": "implant_tray",
       "t_ms": 624000,
       "event_id": "007-ev-0074",
       "camera": "B",
       "confidence": 0.94
-    },
-    {
-      "from": "circulator",
-      "to": "implant_tray",
-      "t_ms": 632000,
-      "event_id": "007-ev-0076",
-      "camera": "B",
-      "confidence": 0.9
-    },
-    {
-      "from": "circulator",
-      "to": "implant_tray",
-      "t_ms": 634000,
-      "event_id": "007-ev-0077",
-      "camera": "B",
-      "confidence": 0.9
     },
     {
       "from": "scrub_nurse",
@@ -181979,22 +181856,6 @@
       "event_id": "007-ev-0078",
       "camera": "AB",
       "confidence": 0.92
-    },
-    {
-      "from": "circulator",
-      "to": "implant_tray",
-      "t_ms": 651000,
-      "event_id": "007-ev-0079",
-      "camera": "B",
-      "confidence": 0.88
-    },
-    {
-      "from": "circulator",
-      "to": "implant_tray",
-      "t_ms": 657000,
-      "event_id": "007-ev-0080",
-      "camera": "B",
-      "confidence": 0.89
     },
     {
       "from": "scrub_nurse",
@@ -182021,22 +181882,6 @@
       "confidence": 0.9
     },
     {
-      "from": "surgeon_main",
-      "to": "mako_robot",
-      "t_ms": 693000,
-      "event_id": "007-ev-0084",
-      "camera": "AB",
-      "confidence": 0.92
-    },
-    {
-      "from": "surgeon_main",
-      "to": "mako_robot",
-      "t_ms": 702000,
-      "event_id": "007-ev-0085",
-      "camera": "A",
-      "confidence": 0.94
-    },
-    {
       "from": "scrub_nurse",
       "to": "implant_tray",
       "t_ms": 713000,
@@ -182051,14 +181896,6 @@
       "event_id": "007-ev-0087",
       "camera": "B",
       "confidence": 0.92
-    },
-    {
-      "from": "surgeon_main",
-      "to": "mako_robot",
-      "t_ms": 725000,
-      "event_id": "007-ev-0088",
-      "camera": "AB",
-      "confidence": 0.95
     },
     {
       "from": "scrub_nurse",
@@ -182222,14 +182059,6 @@
     },
     {
       "from": "scrub_nurse",
-      "to": "mako_robot",
-      "t_ms": 951000,
-      "event_id": "007-ev-0114",
-      "camera": "AB",
-      "confidence": 0.92
-    },
-    {
-      "from": "scrub_nurse",
       "to": "instrument_table",
       "t_ms": 955000,
       "event_id": "007-ev-0115",
@@ -182309,14 +182138,6 @@
       "confidence": 0.93
     },
     {
-      "from": "circulator",
-      "to": "mayo_stand",
-      "t_ms": 1052000,
-      "event_id": "007-ev-0129",
-      "camera": "B",
-      "confidence": 0.88
-    },
-    {
       "from": "scrub_nurse",
       "to": "mayo_stand",
       "t_ms": 1060000,
@@ -182371,14 +182192,6 @@
       "event_id": "007-ev-0138",
       "camera": "B",
       "confidence": 0.92
-    },
-    {
-      "from": "circulator",
-      "to": "surgeon_main",
-      "t_ms": 1152000,
-      "event_id": "007-ev-0140",
-      "camera": "AB",
-      "confidence": 0.94
     },
     {
       "from": "scrub_nurse",
@@ -182485,14 +182298,6 @@
       "confidence": 0.92
     },
     {
-      "from": "circulator",
-      "to": "surgeon_assist",
-      "t_ms": 1344000,
-      "event_id": "007-ev-0159",
-      "camera": "B",
-      "confidence": 0.94
-    },
-    {
       "from": "scrub_nurse",
       "to": "mayo_stand",
       "t_ms": 1350000,
@@ -182573,14 +182378,6 @@
       "confidence": 0.88
     },
     {
-      "from": "circulator",
-      "to": "instrument_table",
-      "t_ms": 1433000,
-      "event_id": "007-ev-0174",
-      "camera": "AB",
-      "confidence": 0.85
-    },
-    {
       "from": "scrub_nurse",
       "to": "instrument_table",
       "t_ms": 1445000,
@@ -182627,14 +182424,6 @@
       "event_id": "007-ev-0183",
       "camera": "B",
       "confidence": 0.92
-    },
-    {
-      "from": "circulator",
-      "to": "patient_site",
-      "t_ms": 1502000,
-      "event_id": "007-ev-0184",
-      "camera": "AB",
-      "confidence": 0.88
     },
     {
       "from": "scrub_nurse",
@@ -182702,7 +182491,7 @@
     },
     {
       "from": "circulator",
-      "to": "mako_robot",
+      "to": "mako_console",
       "t_ms": 1601000,
       "event_id": "007-ev-0198",
       "camera": "B",
@@ -183142,7 +182931,7 @@
     },
     {
       "from": "circulator",
-      "to": "mako_robot",
+      "to": "mako_console",
       "t_ms": 2271000,
       "event_id": "007-ev-0272",
       "camera": "AB",
@@ -183246,7 +183035,7 @@
     },
     {
       "from": "circulator",
-      "to": "mako_robot",
+      "to": "mako_console",
       "t_ms": 2368100,
       "event_id": "007-ev-0284",
       "camera": "AB",
@@ -183358,7 +183147,7 @@
     },
     {
       "from": "circulator",
-      "to": "mako_robot",
+      "to": "mako_console",
       "t_ms": 2515000,
       "event_id": "007-ev-0300",
       "camera": "A",
@@ -183469,14 +183258,6 @@
       "confidence": 0.92
     },
     {
-      "from": "circulator",
-      "to": "instrument_table",
-      "t_ms": 2645000,
-      "event_id": "007-ev-0317",
-      "camera": "B",
-      "confidence": 0.85
-    },
-    {
       "from": "scrub_nurse",
       "to": "implant_tray",
       "t_ms": 2656000,
@@ -183563,14 +183344,6 @@
       "event_id": "007-ev-0331",
       "camera": "B",
       "confidence": 0.96
-    },
-    {
-      "from": "circulator",
-      "to": "mako_robot",
-      "t_ms": 2772000,
-      "event_id": "007-ev-0332",
-      "camera": "A",
-      "confidence": 0.91
     },
     {
       "from": "scrub_nurse",
@@ -183749,14 +183522,6 @@
       "confidence": 0.93
     },
     {
-      "from": "circulator",
-      "to": "instrument_table",
-      "t_ms": 2996000,
-      "event_id": "007-ev-0358",
-      "camera": "AB",
-      "confidence": 0.91
-    },
-    {
       "from": "scrub_nurse",
       "to": "implant_tray",
       "t_ms": 3004000,
@@ -183790,7 +183555,7 @@
     },
     {
       "from": "circulator",
-      "to": "mako_robot",
+      "to": "mako_console",
       "t_ms": 3026000,
       "event_id": "007-ev-0364",
       "camera": "AB",
@@ -183867,14 +183632,6 @@
       "event_id": "007-ev-0377",
       "camera": "AB",
       "confidence": 0.93
-    },
-    {
-      "from": "circulator",
-      "to": "mako_robot",
-      "t_ms": 3115000,
-      "event_id": "007-ev-0378",
-      "camera": "AB",
-      "confidence": 0.9
     },
     {
       "from": "scrub_nurse",
@@ -184061,14 +183818,6 @@
       "confidence": 0.9
     },
     {
-      "from": "circulator",
-      "to": "implant_tray",
-      "t_ms": 3296200,
-      "event_id": "007-ev-0404",
-      "camera": "B",
-      "confidence": 0.91
-    },
-    {
       "from": "scrub_nurse",
       "to": "instrument_table",
       "t_ms": 3305500,
@@ -184083,14 +183832,6 @@
       "event_id": "007-ev-0406",
       "camera": "AB",
       "confidence": 0.92
-    },
-    {
-      "from": "circulator",
-      "to": "implant_tray",
-      "t_ms": 3328000,
-      "event_id": "007-ev-0407",
-      "camera": "B",
-      "confidence": 0.9
     },
     {
       "from": "surgeon_main",
@@ -184261,14 +184002,6 @@
       "confidence": 0.93
     },
     {
-      "from": "circulator",
-      "to": "patient_site",
-      "t_ms": 3508000,
-      "event_id": "007-ev-0432",
-      "camera": "AB",
-      "confidence": 0.93
-    },
-    {
       "from": "scrub_nurse",
       "to": "mayo_stand",
       "t_ms": 3518000,
@@ -184294,7 +184027,7 @@
     },
     {
       "from": "circulator",
-      "to": "mako_robot",
+      "to": "mako_console",
       "t_ms": 3557000,
       "event_id": "007-ev-0437",
       "camera": "AB",
@@ -184341,14 +184074,6 @@
       "confidence": 0.92
     },
     {
-      "from": "circulator",
-      "to": "mako_robot",
-      "t_ms": 3612000,
-      "event_id": "007-ev-0443",
-      "camera": "B",
-      "confidence": 0.91
-    },
-    {
       "from": "scrub_nurse",
       "to": "implant_tray",
       "t_ms": 3615200,
@@ -184390,7 +184115,7 @@
     },
     {
       "from": "circulator",
-      "to": "mako_robot",
+      "to": "mako_console",
       "t_ms": 3668000,
       "event_id": "007-ev-0450",
       "camera": "AB",
@@ -185021,7 +184746,7 @@
     },
     {
       "event_id": "007-ev-0056",
-      "entity_id": "mako_robot",
+      "entity_id": "mako_console",
       "role": "target"
     },
     {
@@ -186456,7 +186181,7 @@
     },
     {
       "event_id": "007-ev-0198",
-      "entity_id": "mako_robot",
+      "entity_id": "mako_console",
       "role": "target"
     },
     {
@@ -187201,7 +186926,7 @@
     },
     {
       "event_id": "007-ev-0272",
-      "entity_id": "mako_robot",
+      "entity_id": "mako_console",
       "role": "target"
     },
     {
@@ -187336,7 +187061,7 @@
     },
     {
       "event_id": "007-ev-0284",
-      "entity_id": "mako_robot",
+      "entity_id": "mako_console",
       "role": "target"
     },
     {
@@ -187496,7 +187221,7 @@
     },
     {
       "event_id": "007-ev-0300",
-      "entity_id": "mako_robot",
+      "entity_id": "mako_console",
       "role": "target"
     },
     {
@@ -188136,7 +187861,7 @@
     },
     {
       "event_id": "007-ev-0364",
-      "entity_id": "mako_robot",
+      "entity_id": "mako_console",
       "role": "target"
     },
     {
@@ -188871,7 +188596,7 @@
     },
     {
       "event_id": "007-ev-0437",
-      "entity_id": "mako_robot",
+      "entity_id": "mako_console",
       "role": "target"
     },
     {
@@ -189001,7 +188726,7 @@
     },
     {
       "event_id": "007-ev-0450",
-      "entity_id": "mako_robot",
+      "entity_id": "mako_console",
       "role": "target"
     },
     {

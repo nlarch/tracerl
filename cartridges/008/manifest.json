@@ -4,17 +4,17 @@
   "video_sha256": "cef0edfd295078a38ac87456c55f43ab8949622304fe8e28c26adaf22a357b7e",
   "video_size_bytes": 345242868,
   "duration_ms": 3649000,
-  "graph_sha256": "516b4537d4070b36d42df1bb43608b77b91544d1f53f1a5eef156fbb2211a004",
-  "seed_size_bytes": 760550,
-  "rl_size_bytes": 10850304,
-  "compression_ratio": 31.82,
+  "graph_sha256": "9f0892c7b3915c727ac2c1a093f377ba8a3e8794ba3e574467f654874c299a73",
+  "seed_size_bytes": 759089,
+  "rl_size_bytes": 10842112,
+  "compression_ratio": 31.84,
   "counts": {
-    "entities": 16,
+    "entities": 17,
     "zones": 4,
     "windows": 81,
     "events": 468,
-    "contacts": 397,
+    "contacts": 382,
     "corrections": 0
   },
-  "compiled_at": "2026-12-07T23:23:02.625Z"
+  "compiled_at": "2026-12-08T00:00:00.000Z"
 }

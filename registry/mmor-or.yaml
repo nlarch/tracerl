@@ -62,6 +62,12 @@ entities:
     visual_signature: "Articulated white/grey robotic arm; becomes sterile once covered in clear sterile drape"
     sterile_policy: after_event:DRAPE
     critical_target: true
+  - id: mako_console
+    kind: Equipment
+    role: "Mako navigation console & monitor (non-sterile)"
+    visual_signature: "Non-sterile rolling computer console, touchscreen navigation monitor, and lower robot base operated from outer perimeter"
+    sterile_policy: never_sterile
+    critical_target: false
   - id: mayo_stand
     kind: Equipment
     role: "Mayo instrument stand"

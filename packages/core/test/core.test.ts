@@ -9,18 +9,22 @@ import {
   VlmWindowOutputSchema,
   assertKnownEntity,
   assertKnownZone,
+  classifyBoundaryInteraction,
   computeSterileFromMs,
   cosineSimilarity,
   createEmbedder,
   createMockEmbedder,
+  detectPostopStartMs,
   extractEntityResets,
   hasResetBetween,
   isBreachContact,
   isKnownEntity,
+  isPassiveResetDescription,
   isSterileAt,
   loadRegistry,
   mergeVirtualResets,
   msToAnchoredIso,
+  shouldRemapToMakoConsole,
   oracleAllContaminated,
   oracleBreaches,
   oraclePropagation,
@@ -463,5 +467,70 @@ describe("packages/core oracle edge-case regressions (T0.4)", () => {
     expect(() =>
       oraclePropagation(graph, { sourceEntity: "nonexistent", t0: 0 }),
     ).toThrow(/Unknown sourceEntity/);
+  });
+
+  it("separates real sterile breaches from routine perimeter/console/postop interactions and passive DRAPE statuses", () => {
+    expect(isPassiveResetDescription("The Mako robotic arm is covered in its sterile protective drape.")).toBe(true);
+    expect(isPassiveResetDescription("Patient site remains draped in sterile surgical drapes.")).toBe(true);
+    expect(isPassiveResetDescription("The scrub nurse removes her sterile gown and gloves.")).toBe(true);
+    expect(isPassiveResetDescription("Scrub nurse begins sterile draping of the Mako robotic arm.")).toBe(false);
+
+    expect(shouldRemapToMakoConsole("The non-sterile circulator touches the Mako robot console screen.")).toBe(true);
+    expect(shouldRemapToMakoConsole("The non-sterile circulator touches the draped Mako robot, posing a potential sterile field breach.")).toBe(false);
+
+    expect(
+      detectPostopStartMs([
+        { type: "PHASE", t_ms: 60_000, description: "Preparation phase" },
+        { type: "PHASE", t_ms: 2_262_000, description: "The surgical phase transitions to postoperative as the patient is undraped." },
+      ]),
+    ).toBe(2_262_000);
+
+    expect(
+      classifyBoundaryInteraction({
+        eventType: "BREACH_SUSPECT",
+        description: "The non-sterile circulator touches the draped Mako robot, posing a potential sterile field breach.",
+        nonSterileId: "circulator",
+        sterileId: "mako_robot",
+        nonSterilePolicy: "never_sterile",
+        t_ms: 2_053_000,
+        postopStartMs: 2_261_000,
+      }),
+    ).toBe("physical_contact");
+
+    expect(
+      classifyBoundaryInteraction({
+        eventType: "CONTACT",
+        description: "The non-sterile circulating nurse secures the back of the main surgeon's gown",
+        nonSterileId: "circulator",
+        sterileId: "surgeon_main",
+        nonSterilePolicy: "never_sterile",
+        t_ms: 655_000,
+        postopStartMs: 2_261_000,
+      }),
+    ).toBe("aseptic_assist");
+
+    expect(
+      classifyBoundaryInteraction({
+        eventType: "CONTACT",
+        description: "Circulator walks near the instrument table area.",
+        nonSterileId: "circulator",
+        sterileId: "mayo_stand",
+        nonSterilePolicy: "never_sterile",
+        t_ms: 1_000_000,
+        postopStartMs: null,
+      }),
+    ).toBe("proximity");
+
+    expect(
+      classifyBoundaryInteraction({
+        eventType: "CONTACT",
+        description: "The circulator assists in removing the sterile drapes from the patient.",
+        nonSterileId: "circulator",
+        sterileId: "patient_site",
+        nonSterilePolicy: "never_sterile",
+        t_ms: 2_261_000,
+        postopStartMs: 2_261_000,
+      }),
+    ).toBe("postop_undraping");
   });
 });

@@ -144,6 +144,7 @@ export async function runCli(argv: readonly string[]): Promise<CliResult> {
         cartridgeId: flags.get("id"),
         maxHealPasses: Number(flags.get("max-heal-passes") ?? 2),
         embedder: resolveCliEmbedder(flags.get("embedder")),
+        preserveExistingMeta: flags.get("preserve-meta") === "true",
       });
       return {
         exitCode: 0,
