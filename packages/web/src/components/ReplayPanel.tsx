@@ -4,7 +4,6 @@ import { shortEntityLabel } from "../lib/labels";
 import { checkVideoDuration, checkVideoFile, clipFor, type VideoCheck } from "../lib/replay";
 import { mmss, plural } from "../lib/time";
 import { useApp } from "../store/appStore";
-import { InlineRelateCypher } from "./InlineRelateCypher";
 import { OrSpatialMap, type SpatialHop } from "./OrSpatialMap";
 import { CameraBadge, ProvenancePanel } from "./ProvenancePanel";
 import { Badge } from "./ui/Badge";
@@ -33,9 +32,9 @@ interface ChainEntry {
 }
 
 /**
- * Unified 2-column Relate Explorer:
- * - Left rail: Causal Chain Stepper + Compact Video Provenance + Live Executable Relate Cypher 25
- * - Right stage: Connected Relate Graph / 2D OR Floorplan (+ optional local .mp4 sync)
+ * Clean 2-column viewer stage:
+ * - Left: Causal chain stepper + Event provenance + local .mp4 sync
+ * - Right: Mathematical circular Relate graph (or 2D Floorplan)
  */
 export function ReplayPanel() {
   const { cartridge, analysis, scenario, scenarioAnalysis, replayStep, setReplayStep, selectEvent, selectedEventId, highlight, tab } = useApp();
@@ -252,23 +251,22 @@ export function ReplayPanel() {
 
   return (
     <div
-      className={`grid h-full min-h-0 gap-3 ${expandedGraph ? "lg:grid-cols-1" : "lg:grid-cols-[minmax(330px,0.88fr)_minmax(0,1.45fr)]"}`}
+      className={`grid gap-5 ${expandedGraph ? "lg:grid-cols-1" : "lg:grid-cols-[minmax(320px,0.85fr)_minmax(0,1.45fr)]"}`}
       data-testid="replay-panel"
     >
-      {/* Left rail: Causal Chain + Selected Evidence + Live Runnable Relate Cypher 25 */}
       {!expandedGraph && (
-        <div className="flex min-h-0 flex-col gap-2 overflow-y-auto pr-0.5">
+        <div className="flex flex-col gap-3.5">
           {chain.length === 0 ? (
-            <div className="space-y-1 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-0)] p-2.5" data-testid="replay-empty">
-              <p className="text-xs font-semibold text-[var(--fg-primary)]">
+            <div className="space-y-1 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-0)] p-3.5" data-testid="replay-empty">
+              <p className="text-[13px] font-semibold text-[var(--fg-primary)]">
                 No active contamination chain{scenarioAnalysis ? " under this What-If scenario" : ""}.
               </p>
-              <p className="text-[11px] text-[var(--fg-secondary)]">
-                Click any node or :CONTACT edge in the Relate Graph to inspect its provenance.
+              <p className="text-[12px] text-[var(--fg-secondary)]">
+                Select any node or contact edge in the graph to inspect its video provenance.
               </p>
             </div>
           ) : (
-            <div className="flex shrink-0 flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
                 <Button
                   size="xs"
@@ -310,7 +308,7 @@ export function ReplayPanel() {
                 >
                   <ChevronRight className="h-3.5 w-3.5" />
                 </Button>
-                <span className="px-1 font-mono text-[11px] font-medium text-[var(--fg-secondary)] tabular" data-testid="replay-progress">
+                <span className="px-1 font-mono text-[11.5px] font-medium text-[var(--fg-secondary)] tabular" data-testid="replay-progress">
                   {step + 1}/{chain.length}
                 </span>
 
@@ -318,7 +316,7 @@ export function ReplayPanel() {
                   <label className="ml-auto flex items-center gap-1 text-[11px] text-[var(--fg-muted)]">
                     <span className="sr-only">Target entity</span>
                     <select
-                      className="h-6 rounded-[5px] border border-[var(--border-default)] bg-[var(--surface-1)] px-2 text-[11px] font-medium text-[var(--fg-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+                      className="h-7 rounded-[5px] border border-[var(--border-default)] bg-[var(--surface-1)] px-2 text-[11.5px] font-medium text-[var(--fg-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                       value={focusRow?.entity ?? ""}
                       onChange={(e) => {
                         interactedRef.current = true;
@@ -338,7 +336,7 @@ export function ReplayPanel() {
                 )}
               </div>
 
-              <ol className="relative max-h-[168px] space-y-1 overflow-y-auto border-l border-[var(--border-default)] pl-3 pr-0.5">
+              <ol className="max-h-[196px] divide-y divide-[var(--border-subtle)] overflow-y-auto rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-1)]">
                 {chain.map((c, i) => {
                   const state = i < step ? "past" : i === step ? "current" : "future";
                   return (
@@ -353,34 +351,21 @@ export function ReplayPanel() {
                         setPlaying(false);
                         selectEvent(c.id);
                       }}
-                      className={`relative cursor-pointer rounded-[6px] border px-2 py-1.5 transition-[border-color,background-color,opacity] ${
+                      className={`cursor-pointer px-3 py-2 transition-colors ${
                         state === "current"
                           ? c.hop === 0
-                            ? "border-red-300 bg-red-50/70"
-                            : "border-amber-300 bg-amber-50/70"
-                          : state === "past"
-                            ? "border-[var(--border-subtle)] bg-[var(--surface-1)] opacity-85 hover:opacity-100"
-                            : "border-[var(--border-subtle)] bg-[var(--surface-0)] opacity-65 hover:opacity-95"
+                            ? "bg-[#fdeceb]/70"
+                            : "bg-[#fef5e7]/80"
+                          : "hover:bg-[var(--surface-0)]"
                       }`}
                       data-testid="replay-card"
                       data-state={state}
                     >
-                      <span
-                        className={`absolute top-2.5 -left-[16.5px] h-2 w-2 rounded-full ring-2 ring-[var(--surface-1)] ${
-                          c.kindLabel === "Mitigated"
-                            ? "bg-emerald-600"
-                            : c.hop === 0
-                              ? "bg-red-600"
-                              : state === "future"
-                                ? "bg-slate-300"
-                                : "bg-amber-500"
-                        }`}
-                      />
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-mono text-[11px] font-semibold text-[var(--fg-primary)] tabular">{mmss(c.t_ms)}</span>
+                        <span className="font-mono text-[11.5px] font-semibold text-[var(--fg-primary)] tabular">{mmss(c.t_ms)}</span>
                         <Badge tone={c.kindLabel === "Mitigated" ? "sterile" : c.hop === 0 ? "breach" : "propagation"}>{c.kindLabel}</Badge>
                         <CameraBadge camera={c.camera} />
-                        <span className="text-[11px] text-[var(--fg-secondary)]">
+                        <span className="text-[12px] text-[var(--fg-secondary)]">
                           {c.from} → <span className="font-semibold text-[var(--fg-primary)]">{c.to}</span>
                         </span>
                       </div>
@@ -391,16 +376,12 @@ export function ReplayPanel() {
             </div>
           )}
 
-          {/* Selected event evidence (always visible & synced with graph/timeline) */}
           <ProvenancePanel />
 
-          {/* Single quiet live runnable Relate Cypher 25 block */}
-          <InlineRelateCypher />
-
-          {/* Optional local .mp4 sync */}
+          {/* Quiet local video sync */}
           <div
-            className={`flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-[6px] border px-2.5 py-1 text-[11px] transition-[border-color,background-color] ${
-              dragOver ? "border-emerald-400 bg-emerald-50" : "border-[var(--border-subtle)] bg-[var(--surface-0)]"
+            className={`flex flex-wrap items-center justify-between gap-2 rounded-[7px] border px-3 py-2 text-[11.5px] transition-colors ${
+              dragOver ? "border-[#2e7d52] bg-[#ebf7f0]" : "border-[var(--border-subtle)] bg-[var(--surface-0)]"
             }`}
             onDragOver={(e) => {
               e.preventDefault();
@@ -414,13 +395,13 @@ export function ReplayPanel() {
             }}
             data-testid="video-drop"
           >
-            <span className="min-w-0 truncate text-[var(--fg-muted)]">
+            <span className="min-w-0 truncate text-[var(--fg-secondary)]">
               {video?.url ? (
                 <>
-                  Synced: <code className="font-mono text-[var(--fg-primary)]">{video.name}</code>
+                  Video synced: <code className="font-mono text-[var(--fg-primary)]">{video.name}</code>
                 </>
               ) : (
-                "Optional: sync local .mp4"
+                "Sync a local .mp4 file to verify timestamps"
               )}
             </span>
             <div className="flex items-center gap-1.5">
@@ -429,9 +410,9 @@ export function ReplayPanel() {
                   Unload
                 </Button>
               )}
-              <label className="inline-flex h-6 cursor-pointer items-center gap-1 rounded-[5px] border border-[var(--border-default)] bg-[var(--surface-1)] px-2 text-[11px] font-medium text-[var(--fg-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]">
+              <label className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[5px] border border-[var(--border-default)] bg-[var(--surface-1)] px-2.5 text-[11.5px] font-medium text-[var(--fg-primary)] hover:border-[var(--fg-primary)]">
                 <Upload className="h-3 w-3" />
-                <span>{video?.url ? "Replace" : "Choose .mp4"}</span>
+                <span>{video?.url ? "Replace .mp4" : "Load .mp4"}</span>
                 <input
                   type="file"
                   accept="video/mp4,video/*"
@@ -444,7 +425,7 @@ export function ReplayPanel() {
             {video?.checks && video.checks.length > 0 && (
               <ul className="w-full space-y-0.5 text-left text-[11px]" data-testid="video-checks">
                 {video.checks.map((c, i) => (
-                  <li key={i} className={c.level === "error" ? "text-red-700" : c.level === "warn" ? "text-amber-700" : "text-emerald-700"}>
+                  <li key={i} className={c.level === "error" ? "text-[#a3261b]" : c.level === "warn" ? "text-[#8a5108]" : "text-[#1f5c3b]"}>
                     {c.message}
                   </li>
                 ))}
@@ -454,13 +435,12 @@ export function ReplayPanel() {
         </div>
       )}
 
-      {/* Right stage: Connected Relate Graph / 2D Floorplan + optional video */}
-      <div className="flex min-h-0 flex-col gap-2">
+      <div className="flex flex-col gap-3">
         {video?.url && (
           <video
             ref={videoRef}
             src={video.url}
-            className="max-h-[150px] w-full shrink-0 rounded-[6px] border border-[var(--border-subtle)] bg-black object-contain"
+            className="max-h-[180px] w-full rounded-[8px] border border-[var(--border-subtle)] bg-black object-contain"
             muted
             playsInline
             controls
@@ -489,7 +469,7 @@ export function ReplayPanel() {
           />
         )}
 
-        <div className="min-h-0 flex-1">
+        <div className="flex-1">
           <OrSpatialMap
             seed={cartridge.seed}
             analysis={view}

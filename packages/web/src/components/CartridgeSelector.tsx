@@ -21,17 +21,17 @@ export function CartridgeSelector() {
 
   return (
     <label className="relative inline-flex items-center text-xs text-[var(--fg-secondary)]">
-      <span className="sr-only">Select surgery cartridge</span>
+      <span className="sr-only">Select compiled .rl cartridge</span>
       <div className="relative inline-flex items-center">
         <select
-          className="h-7 appearance-none rounded-[6px] border border-[var(--border-default)] bg-[var(--surface-0)] pr-7 pl-2.5 text-xs font-medium text-[var(--fg-primary)] transition-[border-color,background-color] hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] disabled:opacity-45"
+          className="h-8 cursor-pointer appearance-none rounded-[5px] border border-[var(--border-default)] bg-[var(--surface-1)] pr-8 pl-3 text-[12.5px] font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--fg-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:opacity-45"
           value={activeId}
           disabled={status === "booting"}
           onChange={(e) => void switchCartridge(e.target.value)}
           data-testid="cartridge-select"
         >
           {realSurgeries.length > 0 && (
-            <optgroup label="MM-OR Surgeries">
+            <optgroup label="Compiled MM-OR Surgeries (.rl)">
               {realSurgeries.map((c) => (
                 <option key={c.id} value={c.id} disabled={!c.path}>
                   {c.label}
@@ -41,7 +41,7 @@ export function CartridgeSelector() {
             </optgroup>
           )}
           {fixtures.length > 0 && (
-            <optgroup label="Test Fixtures">
+            <optgroup label="Synthetic Fixtures">
               {fixtures.map((c) => (
                 <option key={c.id} value={c.id} disabled={!c.path}>
                   {c.id}
@@ -51,7 +51,7 @@ export function CartridgeSelector() {
             </optgroup>
           )}
         </select>
-        <ChevronDown className="pointer-events-none absolute right-2 h-3.5 w-3.5 text-[var(--fg-muted)]" />
+        <ChevronDown className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-[var(--fg-muted)]" />
       </div>
     </label>
   );

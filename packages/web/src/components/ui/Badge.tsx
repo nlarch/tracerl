@@ -8,12 +8,12 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const TONE: Record<BadgeTone, string> = {
-  neutral: "border-slate-200 bg-slate-100 text-slate-700",
-  breach: "border-red-200 bg-red-50 text-red-700",
-  propagation: "border-amber-200 bg-amber-50 text-amber-800",
-  sterile: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  accent: "border-teal-200 bg-teal-50 text-teal-800",
-  healed: "border-blue-200 bg-blue-50 text-blue-700",
+  neutral: "border-[var(--border-subtle)] bg-[var(--surface-2)] text-[var(--fg-secondary)]",
+  breach: "border-[#f0c0ba] bg-[#fdeceb] text-[#a3261b]",
+  propagation: "border-[#edd2a4] bg-[#fef5e7] text-[#8a5108]",
+  sterile: "border-[#b8dfc8] bg-[#ebf7f0] text-[#1f5c3b]",
+  accent: "border-[#b7dce9] bg-[#edf6fa] text-[#014666]",
+  healed: "border-[#b7dce9] bg-[#edf6fa] text-[#014666]",
 };
 
 export function Badge({ tone = "neutral", className, ...props }: BadgeProps) {

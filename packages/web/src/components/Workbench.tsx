@@ -14,16 +14,13 @@ const RENDERERS: Record<Tab, () => ReactNode> = {
   bench: () => <BenchPanel />,
 };
 
-/**
- * Pure active workspace viewport (tab navigation lives in the unified Top Bar).
- */
 export function Workbench() {
   const { tab, index } = useApp();
   const safeTab: Tab = tab === "bench" && !index?.bench ? "replay" : tab;
 
   return (
-    <section className="flex h-full min-h-0 flex-col bg-[var(--surface-1)]" aria-label="Workspace">
-      <div role="tabpanel" className="min-h-0 flex-1 overflow-y-auto p-3">
+    <section className="bg-[var(--surface-1)]" aria-label="Live .rl workspace">
+      <div role="tabpanel" className="p-5">
         {RENDERERS[safeTab]()}
       </div>
     </section>

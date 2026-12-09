@@ -14,9 +14,6 @@ export const STRESS_038_VIRTUAL_BREACH = {
   label: "Simulated timing shift: Mako breach at 22:40 (pre-resection)",
 };
 
-/**
- * Slim single-row clinical verdict strip + ONE contextual stress-test action.
- */
 export function Headline() {
   const { cartridge, analysis, scenario, scenarioAnalysis, setScenario, setTab } = useApp();
   if (!cartridge || !analysis) return null;
@@ -43,33 +40,33 @@ export function Headline() {
   const maxHops = Math.max(0, ...view.contaminated.map((c) => c.witness_chain.length - 1));
 
   return (
-    <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[var(--border-subtle)] bg-[var(--surface-0)] px-4 py-1 lg:flex-nowrap">
-      <div className="flex min-w-0 items-center gap-2">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--border-subtle)] bg-[var(--surface-0)] px-5 py-3 lg:flex-nowrap">
+      <div className="flex min-w-0 items-baseline gap-2.5">
         <span
-          className={`h-2 w-2 shrink-0 rounded-full ${
-            !first ? "bg-emerald-600" : isStress038 ? "bg-amber-500" : "bg-red-600"
+          className={`inline-block h-2 w-2 shrink-0 translate-y-[-1px] rounded-full ${
+            !first ? "bg-[#2e7d52]" : isStress038 ? "bg-[#c97a16]" : "bg-[#d63d2e]"
           }`}
           aria-hidden="true"
         />
         {!first ? (
-          <p className="text-[12.5px] text-[var(--fg-secondary)]" data-testid="headline">
-            <span className="font-semibold text-emerald-800">Nominal surgery:</span> no intraoperative sterile breach detected across{" "}
+          <p className="text-[13.5px] leading-snug text-[var(--fg-secondary)]" data-testid="headline">
+            <span className="font-semibold text-[#1f5c3b]">Nominal surgery:</span> no intraoperative sterile breach detected across{" "}
             <span className="font-mono font-medium text-[var(--fg-primary)] tabular">{mmss(cartridge.seed.cartridge.duration_ms)}</span> (
             <span className="font-mono tabular">{cartridge.seed.contacts.length}</span> physical contacts).
           </p>
         ) : (
-          <p className="min-w-0 text-[12.5px] leading-snug text-[var(--fg-secondary)]" data-testid="headline">
+          <p className="min-w-0 text-[13.5px] leading-snug text-[var(--fg-secondary)]" data-testid="headline">
             {isStress038 && (
               <Badge tone="propagation" className="mr-2 align-middle">
                 Simulated shift
               </Badge>
             )}
             At{" "}
-            <span className="font-mono font-semibold text-red-700 tabular">
+            <span className="font-mono font-semibold text-[#a3261b] tabular">
               {mmss(isStress038 ? STRESS_038_VIRTUAL_BREACH.t_ms : latest!.t_ms)}
             </span>
             , <span className="font-semibold text-[var(--fg-primary)]">{label(latest!.source)}</span> touched the sterile{" "}
-            <span className="font-semibold text-red-700">{label(latest!.target)}</span>
+            <span className="font-semibold text-[#a3261b]">{label(latest!.target)}</span>
             {view.breaches.length > 1 && !isStress038 && (
               <span className="text-[var(--fg-muted)]">
                 {" "}
@@ -80,12 +77,12 @@ export function Headline() {
             {downstream.length > 0 ? (
               <>
                 Spread reached{" "}
-                <span className="font-mono font-semibold text-amber-800 tabular">{plural(view.contaminated.length, "entity", "entities")}</span>{" "}
+                <span className="font-mono font-semibold text-[#8a5108] tabular">{plural(view.contaminated.length, "entity", "entities")}</span>{" "}
                 over <span className="font-medium text-[var(--fg-primary)] tabular">{plural(maxHops, "hop")}</span>
                 {view.protocol.length > 0 ? (
                   <>
                     , with{" "}
-                    <span className="font-mono font-semibold text-red-700 tabular">{plural(view.protocol.length, "critical contact")}</span> (no reset).
+                    <span className="font-mono font-semibold text-[#a3261b] tabular">{plural(view.protocol.length, "critical contact")}</span> (no reset).
                   </>
                 ) : (
                   "."
@@ -93,7 +90,7 @@ export function Headline() {
               </>
             ) : (
               <>
-                <span className="font-semibold text-emerald-800">Contained (0 downstream spread):</span> no sterile contact before undraping.
+                <span className="font-semibold text-[#1f5c3b]">Contained (0 downstream spread):</span> no sterile contact before undraping.
               </>
             )}
           </p>

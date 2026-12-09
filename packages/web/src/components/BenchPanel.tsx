@@ -31,23 +31,23 @@ function BarGroup({
   format: (v: number) => string;
 }) {
   return (
-    <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-0)] p-3">
-      <div className="text-xs font-semibold text-[var(--fg-primary)]">{title}</div>
-      <div className="mb-2.5 text-[11px] text-[var(--fg-muted)]">{subtitle}</div>
-      <div className="space-y-2">
+    <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-0)] p-4">
+      <div className="text-[13px] font-semibold text-[var(--fg-primary)]">{title}</div>
+      <div className="mb-3 text-[11.5px] text-[var(--fg-muted)]">{subtitle}</div>
+      <div className="space-y-2.5">
         {items.map((it) => {
           const pct = maxValue > 0 ? Math.max(3, Math.min(100, (it.value / maxValue) * 100)) : 0;
           return (
-            <div key={it.name} className="space-y-0.5">
-              <div className="flex items-baseline justify-between gap-2 text-[11px]">
+            <div key={it.name} className="space-y-1">
+              <div className="flex items-baseline justify-between gap-2 text-[12px]">
                 <span className={it.isRelate ? "font-semibold text-[var(--fg-primary)]" : "text-[var(--fg-secondary)]"}>{it.name}</span>
-                <span className={`font-mono tabular ${it.isRelate ? "font-semibold text-emerald-700" : "text-[var(--fg-secondary)]"}`}>
+                <span className={`font-mono tabular ${it.isRelate ? "font-semibold text-[#1f5c3b]" : "text-[var(--fg-secondary)]"}`}>
                   {format(it.value)}
                 </span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-3)]">
                 <div
-                  className={`h-full rounded-full ${it.isRelate ? "bg-emerald-600" : "bg-slate-400"}`}
+                  className={`h-full rounded-full ${it.isRelate ? "bg-[#015e87]" : "bg-[#9c9a90]"}`}
                   style={{ width: `${it.value === 0 ? 0 : pct}%` }}
                 />
               </div>
@@ -59,10 +59,6 @@ function BarGroup({
   );
 }
 
-/**
- * Benchmark proof (Video-LLM vs Frame-RAG vs Relate): bench/results copied
- * verbatim at build time. Zero values are hardcoded here.
- */
 export function BenchPanel() {
   const path = useApp((s) => s.index?.bench ?? null);
   const storeBench = useApp((s) => s.benchData);
@@ -87,16 +83,14 @@ export function BenchPanel() {
   if (!path) return <p className="text-xs text-[var(--fg-muted)]">No benchmark results were present at build time.</p>;
   if (error)
     return (
-      <p role="alert" className="text-xs text-red-700">
+      <p role="alert" className="text-xs text-[#a3261b]">
         {error}
       </p>
     );
   if (!data) return <p className="text-xs text-[var(--fg-muted)]">Loading benchmark results…</p>;
 
   const primary = data.tables[0];
-  const sortedPrimaryRows = primary
-    ? [...primary.rows].sort((a, b) => runnerRank(a[0] ?? "") - runnerRank(b[0] ?? ""))
-    : [];
+  const sortedPrimaryRows = primary ? [...primary.rows].sort((a, b) => runnerRank(a[0] ?? "") - runnerRank(b[0] ?? "")) : [];
   const colIdx = (re: RegExp): number => (primary ? primary.columns.findIndex((c) => re.test(c)) : -1);
   const accCol = colIdx(/accuracy/i);
   const hallCol = colIdx(/hallucination/i);
@@ -116,9 +110,9 @@ export function BenchPanel() {
       : [];
 
   return (
-    <div className="space-y-3" data-testid="bench-panel">
+    <div className="space-y-4" data-testid="bench-panel">
       {primary && accItems.length > 0 && hallItems.length > 0 && p50Items.length > 0 && (
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3">
           <BarGroup
             title="Causal Task Accuracy"
             subtitle="Higher is better (±15s temporal match)"
@@ -146,13 +140,13 @@ export function BenchPanel() {
       {data.tables.map((t) => {
         const sortedRows = [...t.rows].sort((a, b) => runnerRank(a[0] ?? "") - runnerRank(b[0] ?? ""));
         return (
-          <div key={t.source} className="space-y-1.5">
+          <div key={t.source} className="space-y-2">
             <div className="overflow-auto rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-1)]">
               <table className="w-full text-left text-xs" data-testid="bench-table">
-                <thead className="border-b border-[var(--border-subtle)] bg-[var(--surface-2)] text-[11px] font-semibold text-[var(--fg-secondary)]">
+                <thead className="border-b border-[var(--border-subtle)] bg-[var(--surface-0)] text-[11px] font-semibold text-[var(--fg-secondary)]">
                   <tr>
                     {t.columns.map((c, j) => (
-                      <th key={c} className={`px-3 py-2 font-medium ${j > 0 ? "text-right" : ""}`}>
+                      <th key={c} className={`px-3.5 py-2.5 font-medium ${j > 0 ? "text-right" : ""}`}>
                         {c}
                       </th>
                     ))}
@@ -162,12 +156,12 @@ export function BenchPanel() {
                   {sortedRows.map((r, i) => {
                     const isRelate = /relate/i.test(r[0] ?? "");
                     return (
-                      <tr key={i} className={isRelate ? "bg-emerald-50/75" : "hover:bg-[var(--surface-0)]"}>
+                      <tr key={i} className={isRelate ? "bg-[#edf6fa]/75" : "hover:bg-[var(--surface-0)]"}>
                         {r.map((v, j) => (
                           <td
                             key={j}
-                            className={`px-3 py-2 font-mono tabular ${j > 0 ? "text-right" : ""} ${
-                              isRelate ? "font-semibold text-emerald-800" : "text-[var(--fg-primary)]"
+                            className={`px-3.5 py-2.5 font-mono tabular ${j > 0 ? "text-right" : ""} ${
+                              isRelate ? "font-semibold text-[#014666]" : "text-[var(--fg-primary)]"
                             }`}
                           >
                             {v}
@@ -179,12 +173,10 @@ export function BenchPanel() {
                 </tbody>
               </table>
             </div>
-            <p className="text-[11px] text-[var(--fg-muted)]">
-              Source: <code className="font-mono text-[var(--fg-secondary)]">{t.source}</code> (measured live by the{" "}
-              <code className="font-mono text-[var(--fg-secondary)]">bench/</code> harness with ±15 s temporal tolerance &amp; Entity Set F1; copied
-              verbatim at build time). Hallucination flags answers citing entity IDs outside{" "}
-              <code className="font-mono text-[var(--fg-secondary)]">registry/mmor-or.yaml</code>, out-of-bounds timestamps, or backward-in-time
-              propagation (<code className="font-mono text-[var(--fg-secondary)]">bench/src/scoring.ts</code>).
+            <p className="text-[11.5px] text-[var(--fg-muted)]">
+              Source: <code className="font-mono text-[var(--fg-primary)]">{t.source}</code> (measured live by the{" "}
+              <code className="font-mono text-[var(--fg-primary)]">bench/</code> harness with ±15 s temporal tolerance &amp; Entity Set F1; copied
+              verbatim at build time).
             </p>
           </div>
         );

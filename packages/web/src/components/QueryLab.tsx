@@ -1,4 +1,4 @@
-import { Clock, Code2, Sparkles } from "lucide-react";
+import { Clock, Code2 } from "lucide-react";
 import { useState } from "react";
 import { RelateQueryError } from "../db/engine";
 import { propagate } from "../domain/propagate";
@@ -13,6 +13,7 @@ import { CypherCode } from "./ui/CypherCode";
 interface LabRun {
   id: QueryId;
   title: string;
+  question: string;
   cypher: string;
   params: Record<string, unknown>;
   ms: number;
@@ -22,13 +23,37 @@ interface LabRun {
   error: string | null;
 }
 
-const HUMAN_QUERY_LABELS: Record<QueryId, { code: string; label: string }> = {
-  q0: { code: "Q0", label: "Breach origins" },
-  q1: { code: "Q1", label: "Contamination propagation" },
-  q2: { code: "Q2", label: "Hybrid search" },
-  q3: { code: "Q3", label: "Protocol violations" },
-  q4: { code: "Q4", label: "Counterfactual What-If" },
-  q5: { code: "Q5", label: "Surgery profile" },
+const AGENT_QUESTIONS: Record<QueryId, { code: string; label: string; question: string }> = {
+  q0: {
+    code: "Q0",
+    label: "Breach origins",
+    question: "Which non-sterile contacts broke the sterile field?",
+  },
+  q1: {
+    code: "Q1",
+    label: "Downstream spread",
+    question: "Which sterile entities were reached monotonically from a breach?",
+  },
+  q2: {
+    code: "Q2",
+    label: "Hybrid search",
+    question: "Find relevant moments combining vector embeddings and full-text search (WRRF).",
+  },
+  q3: {
+    code: "Q3",
+    label: "Patient impact",
+    question: "Did any contaminated entity touch the patient incision without a reset?",
+  },
+  q4: {
+    code: "Q4",
+    label: "Counterfactual cut",
+    question: "What happens if we cut the first breach contact without mutating the graph?",
+  },
+  q5: {
+    code: "Q5",
+    label: "Surgery signature",
+    question: "Summarize this surgery's structural counts and sterility profile.",
+  },
 };
 
 const VEC_PREVIEW = 4;
@@ -77,6 +102,10 @@ function p0First(engine: { run: (q: string, p?: Record<string, unknown> | null) 
 
 const CANONICAL_Q4_MAX_CONTACTS = 300;
 
+/**
+ * Agent Question -> Live Relate Cypher 25 -> WASM Result Table.
+ * Explains concretely what an AI agent asks the compiled .rl file via MCP or CLI.
+ */
 export function QueryLab() {
   const { cartridge, setHighlight, selectEvent } = useApp();
   const [run, setRun] = useState<LabRun | null>(null);
@@ -85,7 +114,8 @@ export function QueryLab() {
   const { engine, seed } = cartridge;
 
   const exec = (id: QueryId, presetId?: string): void => {
-    const base = { id, title: `${HUMAN_QUERY_LABELS[id].code} · ${HUMAN_QUERY_LABELS[id].label}` };
+    const meta = AGENT_QUESTIONS[id];
+    const base = { id, title: `${meta.code} · ${meta.label}`, question: meta.question };
     try {
       if (id === "q0") {
         const params = { cut: [] as string[] };
@@ -119,6 +149,7 @@ export function QueryLab() {
         setRun({
           ...base,
           title: `${base.title} — “${preset.label}”`,
+          question: `Hybrid vector + full-text search for “${preset.text}”`,
           cypher: Q2,
           params,
           ms: r.wallMs,
@@ -159,30 +190,45 @@ export function QueryLab() {
   const mainQueries: QueryId[] = seed.contacts.length <= CANONICAL_Q4_MAX_CONTACTS ? ["q0", "q1", "q3", "q4", "q5"] : ["q0", "q1", "q3", "q5"];
 
   return (
-    <div className="space-y-3" data-testid="query-lab">
-      <div className="flex flex-col gap-2 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-0)] p-2.5">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {mainQueries.map((id) => (
-            <Button
-              key={id}
-              size="sm"
-              variant="default"
-              active={run?.id === id}
-              onClick={() => exec(id)}
-              title={QUERY_META[id].subtitle}
-              data-testid={`run-${id}`}
-            >
-              <span className="font-mono text-[10px] text-[var(--fg-muted)]">{HUMAN_QUERY_LABELS[id].code}</span>
-              <span>{HUMAN_QUERY_LABELS[id].label}</span>
-            </Button>
-          ))}
+    <div className="space-y-4" data-testid="query-lab">
+      <div className="space-y-3 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-0)] p-4">
+        <div className="space-y-1">
+          <h3 className="text-[13.5px] font-semibold text-[var(--fg-primary)]">What an AI agent asks this .rl file</h3>
+          <p className="text-[12.5px] text-[var(--fg-secondary)]">
+            Pick a question to execute its canonical Cypher 25 query directly in Relate WASM — the same queries exposed over MCP to Claude Code and
+            Cursor.
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--border-subtle)] pt-2 text-[11px]">
-          <span className="inline-flex items-center gap-1 font-medium text-[var(--fg-secondary)]">
-            <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
-            Q2 Hybrid Search (WRRF):
-          </span>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {mainQueries.map((id) => {
+            const active = run?.id === id;
+            const meta = AGENT_QUESTIONS[id];
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => exec(id)}
+                title={QUERY_META[id].subtitle}
+                data-testid={`run-${id}`}
+                className={`flex cursor-pointer flex-col gap-1 rounded-[7px] border p-3 text-left transition-colors ${
+                  active
+                    ? "border-[var(--fg-primary)] bg-[var(--fg-primary)] text-white"
+                    : "border-[var(--border-default)] bg-[var(--surface-1)] text-[var(--fg-primary)] hover:border-[var(--fg-primary)]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[12.5px] font-semibold">{meta.label}</span>
+                  <span className={`font-mono text-[10.5px] ${active ? "text-[#7ce3ea]" : "text-[var(--accent)]"}`}>{meta.code}</span>
+                </div>
+                <span className={`text-[11.5px] leading-snug ${active ? "text-slate-200" : "text-[var(--fg-secondary)]"}`}>{meta.question}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-3 text-[12px]">
+          <span className="font-medium text-[var(--fg-secondary)]">Hybrid vector + full-text search (WRRF):</span>
           {seed.preset_embeddings.map((p) => (
             <Button
               key={p.id}
@@ -201,46 +247,54 @@ export function QueryLab() {
       </div>
 
       {!run && (
-        <p className="text-xs text-[var(--fg-secondary)]">
-          Execute any Cypher 25 query directly against Relate WASM (<code className="font-mono text-[var(--fg-primary)]">:memory:</code>) in this
-          browser tab. Click any returned row to focus its event on the timeline.
+        <p className="text-[13px] text-[var(--fg-secondary)]">
+          Select any agent question above to run live Cypher 25 against <code className="font-mono text-[var(--fg-primary)]">scene.rl</code> in
+          WASM and inspect both the query source and returned rows.
         </p>
       )}
 
       {run && (
-        <div className="space-y-2.5 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-3" data-testid="lab-result" key={`${run.title}-${run.ms}`}>
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-xs font-semibold text-[var(--fg-primary)]">{run.title}</h3>
-            {!run.error && (
-              <Badge tone="sterile" title="Measured wall-clock time of execute() in Relate WASM" data-testid="latency-badge">
-                <Clock className="h-3 w-3" />
-                <span className="font-mono tabular">
-                  {fmtMs(run.ms)} WASM{run.statements > 1 ? ` · ${run.statements} stmts` : ""}
-                </span>
-              </Badge>
-            )}
-            <span className="font-mono text-[11px] text-[var(--fg-muted)] tabular">{plural(run.rows.length, "row")}</span>
-            <Button
-              size="xs"
-              variant="default"
-              className="ml-auto"
-              onClick={() => setShowCypher((v) => !v)}
-              aria-expanded={showCypher}
-              data-testid="toggle-cypher"
-            >
-              <Code2 className="h-3 w-3" />
-              <span>{showCypher ? "Hide Cypher 25" : "Show Cypher 25"}</span>
-            </Button>
+        <div
+          className="space-y-3 rounded-[8px] border border-[var(--border-default)] bg-[var(--surface-1)] p-4"
+          data-testid="lab-result"
+          key={`${run.title}-${run.ms}`}
+        >
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div>
+              <h3 className="text-[13.5px] font-semibold text-[var(--fg-primary)]">{run.title}</h3>
+              <p className="text-[12px] text-[var(--fg-secondary)]">{run.question}</p>
+            </div>
+            <div className="ml-auto flex flex-wrap items-center gap-2">
+              {!run.error && (
+                <Badge tone="sterile" title="Measured wall-clock time of execute() in Relate WASM" data-testid="latency-badge">
+                  <Clock className="h-3 w-3" />
+                  <span className="font-mono tabular">
+                    {fmtMs(run.ms)} WASM{run.statements > 1 ? ` · ${run.statements} stmts` : ""}
+                  </span>
+                </Badge>
+              )}
+              <span className="font-mono text-[11.5px] text-[var(--fg-muted)] tabular">{plural(run.rows.length, "row")}</span>
+              <Button
+                size="xs"
+                variant="default"
+                onClick={() => setShowCypher((v) => !v)}
+                aria-expanded={showCypher}
+                data-testid="toggle-cypher"
+              >
+                <Code2 className="h-3 w-3" />
+                <span>{showCypher ? "Hide Cypher 25" : "Show Cypher 25"}</span>
+              </Button>
+            </div>
           </div>
 
           {run.error && (
-            <p role="alert" className="rounded-[6px] border border-red-200 bg-red-50 p-2 font-mono text-xs text-red-800">
+            <p role="alert" className="rounded-[6px] border border-[#f0c0ba] bg-[#fdeceb] p-2.5 font-mono text-xs text-[#7c1d15]">
               {run.error}
             </p>
           )}
 
           {showCypher && (
-            <p className="text-[11px] text-[var(--fg-secondary)]" data-testid="cypher-source">
+            <p className="text-[11.5px] text-[var(--fg-secondary)]" data-testid="cypher-source">
               {run.id === "q1" || run.id === "q3"
                 ? `Web statement with the exact predicates of queries/${run.id === "q1" ? "q1_propagation" : "q3_protocol_breach"}.cypher (ADR-001 frontier batching; parity-tested in test/canonicalParity.test.ts).`
                 : `Executed verbatim from queries/${{ q0: "q0_breaches", q2: "q2_hybrid", q4: "q4_whatif", q5: "q5_signature" }[run.id as "q0" | "q2" | "q4" | "q5"]}.cypher.`}
@@ -248,21 +302,21 @@ export function QueryLab() {
           )}
 
           {showCypher && (
-            <div className="grid gap-2 lg:grid-cols-[2fr_1fr]" data-testid="cypher-viewer">
+            <div className="grid gap-3 lg:grid-cols-[2fr_1fr]" data-testid="cypher-viewer">
               <CypherCode code={run.cypher} />
-              <pre className="max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-[6px] border border-[var(--code-border)] bg-[var(--code-bg)] p-2.5 font-mono text-[11px] text-amber-300">
+              <pre className="max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-[6px] border border-[var(--code-border)] bg-[var(--code-bg)] p-3 font-mono text-[11px] text-[#7ce3ea]">
                 {paramsForDisplay(run.params)}
               </pre>
             </div>
           )}
 
           {run.rows.length > 0 && (
-            <div className="max-h-60 overflow-auto rounded-[6px] border border-[var(--border-subtle)] bg-[var(--surface-1)]">
+            <div className="max-h-64 overflow-auto rounded-[6px] border border-[var(--border-subtle)] bg-[var(--surface-1)]">
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 border-b border-[var(--border-subtle)] bg-[var(--surface-2)] text-[11px] font-semibold text-[var(--fg-secondary)]">
+                <thead className="sticky top-0 border-b border-[var(--border-subtle)] bg-[var(--surface-0)] text-[11px] font-semibold text-[var(--fg-secondary)]">
                   <tr>
                     {run.columns.map((c) => (
-                      <th key={c} className="px-2.5 py-1.5 font-mono text-[11px] font-medium">
+                      <th key={c} className="px-3 py-2 font-mono text-[11px] font-medium">
                         {c}
                       </th>
                     ))}
@@ -272,9 +326,9 @@ export function QueryLab() {
                   {run.rows.map((r, i) => {
                     const ev = typeof r.event_id === "string" ? r.event_id : Array.isArray(r.witness_chain) ? String(r.witness_chain.at(-1)) : null;
                     return (
-                      <tr key={i} className="cursor-pointer transition-[background-color] hover:bg-[var(--surface-0)]" onClick={() => ev && selectEvent(ev)}>
+                      <tr key={i} className="cursor-pointer transition-colors hover:bg-[var(--surface-0)]" onClick={() => ev && selectEvent(ev)}>
                         {run.columns.map((c) => (
-                          <td key={c} className="px-2.5 py-1.5 font-mono text-[11px] text-[var(--fg-primary)] tabular">
+                          <td key={c} className="px-3 py-2 font-mono text-[11.5px] text-[var(--fg-primary)] tabular">
                             {/_ms$/.test(c) && typeof r[c] === "number" ? `${mmss(r[c] as number)}` : cell(c, r[c])}
                           </td>
                         ))}

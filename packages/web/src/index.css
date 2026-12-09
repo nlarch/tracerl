@@ -1,3 +1,6 @@
+@import "@fontsource/newsreader/400.css";
+@import "@fontsource/newsreader/500.css";
+@import "@fontsource/newsreader/600.css";
 @import "@fontsource/ibm-plex-sans/400.css";
 @import "@fontsource/ibm-plex-sans/500.css";
 @import "@fontsource/ibm-plex-sans/600.css";
@@ -5,10 +8,10 @@
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 @import "@fontsource/ibm-plex-mono/600.css";
-@import "@xyflow/react/dist/style.css";
 @import "tailwindcss";
 
 @theme {
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -16,96 +19,78 @@
 :root {
   color-scheme: light;
 
-  /* Clinical Engineering Daylight palette */
-  --surface-0: #f4f6f8;
+  /* Editorial light ground (Zep × relatedb.ai) */
+  --surface-0: #fafaf8;
   --surface-1: #ffffff;
-  --surface-2: #edf1f5;
-  --surface-3: #e2e8f0;
+  --surface-2: #f3f2ee;
+  --surface-3: #e8e6df;
 
-  /* Hairline borders */
-  --border-subtle: #e2e8f0;
-  --border-default: #cbd5e1;
-  --border-strong: #94a3b8;
+  /* Architectural hairlines */
+  --border-subtle: #e5e4df;
+  --border-default: #d2d0c8;
+  --border-strong: #9c9a90;
 
-  /* Ink */
-  --fg-primary: #0f172a;
-  --fg-secondary: #475569;
-  --fg-muted: #64748b;
+  /* High-contrast ink (no washed-out grey micro-labels) */
+  --fg-primary: #0d0f12;
+  --fg-secondary: #3b4048;
+  --fg-muted: #5a606b;
 
-  /* Surgical teal interaction & sterile boundary accent */
-  --accent: #0d7a6f;
-  --accent-hover: #0a5e56;
-  --accent-muted: #e6f5f3;
+  /* Relate by Neo4j accent */
+  --accent: #015e87;
+  --accent-hover: #014666;
+  --accent-muted: #edf6fa;
+  --relate-cyan: #7ce3ea;
+  --relate-green: #7cc850;
 
-  /* Obsidian surface reserved exclusively for Relate Cypher 25 artifacts */
-  --code-bg: #111827;
-  --code-border: #1f2937;
-  --code-fg: #e2e8f0;
-  --code-muted: #94a3b8;
+  /* Dark surface reserved strictly for the Hero matrix figure & Cypher code blocks */
+  --code-bg: #0e1014;
+  --code-border: #232730;
+  --code-fg: #eceef2;
+  --code-muted: #9aa2b1;
 
-  /* Clinical / causal semantic status tokens */
-  --status-breach: #dc2626;
-  --status-breach-muted: #fef2f2;
-  --status-propagation: #d97706;
-  --status-propagation-muted: #fffbeb;
-  --status-sterile: #059669;
-  --status-sterile-muted: #ecfdf5;
-  --status-healed: #2563eb;
-  --status-healed-muted: #eff6ff;
+  /* Mathematical graph semantic palette */
+  --status-breach: #d63d2e;
+  --status-breach-muted: #fdeceb;
+  --status-propagation: #c97a16;
+  --status-propagation-muted: #fef5e7;
+  --status-sterile: #2e7d52;
+  --status-sterile-muted: #ebf7f0;
+  --status-healed: #015e87;
+  --status-healed-muted: #edf6fa;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
 body,
 #root {
-  height: 100%;
+  min-height: 100%;
   background-color: var(--surface-0);
   color: var(--fg-primary);
   font-family: var(--font-sans);
 }
 
 ::selection {
-  background-color: #ccfbf1;
-  color: #0f172a;
+  background-color: #d6eff7;
+  color: #0d0f12;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
 }
 
 .tabular {
   font-variant-numeric: tabular-nums;
 }
 
-/* Crisp thin scrollbars inside work panes */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--border-default) transparent;
 }
 
-/* React Flow light theme integration */
-.react-flow__controls {
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-  border: 1px solid var(--border-default);
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.react-flow__controls-button {
-  background-color: var(--surface-1);
-  border-bottom-color: var(--border-subtle);
-  color: var(--fg-secondary);
-}
-
-.react-flow__controls-button:hover {
-  background-color: var(--surface-2);
-  color: var(--fg-primary);
-}
-
-.react-flow__attribution {
-  background: rgba(255, 255, 255, 0.78) !important;
-  color: var(--fg-muted) !important;
-  font-size: 9px !important;
-  padding: 1px 5px !important;
-  border-top-left-radius: 4px;
-}
-
-/* Single selected/active causal flow dash */
 @keyframes dash {
   to {
     stroke-dashoffset: -16;
@@ -118,6 +103,9 @@ body,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .edge-flow {
     animation: none;
   }

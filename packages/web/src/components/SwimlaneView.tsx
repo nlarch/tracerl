@@ -184,12 +184,12 @@ export function SwimlaneView() {
 
   return (
     <section className="flex h-full min-w-0 flex-col bg-[var(--surface-1)]" aria-label="Contact timeline">
-      {/* Single consolidated 36px timeline dock header */}
+      {/* Calm timeline toolbar */}
       <div
-        className="flex min-h-9 shrink-0 flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface-2)] px-3 py-1 text-[11px]"
+        className="flex min-h-10 shrink-0 flex-wrap items-center gap-2.5 border-b border-[var(--border-subtle)] bg-[var(--surface-0)] px-5 py-1.5 text-[11.5px]"
         data-testid="swimlane-toolbar"
       >
-        <h2 className="text-xs font-semibold text-[var(--fg-primary)]">Contact Timeline</h2>
+        <h2 className="text-[12.5px] font-semibold text-[var(--fg-primary)]">Contact Timeline</h2>
 
         {scenarioAnalysis && (
           <Badge tone="sterile" data-testid="scenario-banner">
@@ -206,8 +206,8 @@ export function SwimlaneView() {
               onClick={() => setLaneFilter(f)}
               aria-pressed={laneFilter === f}
               data-testid={`lane-filter-${f}`}
-              className={`px-2 py-0.5 text-[11px] transition-[background-color,color] ${
-                laneFilter === f ? "bg-[var(--accent-muted)] font-semibold text-[var(--accent-hover)]" : "text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]"
+              className={`cursor-pointer px-2.5 py-0.5 text-[11.5px] transition-colors ${
+                laneFilter === f ? "bg-[var(--fg-primary)] font-medium text-white" : "text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]"
               }`}
             >
               {f === "chain" ? "Chain only" : "All contacts"}
@@ -215,19 +215,19 @@ export function SwimlaneView() {
           ))}
         </div>
 
-        <span className="font-mono text-[11px] text-[var(--fg-muted)] tabular" data-testid="lane-count">
-          {contacts.length}/{seed.contacts.length} contacts · {mmss(win.from)}–{mmss(win.to)}
+        <span className="font-mono text-[11px] text-[var(--fg-secondary)] tabular" data-testid="lane-count">
+          {mmss(win.from)} – {mmss(win.to)}
         </span>
 
         {inactiveCount >= 3 && (
           <Button size="xs" variant="default" onClick={() => setShowInactive((v) => !v)} data-testid="toggle-inactive-lanes">
-            {showInactive ? `Hide idle (${inactiveCount})` : `+${inactiveCount} idle`}
+            {showInactive ? "Hide idle lanes" : "Show all lanes"}
           </Button>
         )}
 
         {healedIds.size > 0 && (
-          <span className="inline-flex items-center gap-1 text-[11px] text-[var(--fg-secondary)]" data-testid="legend-healed">
-            <span className="inline-block h-2 w-2 rounded-full border border-blue-600 bg-blue-100" />
+          <span className="inline-flex items-center gap-1.5 text-[11.5px] text-[var(--fg-secondary)]" data-testid="legend-healed">
+            <span className="inline-block h-2 w-2 rounded-full border border-[#015e87] bg-[#edf6fa]" />
             <span>Self-healed</span>
           </span>
         )}
