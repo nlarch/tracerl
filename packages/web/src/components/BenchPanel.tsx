@@ -47,7 +47,7 @@ function BarGroup({
               </div>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-3)]">
                 <div
-                  className={`h-full rounded-full ${it.isRelate ? "bg-[#015e87]" : "bg-[#9c9a90]"}`}
+                  className={`animate-bar-grow h-full rounded-full ${it.isRelate ? "bg-[#015e87]" : "bg-[#9c9a90]"}`}
                   style={{ width: `${it.value === 0 ? 0 : pct}%` }}
                 />
               </div>

@@ -175,13 +175,12 @@ export function App() {
                     </code>
                   )}
                 </div>
-                <h2 className="font-editorial text-[30px] leading-[1.15] font-normal tracking-[-0.015em] text-[var(--fg-primary)] sm:text-[36px]">
+                <h2 className="font-editorial text-[28px] leading-[1.15] font-normal tracking-[-0.015em] text-[var(--fg-primary)] sm:text-[34px]">
                   Inspect a compiled .rl file live.
                 </h2>
-                <p className="text-[14px] leading-relaxed text-[var(--fg-secondary)]">
-                  This viewer is a browser interface sitting directly on top of a compiled{" "}
-                  <code className="font-mono text-[12.5px] text-[var(--fg-primary)]">.rl</code> graph via Relate WASM. Switch cartridges on the
-                  right — the exact same file works unchanged in Claude Code, Cursor, or the Relate CLI.
+                <p className="text-[13.5px] leading-relaxed text-[var(--fg-secondary)]">
+                  Browser viewer over <code className="font-mono text-[12px] text-[var(--fg-primary)]">scene.rl</code> via Relate WASM — the same
+                  file Claude Code, Cursor, and the CLI query offline.
                 </p>
               </div>
 

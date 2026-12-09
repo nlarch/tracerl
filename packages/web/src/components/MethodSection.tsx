@@ -5,52 +5,95 @@ function SchematicCompile() {
   const grid = [];
   for (let r = 0; r < 5; r++) {
     for (let c = 0; c < 5; c++) {
-      grid.push({ x: 18 + c * 11, y: 22 + r * 11, hot: r + c === 4 || r === 2 });
+      grid.push({ x: 20 + c * 11, y: 24 + r * 11, hot: r + c === 4 || r === 2, delay: `${(c * 0.25 + r * 0.1).toFixed(2)}s` });
     }
   }
   return (
-    <svg viewBox="0 0 280 92" className="mt-6 h-[92px] w-full" aria-hidden="true">
-      <rect x="8" y="10" width="66" height="68" rx="3" fill="none" stroke="#D2D0C8" strokeWidth="1" />
+    <svg viewBox="0 0 288 106" className="mt-5 h-[106px] w-full" aria-hidden="true">
+      <rect x="8" y="12" width="68" height="72" rx="4" fill="#FFFFFF" stroke="#D2D0C8" strokeWidth="1" />
       {grid.map((p, i) => (
-        <circle key={i} cx={p.x} cy={p.y} r={p.hot ? 2.2 : 1.5} fill={p.hot ? "#0D0F12" : "#B5B2A8"} />
+        <circle key={i} cx={p.x} cy={p.y} r={p.hot ? 2.3 : 1.5} fill={p.hot ? "#0D0F12" : "#B5B2A8"}>
+          {p.hot && <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin={p.delay} repeatCount="indefinite" />}
+        </circle>
       ))}
-      <path d="M 74 30 C 110 30, 114 44, 146 44" fill="none" stroke="#9C9A90" strokeWidth="1" />
-      <path d="M 74 58 C 110 58, 114 44, 146 44" fill="none" stroke="#9C9A90" strokeWidth="1" />
-      <circle cx="164" cy="44" r="17" fill="#EDF6FA" stroke="#015E87" strokeWidth="1.25" />
-      <text x="164" y="47.5" textAnchor="middle" fill="#015E87" className="font-mono text-[10px] font-semibold">
+
+      <path id="m1-top" d="M 76 32 C 110 32, 114 48, 146 48" fill="none" stroke="#B5B2A8" strokeWidth="1.1" />
+      <path id="m1-bot" d="M 76 64 C 110 64, 114 48, 146 48" fill="none" stroke="#B5B2A8" strokeWidth="1.1" />
+
+      <circle r="2.4" fill="#015E87">
+        <animateMotion dur="2.4s" repeatCount="indefinite">
+          <mpath href="#m1-top" />
+        </animateMotion>
+      </circle>
+      <circle r="2.4" fill="#015E87">
+        <animateMotion dur="2.4s" begin="1.1s" repeatCount="indefinite">
+          <mpath href="#m1-bot" />
+        </animateMotion>
+      </circle>
+
+      <circle cx="164" cy="48" r="18" fill="none" stroke="#015E87" strokeWidth="1" className="animate-pulse-ring" />
+      <circle cx="164" cy="48" r="18" fill="#EDF6FA" stroke="#015E87" strokeWidth="1.35" />
+      <text x="164" y="51.5" textAnchor="middle" fill="#015E87" className="font-mono text-[10.5px] font-semibold">
         .rl
       </text>
-      <line x1="181" y1="44" x2="214" y2="26" stroke="#9C9A90" strokeWidth="1" />
-      <line x1="181" y1="44" x2="214" y2="62" stroke="#9C9A90" strokeWidth="1" />
-      <line x1="226" y1="26" x2="254" y2="44" stroke="#9C9A90" strokeWidth="1" />
-      <line x1="226" y1="62" x2="254" y2="44" stroke="#9C9A90" strokeWidth="1" />
-      <circle cx="220" cy="24" r="7" fill="#EEF2FD" stroke="#3B62C4" strokeWidth="1.2" />
-      <circle cx="220" cy="64" r="7" fill="#EBF7F0" stroke="#2E7D52" strokeWidth="1.2" />
-      <circle cx="260" cy="44" r="7" fill="#FDECEB" stroke="#D63D2E" strokeWidth="1.2" />
+
+      <path id="m1-out1" d="M 182 48 L 218 28" stroke="#9C9A90" strokeWidth="1.1" fill="none" />
+      <path id="m1-out2" d="M 182 48 L 218 68" stroke="#9C9A90" strokeWidth="1.1" fill="none" />
+      <line x1="230" y1="28" x2="258" y2="48" stroke="#9C9A90" strokeWidth="1.1" />
+      <line x1="230" y1="68" x2="258" y2="48" stroke="#9C9A90" strokeWidth="1.1" />
+
+      <circle r="2" fill="#3B62C4">
+        <animateMotion dur="2.1s" begin="0.5s" repeatCount="indefinite">
+          <mpath href="#m1-out1" />
+        </animateMotion>
+      </circle>
+      <circle r="2" fill="#2E7D52">
+        <animateMotion dur="2.1s" begin="1.3s" repeatCount="indefinite">
+          <mpath href="#m1-out2" />
+        </animateMotion>
+      </circle>
+
+      <circle cx="224" cy="26" r="8" fill="#EEF2FD" stroke="#3B62C4" strokeWidth="1.3" />
+      <circle cx="224" cy="70" r="8" fill="#EBF7F0" stroke="#2E7D52" strokeWidth="1.3" />
+      <circle cx="264" cy="48" r="8" fill="#FDECEB" stroke="#D63D2E" strokeWidth="1.3" />
     </svg>
   );
 }
 
 function SchematicSelfHeal() {
   return (
-    <svg viewBox="0 0 280 92" className="mt-6 h-[92px] w-full" aria-hidden="true">
-      <rect x="8" y="16" width="66" height="24" rx="2" fill="#FFFFFF" stroke="#D2D0C8" strokeWidth="1" />
-      <text x="41" y="31" textAnchor="middle" fill="#3B4048" className="font-mono text-[9px]">
+    <svg viewBox="0 0 288 106" className="mt-5 h-[106px] w-full" aria-hidden="true">
+      <rect x="8" y="18" width="68" height="24" rx="3" fill="#FFFFFF" stroke="#D2D0C8" strokeWidth="1" />
+      <text x="42" y="33" textAnchor="middle" fill="#3B4048" className="font-mono text-[9px]">
         RAW VLM
       </text>
-      <rect x="8" y="50" width="66" height="24" rx="2" fill="#FDECEB" stroke="#E8B4AE" strokeWidth="1" />
-      <text x="41" y="65" textAnchor="middle" fill="#A3261B" className="font-mono text-[9px]">
+      <rect x="8" y="56" width="68" height="24" rx="3" fill="#FDECEB" stroke="#E8B4AE" strokeWidth="1" />
+      <text x="42" y="71" textAnchor="middle" fill="#A3261B" className="font-mono text-[9px]">
         ANOMALY
       </text>
-      <path d="M 74 28 C 102 28, 102 45, 126 45" fill="none" stroke="#9C9A90" strokeWidth="1" />
-      <path d="M 74 62 C 102 62, 102 45, 126 45" fill="none" stroke="#D63D2E" strokeWidth="1" strokeDasharray="3 2" />
-      <polygon points="152,24 182,45 152,66 122,45" fill="#FFFFFF" stroke="#0D0F12" strokeWidth="1.15" />
-      <text x="152" y="48" textAnchor="middle" fill="#0D0F12" className="font-mono text-[8.5px] font-medium">
+
+      <path id="m2-raw" d="M 76 30 C 104 30, 104 49, 126 49" fill="none" stroke="#B5B2A8" strokeWidth="1.1" />
+      <path id="m2-bad" d="M 76 68 C 104 68, 104 49, 126 49" fill="none" stroke="#D63D2E" strokeWidth="1.2" strokeDasharray="3 2" />
+      <path id="m2-out" d="M 186 49 L 210 49" fill="none" stroke="#015E87" strokeWidth="1.3" />
+
+      <circle r="2.4" fill="#D63D2E">
+        <animateMotion dur="2.6s" repeatCount="indefinite">
+          <mpath href="#m2-bad" />
+        </animateMotion>
+      </circle>
+      <circle r="2.4" fill="#015E87">
+        <animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite">
+          <mpath href="#m2-out" />
+        </animateMotion>
+      </circle>
+
+      <polygon points="156,26 186,49 156,72 126,49" fill="#FFFFFF" stroke="#0D0F12" strokeWidth="1.25" />
+      <text x="156" y="52" textAnchor="middle" fill="#0D0F12" className="font-mono text-[8.5px] font-semibold">
         CYPHER
       </text>
-      <line x1="182" y1="45" x2="206" y2="45" stroke="#015E87" strokeWidth="1.2" />
-      <rect x="206" y="32" width="66" height="26" rx="13" fill="#EDF6FA" stroke="#015E87" strokeWidth="1.2" />
-      <text x="239" y="48" textAnchor="middle" fill="#015E87" className="font-mono text-[9px] font-medium">
+
+      <rect x="210" y="35" width="70" height="28" rx="14" fill="#EDF6FA" stroke="#015E87" strokeWidth="1.3" />
+      <text x="245" y="52" textAnchor="middle" fill="#015E87" className="font-mono text-[9px] font-semibold">
         :Correction
       </text>
     </svg>
@@ -59,24 +102,43 @@ function SchematicSelfHeal() {
 
 function SchematicAgents() {
   return (
-    <svg viewBox="0 0 280 92" className="mt-6 h-[92px] w-full" aria-hidden="true">
-      <circle cx="38" cy="46" r="20" fill="#0D0F12" />
-      <text x="38" y="49.5" textAnchor="middle" fill="#7CE3EA" className="font-mono text-[10.5px] font-semibold">
+    <svg viewBox="0 0 288 106" className="mt-5 h-[106px] w-full" aria-hidden="true">
+      <circle cx="38" cy="52" r="20" fill="none" stroke="#015E87" strokeWidth="1" className="animate-pulse-ring" />
+      <circle cx="38" cy="52" r="20" fill="#0D0F12" />
+      <text x="38" y="55.5" textAnchor="middle" fill="#7CE3EA" className="font-mono text-[10.5px] font-semibold">
         .rl
       </text>
-      <path d="M 58 46 C 98 46, 102 18, 134 18" fill="none" stroke="#9C9A90" strokeWidth="1" />
-      <path d="M 58 46 L 134 46" fill="none" stroke="#015E87" strokeWidth="1.25" />
-      <path d="M 58 46 C 98 46, 102 74, 134 74" fill="none" stroke="#9C9A90" strokeWidth="1" />
-      <rect x="134" y="8" width="136" height="20" rx="2" fill="#FFFFFF" stroke="#D2D0C8" strokeWidth="1" />
-      <text x="144" y="21" fill="#0D0F12" className="font-mono text-[9px]">
+
+      <path id="m3-mcp" d="M 58 52 C 98 52, 102 22, 136 22" fill="none" stroke="#B5B2A8" strokeWidth="1.1" />
+      <path id="m3-wasm" d="M 58 52 L 136 52" fill="none" stroke="#015E87" strokeWidth="1.3" />
+      <path id="m3-cli" d="M 58 52 C 98 52, 102 82, 136 82" fill="none" stroke="#B5B2A8" strokeWidth="1.1" />
+
+      <circle r="2.3" fill="#0D0F12">
+        <animateMotion dur="2.2s" begin="0s" repeatCount="indefinite">
+          <mpath href="#m3-mcp" />
+        </animateMotion>
+      </circle>
+      <circle r="2.5" fill="#015E87">
+        <animateMotion dur="1.9s" begin="0.5s" repeatCount="indefinite">
+          <mpath href="#m3-wasm" />
+        </animateMotion>
+      </circle>
+      <circle r="2.3" fill="#0D0F12">
+        <animateMotion dur="2.2s" begin="1.0s" repeatCount="indefinite">
+          <mpath href="#m3-cli" />
+        </animateMotion>
+      </circle>
+
+      <rect x="136" y="11" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#D2D0C8" strokeWidth="1" />
+      <text x="146" y="25" fill="#0D0F12" className="font-mono text-[9.5px]">
         Claude / Cursor · MCP
       </text>
-      <rect x="134" y="36" width="136" height="20" rx="2" fill="#EDF6FA" stroke="#015E87" strokeWidth="1.1" />
-      <text x="144" y="49" fill="#014666" className="font-mono text-[9px] font-medium">
+      <rect x="136" y="41" width="142" height="22" rx="3" fill="#EDF6FA" stroke="#015E87" strokeWidth="1.2" />
+      <text x="146" y="55" fill="#014666" className="font-mono text-[9.5px] font-semibold">
         Browser · Relate WASM
       </text>
-      <rect x="134" y="64" width="136" height="20" rx="2" fill="#FFFFFF" stroke="#D2D0C8" strokeWidth="1" />
-      <text x="144" y="77" fill="#0D0F12" className="font-mono text-[9px]">
+      <rect x="136" y="71" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#D2D0C8" strokeWidth="1" />
+      <text x="146" y="85" fill="#0D0F12" className="font-mono text-[9.5px]">
         Local CLI · Cypher 25
       </text>
     </svg>
@@ -84,8 +146,7 @@ function SchematicAgents() {
 }
 
 /**
- * Editorial 01 / 02 / 03 method architecture (inspired by Zep's architectural columns).
- * Grounds the project as a general Relate by Neo4j + AI agent method before the live viewer.
+ * Tight, visual-first 01 / 02 / 03 method strip with live kinetic schematics.
  */
 export function MethodSection() {
   const { cartridge, benchSummary } = useApp();
@@ -95,75 +156,63 @@ export function MethodSection() {
   const heal = m?.healing;
 
   return (
-    <section id="method" className="mx-auto w-full max-w-[1320px] scroll-mt-16 px-5 pb-14 lg:px-8 lg:pb-16">
-      <div className="border-t border-[var(--fg-primary)] pt-8">
-        <div className="mb-8 max-w-[680px]">
-          <h2 className="font-editorial text-[30px] leading-[1.15] font-normal tracking-[-0.015em] text-[var(--fg-primary)] sm:text-[36px]">
-            A compiled memory layer for video-native agents.
+    <section id="method" className="mx-auto w-full max-w-[1320px] scroll-mt-16 px-5 pb-12 lg:px-8 lg:pb-14">
+      <div className="border-t border-[var(--fg-primary)] pt-7">
+        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="font-editorial text-[28px] leading-[1.15] font-normal tracking-[-0.015em] text-[var(--fg-primary)] sm:text-[34px]">
+            How a video becomes agent memory.
           </h2>
-          <p className="mt-2.5 text-[14.5px] leading-relaxed text-[var(--fg-secondary)]">
-            Instead of feeding millions of pixels into a model on every question, compile the video once into an embedded Relate database. The surgical
-            case below is one proof-of-concept; the pipeline applies to any multi-camera operational video.
-          </p>
+          <span className="text-[13px] text-[var(--fg-secondary)]">General pipeline · shown live below on robotic surgery</span>
         </div>
 
         <div className="grid border-t border-[var(--border-subtle)] lg:grid-cols-3 lg:divide-x lg:divide-[var(--border-subtle)]">
-          <article className="flex flex-col justify-between py-6 lg:pr-8">
+          <article className="group flex flex-col justify-between py-5 transition-colors hover:bg-[var(--surface-1)]/60 lg:px-6 lg:first:pl-0">
             <div>
-              <span className="font-mono text-[11px] font-medium text-[var(--accent)]">01</span>
-              <h3 className="font-editorial mt-2 text-[22px] leading-snug text-[var(--fg-primary)]">Compile .mp4 into .rl</h3>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--fg-secondary)]">
-                Conditioned multi-camera windows extract entities, physical contacts, and state resets into a portable single-file Relate graph (
-                <span className="font-mono text-[12px] text-[var(--fg-primary)] tabular">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[11px] font-medium text-[var(--accent)]">01</span>
+                <span className="font-mono text-[11px] text-[var(--fg-muted)] tabular">
                   {videoBytes} → {rlBytes}
                 </span>
-                ).
+              </div>
+              <h3 className="font-editorial mt-1.5 text-[21px] leading-snug text-[var(--fg-primary)]">Compile .mp4 into .rl</h3>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--fg-secondary)]">
+                Multi-camera windows compress into entities, physical contacts, and state resets inside one local Relate file.
               </p>
             </div>
             <SchematicCompile />
           </article>
 
-          <article className="flex flex-col justify-between border-t border-[var(--border-subtle)] py-6 lg:border-t-0 lg:px-8">
+          <article className="group flex flex-col justify-between border-t border-[var(--border-subtle)] py-5 transition-colors hover:bg-[var(--surface-1)]/60 lg:border-t-0 lg:px-6">
             <div>
-              <span className="font-mono text-[11px] font-medium text-[var(--accent)]">02</span>
-              <h3 className="font-editorial mt-2 text-[22px] leading-snug text-[var(--fg-primary)]">Self-heal with Cypher 25</h3>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--fg-secondary)]">
-                Structural graph invariants catch impossible contacts and missing resets after VLM extraction
-                {heal ? (
-                  <>
-                    {" "}
-                    (
-                    <span className="font-mono text-[12px] text-[var(--fg-primary)] tabular">
-                      {heal.anomalies_before} → {heal.anomalies_after}
-                    </span>{" "}
-                    anomalies)
-                  </>
-                ) : null}
-                , recording every repair as an auditable <code className="font-mono text-[12px]">:Correction</code> node.
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[11px] font-medium text-[var(--accent)]">02</span>
+                {heal && (
+                  <span className="font-mono text-[11px] text-[var(--fg-muted)] tabular">
+                    {heal.anomalies_before} → {heal.anomalies_after} anomalies
+                  </span>
+                )}
+              </div>
+              <h3 className="font-editorial mt-1.5 text-[21px] leading-snug text-[var(--fg-primary)]">Self-heal with Cypher 25</h3>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--fg-secondary)]">
+                Graph invariants detect impossible contacts and record every repair as an auditable <code className="font-mono text-[12px]">:Correction</code> node.
               </p>
             </div>
             <SchematicSelfHeal />
           </article>
 
-          <article className="flex flex-col justify-between border-t border-[var(--border-subtle)] py-6 lg:border-t-0 lg:pl-8">
+          <article className="group flex flex-col justify-between border-t border-[var(--border-subtle)] py-5 transition-colors hover:bg-[var(--surface-1)]/60 lg:border-t-0 lg:pl-6">
             <div>
-              <span className="font-mono text-[11px] font-medium text-[var(--accent)]">03</span>
-              <h3 className="font-editorial mt-2 text-[22px] leading-snug text-[var(--fg-primary)]">One file for every agent</h3>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--fg-secondary)]">
-                Query the same <code className="font-mono text-[12px]">.rl</code> file offline from Claude Code via MCP, from the CLI, or in this
-                browser via WASM with zero query tokens
-                {benchSummary ? (
-                  <>
-                    {" "}
-                    (
-                    <span className="font-mono text-[12px] font-medium text-[var(--fg-primary)] tabular">
-                      {benchSummary.relateAcc}
-                    </span>{" "}
-                    accuracy at <span className="font-mono text-[12px] text-[var(--fg-primary)] tabular">{benchSummary.relateP50}</span>).
-                  </>
-                ) : (
-                  "."
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[11px] font-medium text-[var(--accent)]">03</span>
+                {benchSummary && (
+                  <span className="font-mono text-[11px] text-[#1f5c3b] tabular">
+                    {benchSummary.relateAcc} · {benchSummary.relateP50}
+                  </span>
                 )}
+              </div>
+              <h3 className="font-editorial mt-1.5 text-[21px] leading-snug text-[var(--fg-primary)]">One file for every agent</h3>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--fg-secondary)]">
+                Claude Code (MCP), CLI, and browser WASM query the same offline <code className="font-mono text-[12px]">.rl</code> graph with zero query tokens.
               </p>
             </div>
             <SchematicAgents />

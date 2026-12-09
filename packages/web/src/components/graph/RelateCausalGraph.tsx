@@ -372,6 +372,7 @@ export function RelateCausalGraph({
           const ly = 0.25 * y1 + 0.5 * cy + 0.25 * y2;
 
           const isConnectedHover = hoveredNode === e.from || hoveredNode === e.to || hoveredEdge === e.id;
+          const dimmedByHover = Boolean(hoveredNode && !isConnectedHover);
           const isCausal = e.kind !== "context";
           const stroke =
             e.kind === "breach"
@@ -385,25 +386,29 @@ export function RelateCausalGraph({
                     : "#CFD5DE";
 
           const labelW = Math.max(30, e.label.length * 6.2 + 12);
+          const pathD = `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
+          const svgPathId = `causal-edge-path-${e.id.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
 
           return (
             <g
               key={e.id}
               className="cursor-pointer"
+              style={{ opacity: dimmedByHover ? 0.22 : 1, transition: "opacity 180ms ease" }}
               onClick={() => onSelectEvent(e.eventId)}
               onMouseEnter={() => setHoveredEdge(e.id)}
               onMouseLeave={() => setHoveredEdge(null)}
             >
               {/* Wide invisible click target */}
-              <path d={`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`} fill="none" stroke="transparent" strokeWidth={14} />
+              <path d={pathD} fill="none" stroke="transparent" strokeWidth={14} />
 
               <path
-                d={`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`}
+                id={svgPathId}
+                d={pathD}
                 fill="none"
                 stroke={stroke}
-                strokeWidth={e.selected ? 2.5 : isCausal ? 2 : isConnectedHover ? 1.5 : 1.05}
+                strokeWidth={e.selected ? 2.5 : isCausal ? 2 : isConnectedHover ? 1.6 : 1.05}
                 strokeDasharray={e.kind === "cut" ? "5 4" : undefined}
-                className={e.selected && isCausal && e.kind !== "cut" ? "edge-flow" : undefined}
+                style={{ transition: "stroke 180ms ease, stroke-width 180ms ease" }}
                 markerEnd={
                   e.kind === "breach"
                     ? "url(#g-arrow-breach)"
@@ -414,6 +419,16 @@ export function RelateCausalGraph({
                         : undefined
                 }
               />
+
+              {/* Live directional causal pulse flowing monotonically from source -> target */}
+              {isCausal && e.kind !== "cut" && (
+                <circle r={e.selected ? 3.5 : 2.8} fill={stroke}>
+                  <animateMotion dur={e.kind === "breach" ? "1.9s" : "2.3s"} repeatCount="indefinite">
+                    <mpath href={`#${svgPathId}`} />
+                  </animateMotion>
+                  <animate attributeName="opacity" values="0;1;1;0" dur={e.kind === "breach" ? "1.9s" : "2.3s"} repeatCount="indefinite" />
+                </circle>
+              )}
 
               {(isCausal || isConnectedHover) && (
                 <g transform={`translate(${lx}, ${ly})`}>
@@ -445,11 +460,17 @@ export function RelateCausalGraph({
         {nodes.map((n) => {
           const palette = NODE_PALETTE[n.tone];
           const isHover = hoveredNode === n.id;
+          const isAdjacentToHover = Boolean(
+            hoveredNode &&
+              (hoveredNode === n.id || edges.some((e) => (e.from === hoveredNode && e.to === n.id) || (e.to === hoveredNode && e.from === n.id))),
+          );
+          const dimmedNode = Boolean(hoveredNode && !isAdjacentToHover);
           return (
             <g
               key={n.id}
               transform={`translate(${n.x}, ${n.y})`}
               className="cursor-pointer"
+              style={{ opacity: dimmedNode ? 0.35 : 1, transition: "opacity 180ms ease" }}
               onClick={() => onSelectEntity(n.id)}
               onMouseEnter={() => setHoveredNode(n.id)}
               onMouseLeave={() => setHoveredNode(null)}
@@ -457,15 +478,20 @@ export function RelateCausalGraph({
             >
               <title>{`${n.label} · ${n.kind}${n.resets > 0 ? ` · ${n.resets} reset(s)` : ""}`}</title>
 
+              {(n.active || n.tone === "breach") && (
+                <circle r={n.r + 4} fill="none" stroke={palette.stroke} strokeWidth={1.3} className="animate-pulse-ring" />
+              )}
+
               {(n.active || isHover) && (
-                <circle r={n.r + 6} fill="none" stroke={palette.stroke} strokeWidth={1.3} strokeOpacity={isHover ? 0.85 : 0.45} />
+                <circle r={n.r + 6} fill="none" stroke={palette.stroke} strokeWidth={1.3} strokeOpacity={isHover ? 0.85 : 0.4} />
               )}
 
               <circle
-                r={n.r}
+                r={isHover ? n.r + 2 : n.r}
                 fill={palette.fill}
                 stroke={palette.stroke}
                 strokeWidth={n.active || isHover ? 2.2 : 1.5}
+                style={{ transition: "r 160ms ease, stroke-width 160ms ease" }}
               />
 
               <text y="4" textAnchor="middle" fill={palette.ink} className="pointer-events-none font-mono text-[11px] font-semibold">

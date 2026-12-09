@@ -20,7 +20,7 @@ export function Workbench() {
 
   return (
     <section className="bg-[var(--surface-1)]" aria-label="Live .rl workspace">
-      <div role="tabpanel" className="p-5">
+      <div role="tabpanel" key={safeTab} className="animate-tab-reveal p-5">
         {RENDERERS[safeTab]()}
       </div>
     </section>
