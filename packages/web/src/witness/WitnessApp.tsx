@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useApp } from "../store/appStore";
-import { DebuggerSheet } from "./DebuggerSheet";
-import { BenchSheet, PipelineSheet } from "./Sheets";
+import { DebuggerSheet, type CaseRef } from "./DebuggerSheet";
+import { BenchSheet } from "./BenchSheet";
+import { PipelineSheet } from "./Sheets";
 import "./witness.css";
 
 const SHEETS = [
@@ -10,9 +11,7 @@ const SHEETS = [
   ["03", "Pipeline"],
 ] as const;
 const SECTION = {
-  flex: "0 0 33.3333%",
   minWidth: 0,
-  height: "100%",
   overflow: "auto",
   boxSizing: "border-box",
   padding: "10px 32px 24px",
@@ -29,17 +28,35 @@ export function WitnessApp() {
     scenarioAnalysis,
     setScenario,
     benchData,
+    index,
+    switchCartridge,
   } = useApp();
   const [sheet, setSheet] = useState(0);
   const [seen, setSeen] = useState([true, false, false]);
+  const [prev, setPrev] = useState<{ i: number; dir: "fwd" | "back"; k: number } | null>(null);
+  const [loadingCase, setLoadingCase] = useState<string | null>(null);
+  const timer = useRef(0);
+  const cases: CaseRef[] = (index?.cartridges ?? [])
+    .filter((c) => !c.synthetic && c.path && /^\d{3}$/.test(c.id))
+    .map((c) => ({ id: c.id, label: c.label.replace(/\s*·\s*/, " · ") }));
 
   useEffect(() => {
     void init();
   }, [init]);
 
   const go = (i: number): void => {
+    if (i === sheet) return;
+    window.clearTimeout(timer.current);
+    setPrev((p) => ({ i: sheet, dir: i > sheet ? "fwd" : "back", k: (p?.k ?? 0) + 1 }));
     setSheet(i);
     setSeen((s) => s.map((v, j) => v || j === i));
+    timer.current = window.setTimeout(() => setPrev(null), 900);
+  };
+  const stateOf = (j: number): string =>
+    j === sheet ? (prev ? `in-${prev.dir}` : "on") : prev?.i === j ? `out-${prev.dir}` : "off";
+  const onCase = (id: string): void => {
+    setLoadingCase(id);
+    void switchCartridge(id).finally(() => setLoadingCase(null));
   };
 
   return (
@@ -96,12 +113,12 @@ export function WitnessApp() {
                 minHeight: 44,
                 border: 0,
                 background: "transparent",
-                color: sheet === i ? "var(--w-ink)" : "var(--w-3)",
+                color: "var(--w-ink)",
                 fontSize: 14.5,
-                fontWeight: 500,
+                fontWeight: sheet === i ? 700 : 400,
               }}
             >
-              <span style={{ fontStretch: "68%", color: "var(--w-4)", marginRight: 6 }}>{num}</span>
+              <span style={{ fontStretch: "68%", fontWeight: 500, marginRight: 6 }}>{num}</span>
               {name}
             </button>
           ))}
@@ -151,9 +168,6 @@ export function WitnessApp() {
                 ? "Relate WASM · failed"
                 : "Relate WASM · loading"}
           </span>
-          <a href="?explorer" style={{ textDecoration: "none" }}>
-            Full explorer
-          </a>
           <a href="https://github.com/nlarch/video2relate" style={{ textDecoration: "none" }}>
             Source ↗
           </a>
@@ -166,24 +180,29 @@ export function WitnessApp() {
         data-status={status}
         style={{ flex: "1 1 auto", minHeight: 0, overflow: "hidden" }}
       >
-        <div
-          className="w-track"
-          style={{
-            display: "flex",
-            width: "300%",
-            height: "100%",
-            transform: `translateX(${(-sheet * 100) / 3}%)`,
-          }}
-        >
+        <div className="w-stage">
+          {prev && (
+            <div key={prev.k} className="w-wipe" data-dir={prev.dir} aria-hidden="true">
+              <i />
+              <b>
+                {SHEETS[sheet]?.[0]} · {SHEETS[sheet]?.[1]}
+              </b>
+            </div>
+          )}
           <section
             className="w-sheet"
             aria-label="Sterility debugger"
             aria-hidden={sheet !== 0}
             inert={sheet !== 0}
+            data-state={stateOf(0)}
             style={SECTION}
           >
             {cartridge && analysis ? (
               <DebuggerSheet
+                key={cartridge.id}
+                cases={cases}
+                onCase={onCase}
+                loadingCase={loadingCase}
                 cartridge={cartridge}
                 analysis={analysis}
                 scenarioAnalysis={scenarioAnalysis}
@@ -203,10 +222,10 @@ export function WitnessApp() {
                 {status === "error" ? (
                   <div role="alert" style={{ textAlign: "center" }}>
                     <p style={{ margin: 0, fontWeight: 600 }}>The graph could not be loaded.</p>
-                    <p style={{ margin: "6px 0 0", color: "var(--w-3)" }}>{error}</p>
+                    <p style={{ margin: "6px 0 0" }}>{error}</p>
                   </div>
                 ) : (
-                  <p className="w-rise" style={{ margin: 0, color: "var(--w-3)" }}>
+                  <p className="w-rise" style={{ margin: 0 }}>
                     Loading Relate WASM and hydrating the graph…
                   </p>
                 )}
@@ -218,6 +237,7 @@ export function WitnessApp() {
             aria-label="Benchmark"
             aria-hidden={sheet !== 1}
             inert={sheet !== 1}
+            data-state={stateOf(1)}
             style={SECTION}
           >
             {seen[1] && <BenchSheet bench={benchData} active={sheet === 1} />}
@@ -227,6 +247,7 @@ export function WitnessApp() {
             aria-label="Pipeline"
             aria-hidden={sheet !== 2}
             inert={sheet !== 2}
+            data-state={stateOf(2)}
             style={SECTION}
           >
             {seen[2] && cartridge && <PipelineSheet cartridge={cartridge} />}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { runCausal } from "../domain/analysis";
 import type { Scenario } from "../domain/oracle";
 import { propagate } from "../domain/propagate";
@@ -9,6 +9,12 @@ import { fmtMs, mmss } from "../lib/time";
 import { CANONICAL, Q2, Q2_LIMIT } from "../queries/cypher";
 import { CONSOLE_ORDER, EXCERPTS, type ConsoleQuery } from "./excerpts";
 import { contaminationRows } from "./model";
+
+export interface Answer {
+  query: ConsoleQuery;
+  meta: ({ entity: string | null; t_ms: number } | null)[];
+  ms: number;
+}
 
 interface Result {
   columns: string[];
@@ -44,7 +50,7 @@ function execute(id: ConsoleQuery, c: LoadedCartridge, sc: Scenario): Result {
       const a = runCausal(engine, seed, sc);
       const ms = performance.now() - t0;
       const rows = a.protocol.map((p) => [p.contaminated, p.critical_target, mmss(p.t_ms)]);
-      const meta = a.protocol.map((p) => ({ entity: p.contaminated, t_ms: p.t_ms }));
+      const meta = a.protocol.map((p) => ({ entity: p.critical_target, t_ms: p.t_ms }));
       return { columns: ["entity", "critical target", "t"], rows, meta, ms, how: HOW[id] };
     }
     const preset = seed.preset_embeddings[0];
@@ -91,27 +97,64 @@ function execute(id: ConsoleQuery, c: LoadedCartridge, sc: Scenario): Result {
 export function CypherConsole({
   cartridge,
   scenario,
+  query: q,
+  onQuery,
+  runSignal,
+  onResult,
+  cursor,
+  drawn,
   onHoverEntity,
   onSeek,
 }: {
   cartridge: LoadedCartridge;
   scenario: Scenario;
+  query: ConsoleQuery;
+  onQuery: (q: ConsoleQuery) => void;
+  /** Bumped by the page to run the current query as if Run was pressed. */
+  runSignal: number;
+  /** Every run reports its rows; `manual` is true for Run and runSignal. */
+  onResult: (a: Answer, manual: boolean) => void;
+  /** Row the plan is currently showing. */
+  cursor: number;
+  /** The plan is drawing this result. */
+  drawn: boolean;
   onHoverEntity?: (id: string | null) => void;
   onSeek?: (t_ms: number, entity: string | null) => void;
 }) {
-  const [q, setQ] = useState<ConsoleQuery>("q4");
   const [full, setFull] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [runId, setRunId] = useState(0);
+  const report = useRef(onResult);
+  report.current = onResult;
 
-  const run = useCallback(() => {
-    setResult(execute(q, cartridge, scenario));
-    setRunId((n) => n + 1);
-  }, [q, cartridge, scenario]);
+  const run = useCallback(
+    (manual: boolean) => {
+      const r = execute(q, cartridge, scenario);
+      setResult(r);
+      setRunId((n) => n + 1);
+      if (!r.error) report.current({ query: q, meta: r.meta, ms: r.ms }, manual);
+    },
+    [q, cartridge, scenario],
+  );
 
   useEffect(() => {
-    run();
+    run(false);
   }, [run]);
+
+  const lastSignal = useRef(runSignal);
+  useEffect(() => {
+    if (lastSignal.current === runSignal) return;
+    lastSignal.current = runSignal;
+    run(true);
+  }, [runSignal, run]);
+
+  const body = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (cursor < 0) return;
+    body.current
+      ?.querySelector(`[data-row="${cursor}"]`)
+      ?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [cursor]);
 
   const ex = EXCERPTS[q];
   const qi = CONSOLE_ORDER.indexOf(q);
@@ -133,7 +176,7 @@ export function CypherConsole({
             role="tab"
             aria-selected={q === id}
             onClick={() => {
-              setQ(id);
+              onQuery(id);
               setFull(false);
             }}
             style={{
@@ -141,9 +184,9 @@ export function CypherConsole({
               minHeight: 46,
               border: 0,
               background: "transparent",
-              color: q === id ? "#FFFFFF" : "#A3A3A3",
+              color: q === id ? "#FFFFFF" : "#E4E4E4",
               fontSize: 13.5,
-              fontWeight: 500,
+              fontWeight: q === id ? 700 : 400,
               fontStretch: "85%",
               padding: "4px",
             }}
@@ -172,7 +215,7 @@ export function CypherConsole({
           justifyContent: "space-between",
           gap: 8,
           fontSize: 12.5,
-          color: "#A3A3A3",
+          color: "#E4E4E4",
           borderTop: "1px solid #2A2A2A",
         }}
       >
@@ -183,7 +226,7 @@ export function CypherConsole({
           style={{
             border: 0,
             background: "transparent",
-            color: "#D0D0D0",
+            color: "#FFFFFF",
             fontSize: 12.5,
             padding: 0,
             textDecoration: "underline",
@@ -240,7 +283,7 @@ export function CypherConsole({
                     color: l.t.startsWith("CYPHER")
                       ? "var(--w-blue-pale)"
                       : comment
-                        ? "#8F8F8F"
+                        ? "var(--w-blue-pale)"
                         : "#ECECEC",
                   }}
                 >
@@ -276,7 +319,7 @@ export function CypherConsole({
       >
         <button
           type="button"
-          onClick={run}
+          onClick={() => run(true)}
           data-testid="run-query"
           style={{
             minHeight: 44,
@@ -297,7 +340,7 @@ export function CypherConsole({
           <svg aria-hidden="true" width="10" height="12" viewBox="0 0 10 12">
             <path d="M0 0 L10 6 L0 12 Z" fill="#FFFFFF" />
           </svg>
-          Run in relate-wasm
+          Run, draw on the plan
         </button>
         <div style={{ textAlign: "right" }} aria-live="polite">
           <div
@@ -308,7 +351,7 @@ export function CypherConsole({
           >
             {result && !result.error ? fmtMs(result.ms) : "—"}
           </div>
-          <div style={{ fontSize: 12, color: "#A3A3A3" }}>measured in this tab, run {runId}</div>
+          <div style={{ fontSize: 12, color: "#E4E4E4" }}>measured in this tab, run {runId}</div>
         </div>
       </div>
       <div style={{ padding: "10px 16px 16px", borderTop: "1px solid #2A2A2A" }}>
@@ -318,11 +361,15 @@ export function CypherConsole({
             justifyContent: "space-between",
             gap: 8,
             fontSize: 12.5,
-            color: "#A3A3A3",
+            color: "#E4E4E4",
             marginBottom: 6,
           }}
         >
-          <span>{result?.param ?? result?.how ?? "Result"}</span>
+          <span style={{ color: drawn ? "var(--w-blue-pale)" : undefined }}>
+            {drawn && result && result.rows.length > 0
+              ? "Rows pinned on the plan, in time order"
+              : (result?.param ?? result?.how ?? "Result")}
+          </span>
           <span style={{ whiteSpace: "nowrap" }}>
             {result && !result.error
               ? `${result.rows.length} ${result.rows.length === 1 ? "row" : "rows"}`
@@ -334,7 +381,7 @@ export function CypherConsole({
             {result.error}
           </p>
         ) : result && result.rows.length > 0 ? (
-          <div style={{ maxHeight: 140, overflow: "auto" }}>
+          <div ref={body} style={{ maxHeight: 150, overflow: "auto" }}>
             <table
               className="w-code"
               style={{
@@ -353,8 +400,8 @@ export function CypherConsole({
                       style={{
                         textAlign: "left",
                         fontWeight: 400,
-                        color: "#A3A3A3",
-                        padding: "3px 8px 3px 0",
+                        color: "#E4E4E4",
+                        padding: "3px 8px 3px 8px",
                         position: "sticky",
                         top: 0,
                         background: "#111111",
@@ -370,7 +417,15 @@ export function CypherConsole({
                   <tr
                     key={i}
                     className="w-rise w-row"
-                    style={{ animationDelay: `${Math.min(i, 20) * 0.05}s` }}
+                    data-row={i}
+                    aria-current={drawn && i === cursor ? "true" : undefined}
+                    style={{
+                      animationDelay: `${Math.min(i, 20) * 0.05}s`,
+                      background: drawn && i <= cursor ? "rgb(147 168 255 / 0.16)" : "transparent",
+                      boxShadow:
+                        drawn && i === cursor ? "inset 3px 0 0 var(--w-blue-pale)" : "none",
+                      transition: "background .3s",
+                    }}
                     onPointerEnter={() => onHoverEntity?.(result.meta[i]?.entity ?? null)}
                     onPointerLeave={() => onHoverEntity?.(null)}
                     onClick={() => {
@@ -383,12 +438,12 @@ export function CypherConsole({
                       <td
                         key={j}
                         style={{
-                          padding: "3px 8px 3px 0",
+                          padding: j === 0 ? "3px 8px 3px 8px" : "3px 8px 3px 0",
                           color:
                             j === 0 && i === 0 && q !== "q2"
                               ? "#FF8A80"
                               : j === r.length - 1 && q !== "q2"
-                                ? "#A3A3A3"
+                                ? "#E4E4E4"
                                 : "#ECECEC",
                           maxWidth: q === "q2" && j === 2 ? 200 : undefined,
                           whiteSpace: "nowrap",
@@ -406,7 +461,7 @@ export function CypherConsole({
             </table>
           </div>
         ) : (
-          <p style={{ margin: 0, fontSize: 13, color: "#A3A3A3" }}>No rows for this scenario.</p>
+          <p style={{ margin: 0, fontSize: 13, color: "#E4E4E4" }}>No rows for this scenario.</p>
         )}
       </div>
     </div>

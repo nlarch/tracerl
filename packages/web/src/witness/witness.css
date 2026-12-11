@@ -3,9 +3,10 @@
 .w-root {
   --w-tab: 124px;
   --w-ink: #111111;
-  --w-2: #3a3a3a;
-  --w-3: #5a5a5a;
-  --w-4: #8c8c8c;
+  /* No light-grey text: hierarchy comes from size, weight and stretch. */
+  --w-2: #1c1c1c;
+  --w-3: #111111;
+  --w-4: #111111;
   --w-line: #e6e6e6;
   --w-red: #c81e1e;
   --w-red-pale: #fad4d0;
@@ -67,7 +68,7 @@
     0 26px 50px -24px rgb(17 17 17 / 0.55);
 }
 .w-dots {
-  background-image: radial-gradient(#e2e2e2 1px, transparent 1.2px);
+  background-image: radial-gradient(#dcdcdc 1px, transparent 1.2px);
   background-size: 16px 16px;
 }
 
@@ -105,9 +106,6 @@
 .w-slide {
   transition: transform 0.4s cubic-bezier(0.3, 0, 0.2, 1);
 }
-.w-track {
-  transition: transform 0.8s cubic-bezier(0.7, 0, 0.2, 1);
-}
 .w-rise {
   animation: w-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
@@ -126,9 +124,170 @@
   animation: w-fade 0.3s forwards;
 }
 
-.w-model {
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  will-change: transform;
+/* Sheet change: the incoming sheet is revealed behind a red playhead line
+   that sweeps across the page, carrying the sheet's number; the outgoing
+   sheet recedes. */
+.w-stage {
+  position: relative;
+  height: 100%;
+}
+.w-stage > .w-sheet {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+}
+.w-sheet[data-state="off"] {
+  visibility: hidden;
+}
+.w-sheet[data-state="on"] {
+  z-index: 2;
+}
+.w-sheet[data-state="in-fwd"] {
+  z-index: 2;
+  animation: w-reveal-fwd 0.85s cubic-bezier(0.7, 0, 0.25, 1) both;
+}
+.w-sheet[data-state="in-back"] {
+  z-index: 2;
+  animation: w-reveal-back 0.85s cubic-bezier(0.7, 0, 0.25, 1) both;
+}
+.w-sheet[data-state="out-fwd"] {
+  z-index: 1;
+  animation: w-recede-fwd 0.85s cubic-bezier(0.7, 0, 0.25, 1) both;
+}
+.w-sheet[data-state="out-back"] {
+  z-index: 1;
+  animation: w-recede-back 0.85s cubic-bezier(0.7, 0, 0.25, 1) both;
+}
+.w-sheet[data-state^="in"] > div > * {
+  animation: w-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.w-sheet[data-state^="in"] > div > *:nth-child(1) {
+  animation-delay: 0.35s;
+}
+.w-sheet[data-state^="in"] > div > *:nth-child(2) {
+  animation-delay: 0.45s;
+}
+.w-sheet[data-state^="in"] > div > *:nth-child(3) {
+  animation-delay: 0.55s;
+}
+.w-wipe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+.w-wipe > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--w-red);
+  box-shadow: 0 0 0 6px rgb(200 30 30 / 0.06);
+}
+.w-wipe > i::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  background: var(--w-red);
+  transform: rotate(45deg);
+}
+.w-wipe > b {
+  position: absolute;
+  top: calc(50% + 16px);
+  left: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  font-stretch: 68%;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--w-red);
+  white-space: nowrap;
+}
+.w-wipe[data-dir="fwd"] {
+  animation: w-wipe-fwd 0.85s cubic-bezier(0.7, 0, 0.25, 1) both;
+}
+.w-wipe[data-dir="back"] {
+  animation: w-wipe-back 0.85s cubic-bezier(0.7, 0, 0.25, 1) both;
+}
+.w-wipe[data-dir="back"] > b {
+  left: auto;
+  right: calc(100% + 10px);
+}
+@keyframes w-reveal-fwd {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes w-reveal-back {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes w-recede-fwd {
+  to {
+    transform: translateX(-3%) scale(0.97);
+    opacity: 0.25;
+  }
+}
+@keyframes w-recede-back {
+  to {
+    transform: translateX(3%) scale(0.97);
+    opacity: 0.25;
+  }
+}
+@keyframes w-wipe-fwd {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0%);
+    opacity: 0;
+  }
+  80% {
+    opacity: 1;
+  }
+}
+@keyframes w-wipe-back {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  80% {
+    opacity: 1;
+  }
+}
+.w-step {
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.w-pulse {
+  animation: w-beacon 1.8s ease-out 1.2s infinite backwards;
+}
+.w-blink {
+  animation: w-blink 0.9s ease-in-out infinite alternate;
+}
+@keyframes w-blink {
+  to {
+    opacity: 0.35;
+  }
 }
 .w-hintdot {
   position: absolute;
@@ -214,6 +373,11 @@
     transform: translateX(250%);
   }
 }
+@keyframes w-fade-out {
+  to {
+    opacity: 0.25;
+  }
+}
 @keyframes w-fade {
   to {
     opacity: 1;
@@ -223,16 +387,16 @@
 /* Reduced motion: keep fades, drawing and user-started playback (the content),
    calm what moves through space: tilt, slides, scaling, looping pulses. */
 @media (prefers-reduced-motion: reduce) {
-  .w-root .w-track {
-    transition-duration: 0.01s !important;
-  }
-  .w-root .w-model {
-    transition-duration: 0.45s !important;
+  /* The sheet wipe stays: it is the page's one 2D sweep, and the owner asked
+     for motion. Only the receding zoom of the outgoing sheet is dropped. */
+  .w-root .w-sheet[data-state^="out"] {
+    animation: w-fade-out 0.85s both !important;
   }
   .w-root .w-shrink,
   .w-root .w-sweep,
   .w-root .w-ring,
   .w-root .w-scan,
+  .w-root .w-pulse,
   .w-root .w-hintdot {
     animation: none !important;
   }
@@ -258,18 +422,20 @@
   .w-root header nav {
     order: 3;
   }
-  .w-track {
-    height: auto !important;
-    align-items: flex-start;
+  .w-stage {
+    height: auto;
   }
-  .w-sheet {
+  .w-stage > .w-sheet {
+    position: static;
     height: auto !important;
     overflow: visible !important;
     padding: 8px 16px 24px !important;
   }
-  .w-sheet[aria-hidden="true"] {
-    height: 0 !important;
-    overflow: hidden !important;
+  .w-stage > .w-sheet[aria-hidden="true"] {
+    display: none;
+  }
+  .w-wipe {
+    display: none;
   }
 }
 body:has(.w-root) {

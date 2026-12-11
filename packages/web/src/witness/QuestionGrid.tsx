@@ -13,7 +13,7 @@ const NAMES: Record<string, string> = {
   frame_rag: "Frame RAG",
   relate_template: "Witness, Cypher 25",
 };
-const ORDER = ["video_llm", "frame_rag", "relate_template"];
+const ORDER = ["relate_template", "frame_rag", "video_llm"];
 const CATEGORY: Record<string, string> = {
   Q0: "Breach detection",
   Q1: "Propagation over time",

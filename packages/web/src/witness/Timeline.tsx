@@ -5,6 +5,7 @@
  */
 import { useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { mmss } from "../lib/time";
+import type { RiskPoint } from "./story";
 import { activeAt, type TimeModel } from "./timeModel";
 
 interface Props {
@@ -17,6 +18,12 @@ interface Props {
   onPlay: () => void;
   onPause: () => void;
   onSpeed: (s: number) => void;
+  /** What-if step: spread if the contact happened at each sample. */
+  risk?: { points: RiskPoint[]; step: number; done: boolean } | null;
+  /** What-if step: the simulated contact, draggable along the axis. */
+  whatIf?: { t_ms: number; onDrop: (t: number) => void; invite: boolean } | null;
+  /** Times of the console answer rows, drawn as blue marks. */
+  answers?: number[];
 }
 
 const SPEEDS = [60, 240];
@@ -31,10 +38,21 @@ export function Timeline({
   onPlay,
   onPause,
   onSpeed,
+  risk,
+  whatIf,
+  answers = [],
 }: Props) {
   const dur = model.duration;
   const track = useRef<HTMLDivElement>(null);
   const [ghost, setGhost] = useState<number | null>(null);
+  const [drag, setDrag] = useState<number | null>(null);
+  const riskMax = Math.max(1, ...(risk?.points.map((p) => p.n) ?? [0]));
+  const riskAt = (v: number): number | null => {
+    if (!risk || risk.points.length === 0) return null;
+    let best = risk.points[0]!;
+    for (const p of risk.points) if (Math.abs(p.t_ms - v) < Math.abs(best.t_ms - v)) best = p;
+    return best.n;
+  };
   const x = (v: number): string => ((v / dur) * 1000).toFixed(1);
   const pct = (v: number): string => `${((v / dur) * 100).toFixed(3)}%`;
 
@@ -121,7 +139,7 @@ export function Timeline({
           )}
         </button>
         <div style={{ fontSize: 15, fontWeight: 500, minWidth: 104 }}>
-          {mmss(t)} <span style={{ color: "var(--w-4)", fontWeight: 400 }}>/ {mmss(dur)}</span>
+          {mmss(t)} <span style={{ fontWeight: 400, fontSize: 13 }}>/ {mmss(dur)}</span>
         </div>
         <div role="group" aria-label="Playback speed" style={{ display: "flex", gap: 2 }}>
           {SPEEDS.map((s) => (
@@ -136,20 +154,65 @@ export function Timeline({
                 padding: "4px 8px",
                 fontSize: 12.5,
                 background: speed === s ? "#F0F0F0" : "transparent",
-                color: speed === s ? "var(--w-ink)" : "var(--w-4)",
+                color: "var(--w-ink)",
+                fontWeight: speed === s ? 600 : 400,
               }}
             >
               {s}×
             </button>
           ))}
         </div>
-        <span
-          style={{ marginLeft: "auto", fontSize: 12.5, color: "var(--w-4)", textAlign: "right" }}
-        >
-          Drag the axis · Space plays · ← → steps through events
+        <span style={{ marginLeft: "auto", fontSize: 12.5, textAlign: "right" }}>
+          Drag to scrub · <b style={{ fontWeight: 600 }}>Space</b> plays ·{" "}
+          <b style={{ fontWeight: 600 }}>← →</b> step
         </span>
       </div>
 
+      {risk && (
+        <div style={{ position: "relative", height: 30, marginBottom: 2 }} aria-hidden="true">
+          <svg
+            viewBox="0 0 1000 30"
+            preserveAspectRatio="none"
+            style={{ display: "block", width: "100%", height: 30 }}
+          >
+            {risk.points.map((p) => {
+              const h = (p.n / riskMax) * 26;
+              return (
+                <rect
+                  key={p.t_ms}
+                  className="w-dotp"
+                  x={((p.t_ms - risk.step / 2) / dur) * 1000}
+                  y={30 - h}
+                  width={(risk.step / dur) * 1000 * 0.82}
+                  height={h}
+                  fill="#C81E1E"
+                  fillOpacity={0.2 + 0.55 * (p.n / riskMax)}
+                />
+              );
+            })}
+            {!risk.done && risk.points.length > 0 && (
+              <line
+                x1={x(risk.points.at(-1)!.t_ms)}
+                y1="0"
+                x2={x(risk.points.at(-1)!.t_ms)}
+                y2="30"
+                stroke="#1F45E0"
+                strokeWidth="2"
+                vectorEffect="non-scaling-stroke"
+              />
+            )}
+            <line
+              x1="0"
+              y1="29.5"
+              x2="1000"
+              y2="29.5"
+              stroke="#C81E1E"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+        </div>
+      )}
       <div
         ref={track}
         role="slider"
@@ -195,7 +258,7 @@ export function Timeline({
                 y1="6"
                 x2={x(c.t_ms)}
                 y2="20"
-                stroke={mine(c.from, c.to) ? "#111111" : "#B8B8B8"}
+                stroke={mine(c.from, c.to) ? "#111111" : "#B0B0B0"}
                 strokeOpacity={focus && !mine(c.from, c.to) ? 0.35 : 1}
                 strokeWidth={mine(c.from, c.to) ? 1.6 : 1}
                 vectorEffect="non-scaling-stroke"
@@ -216,30 +279,120 @@ export function Timeline({
             ))}
           </g>
         </svg>
-        {model.breaches.map((b) => (
-          <button
-            key={b.event_id}
-            type="button"
-            title={`${b.virtual ? "Simulated breach" : "Breach"} ${mmss(b.t_ms)}: ${b.source} → ${b.target}`}
-            aria-label={`Jump to ${b.virtual ? "simulated breach" : "breach"} at ${mmss(b.t_ms)}`}
-            onPointerDown={(e) => e.stopPropagation()}
-            onClick={() => onSeek(b.t_ms)}
+        {answers.map((v, i) => (
+          <span
+            key={`a${i}`}
+            aria-hidden="true"
+            className="w-node"
             style={{
               position: "absolute",
-              left: pct(b.t_ms),
-              top: 12,
-              width: 14,
-              height: 14,
-              marginLeft: -7,
-              padding: 0,
-              border: b.virtual ? "1.5px dashed #C81E1E" : 0,
-              background: b.virtual ? "#FFFFFF" : "#C81E1E",
-              transform: "rotate(45deg)",
-              boxShadow: "0 2px 5px -1px rgb(200 30 30 / 0.5)",
-              cursor: "pointer",
+              left: pct(v),
+              top: 48,
+              width: 8,
+              height: 8,
+              marginLeft: -4,
+              borderRadius: "50%",
+              background: v <= t ? "var(--w-blue)" : "#FFFFFF",
+              border: "1.5px solid var(--w-blue)",
+              boxSizing: "border-box",
+              pointerEvents: "none",
             }}
           />
         ))}
+        {whatIf && (
+          <button
+            type="button"
+            aria-label={`Simulated contact at ${mmss(drag ?? whatIf.t_ms)}. Drag along the axis to move it.`}
+            data-testid="whatif-handle"
+            className={whatIf.invite && drag === null ? "w-pulse" : undefined}
+            onPointerDown={(e) => {
+              e.stopPropagation();
+              e.currentTarget.setPointerCapture(e.pointerId);
+              setDrag(whatIf.t_ms);
+            }}
+            onPointerMove={(e) => {
+              if (drag !== null) setDrag(timeAt(e.clientX));
+            }}
+            onPointerUp={() => {
+              if (drag !== null) whatIf.onDrop(Math.round(drag / 1000) * 1000);
+              setDrag(null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                e.preventDefault();
+                e.stopPropagation();
+                const d = (e.key === "ArrowRight" ? 1 : -1) * 30_000;
+                whatIf.onDrop(Math.max(0, Math.min(dur, whatIf.t_ms + d)));
+              }
+            }}
+            style={{
+              position: "absolute",
+              left: pct(drag ?? whatIf.t_ms),
+              top: 10,
+              width: 18,
+              height: 18,
+              marginLeft: -9,
+              padding: 0,
+              border: "2px dashed #C81E1E",
+              background: "#FFFFFF",
+              transform: "rotate(45deg)",
+              boxShadow: "0 3px 8px -2px rgb(200 30 30 / 0.6)",
+              cursor: drag !== null ? "grabbing" : "grab",
+              touchAction: "none",
+              zIndex: 2,
+              transition: drag !== null ? "none" : "left .45s cubic-bezier(.3,0,.2,1)",
+            }}
+          >
+            {drag !== null && (
+              <span
+                style={{
+                  position: "absolute",
+                  left: 20,
+                  top: -30,
+                  transform: "rotate(-45deg)",
+                  transformOrigin: "left bottom",
+                  whiteSpace: "nowrap",
+                  fontSize: 12.5,
+                  fontWeight: 600,
+                  color: "var(--w-red)",
+                  background: "#FFFFFF",
+                  padding: "2px 6px",
+                  borderRadius: 6,
+                  boxShadow: "0 0 0 1px rgb(200 30 30 / 0.3)",
+                }}
+              >
+                {mmss(drag)}
+                {riskAt(drag) !== null ? ` · ${riskAt(drag)} reached` : ""}
+              </span>
+            )}
+          </button>
+        )}
+        {model.breaches
+          .filter((b) => !(whatIf && b.virtual))
+          .map((b) => (
+            <button
+              key={b.event_id}
+              type="button"
+              title={`${b.virtual ? "Simulated breach" : "Breach"} ${mmss(b.t_ms)}: ${b.source} → ${b.target}`}
+              aria-label={`Jump to ${b.virtual ? "simulated breach" : "breach"} at ${mmss(b.t_ms)}`}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={() => onSeek(b.t_ms)}
+              style={{
+                position: "absolute",
+                left: pct(b.t_ms),
+                top: 12,
+                width: 14,
+                height: 14,
+                marginLeft: -7,
+                padding: 0,
+                border: b.virtual ? "1.5px dashed #C81E1E" : 0,
+                background: b.virtual ? "#FFFFFF" : "#C81E1E",
+                transform: "rotate(45deg)",
+                boxShadow: "0 2px 5px -1px rgb(200 30 30 / 0.5)",
+                cursor: "pointer",
+              }}
+            />
+          ))}
         <div
           aria-hidden="true"
           style={{
@@ -314,7 +467,6 @@ export function Timeline({
           position: "relative",
           height: 16,
           fontSize: 12,
-          color: "var(--w-4)",
           marginTop: 8,
         }}
       >
@@ -329,10 +481,11 @@ export function Timeline({
         ))}
         <span style={{ position: "absolute", right: 0 }}>{mmss(dur)}</span>
       </div>
-      <div style={{ marginTop: 4, fontSize: 12, color: "var(--w-4)" }}>
-        Pink curve: entities contaminated at each moment (max {curve.max}). Ticks:{" "}
-        {model.contacts.length} contacts above, {model.resets.length} resets below
-        {focus ? `; ${focus} in ink` : ""}.
+      <div style={{ marginTop: 4, fontSize: 12 }}>
+        {risk ? "Red bars: entities the same contact would reach at each moment. " : ""}
+        Pink: contaminated at each moment (max {curve.max}). Ticks: {model.contacts.length} contacts
+        above, {model.resets.length} sterility resets below
+        {focus ? `, ${focus} in bold` : ""}.
       </div>
     </div>
   );

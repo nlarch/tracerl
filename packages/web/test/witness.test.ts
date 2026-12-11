@@ -5,6 +5,7 @@ import { SeedPayload } from "../src/domain/schema";
 import { CANONICAL } from "../src/queries/cypher";
 import { CONSOLE_ORDER, EXCERPTS, excerptFragments } from "../src/witness/excerpts";
 import { contactPairs, deriveIncident, logPct, parseBench, resetTimes } from "../src/witness/model";
+import { defaultWhatIf, hasWhatIf, spreadAt, whatIf, whatIfId } from "../src/witness/story";
 import { activeAt, between, buildTimeModel, lastAtOrBefore } from "../src/witness/timeModel";
 import { newEngine } from "./wasmNode";
 
@@ -155,5 +156,42 @@ describe.skipIf(!existsSync(seedPath))("time model on cartridge 038", () => {
     expect(lastAtOrBefore(base.events, -1, (e) => e.t_ms)).toBe(-1);
     const w = between(base.contacts, 0, base.duration);
     expect(w.length).toBe(base.contacts.length);
+  });
+});
+
+describe.skipIf(!existsSync(seedPath))("what-if step on the real cases", () => {
+  const load = (id: string) => {
+    const seed = SeedPayload.parse(
+      JSON.parse(readFileSync(`public/cartridges/${id}/scene.seed.json`, "utf8")),
+    );
+    const engine = newEngine();
+    engine.hydrate(seed);
+    return { id, seed, engine };
+  };
+
+  test("038: the contact at 22:40 reaches 11 entities, at 40:00 nobody", () => {
+    const c = load("038");
+    expect(hasWhatIf(c)).toBe(true);
+    expect(spreadAt(c, 1_360_000)).toBe(11);
+    expect(spreadAt(c, 2_400_000)).toBe(0);
+    expect(defaultWhatIf(c, { points: [], total: 0, ms: 0, done: false })).toBe(1_360_000);
+  });
+
+  test("other cases: the default moment is the first peak of the measured profile", () => {
+    const risk = {
+      points: [
+        { t_ms: 30_000, n: 0 },
+        { t_ms: 60_000, n: 9 },
+        { t_ms: 90_000, n: 11 },
+        { t_ms: 120_000, n: 11 },
+      ],
+      total: 4,
+      ms: 1,
+      done: true,
+    };
+    expect(defaultWhatIf({ id: "007" }, risk)).toBe(100_000);
+    expect(defaultWhatIf({ id: "007" }, { ...risk, done: false })).toBeNull();
+    expect(defaultWhatIf({ id: "007" }, { ...risk, points: [{ t_ms: 30_000, n: 0 }] })).toBeNull();
+    expect(whatIf("007", 5).virtual_breaches?.[0]?.event_id).toBe(whatIfId("007"));
   });
 });

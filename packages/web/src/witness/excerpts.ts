@@ -93,7 +93,7 @@ export const EXCERPTS: Record<ConsoleQuery, { file: string; tab: string; lines: 
   },
 };
 
-export const CONSOLE_ORDER: ConsoleQuery[] = ["q4", "q1", "q3", "q2"];
+export const CONSOLE_ORDER: ConsoleQuery[] = ["q1", "q4", "q3", "q2"];
 
 /** Fragments of a line that must appear verbatim in the canonical file. */
 export function excerptFragments(line: string): string[] {

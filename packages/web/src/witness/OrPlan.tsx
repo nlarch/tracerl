@@ -1,7 +1,6 @@
 /**
- * The operating room as a small architectural model: the room plan lies on
- * the floor, the contact graph floats on a glass plane above it, each node on
- * a stem over its footprint. Everything is a function of the playhead time t.
+ * The operating room plan with the contact graph drawn over it. Everything
+ * is a function of the playhead time t; console answers are pinned in blue.
  */
 import {
   memo,
@@ -17,7 +16,11 @@ import { PLAN_H, PLAN_W, ZONES, curve, glyph, positions, stretchY } from "./layo
 import { contactPairs, isSterile, pairKey } from "./model";
 import { activeAt, between, type Span, type TimeModel } from "./timeModel";
 
-export type PlanView = "plan" | "model";
+/** A console answer pinned on the plan: its order and the time it is drawn. */
+export interface Mark {
+  n: number;
+  t_ms: number;
+}
 
 type P = { x: number; y: number };
 const LABEL = {
@@ -27,10 +30,7 @@ const LABEL = {
   letterSpacing: "0.07em",
 } as const;
 
-const VIEW = {
-  plan: { ax: 0, az: 0, sc: 1, lift: 16, tilt: 3 },
-  model: { ax: 50, az: -18, sc: 1.1, lift: 58, tilt: 5 },
-} as const;
+const TILT = 3;
 
 interface Props {
   seed: SeedPayload;
@@ -38,7 +38,8 @@ interface Props {
   t: number;
   /** Video milliseconds a flash stays visible. */
   window: number;
-  view: PlanView;
+  /** Entities returned by the console query, pinned once t reaches them. */
+  marks: Map<string, Mark>;
   focus: string | null;
   onFocus: (id: string | null) => void;
   /** Node to emphasise from outside (console row hover). */
@@ -87,11 +88,11 @@ function statusOf(
   if (span && span.hop === 0)
     return { fill: "#C81E1E", stroke: "#C81E1E", ink: "#C81E1E", bold: true };
   if (span) return { fill: "#FAD4D0", stroke: "#C81E1E", ink: "#C81E1E", bold: true };
-  if (isSterile(ent)) return { fill: "#111111", stroke: "#111111", ink: "#3A3A3A", bold: false };
-  return { fill: "#FFFFFF", stroke: "#111111", ink: "#3A3A3A", bold: false };
+  if (isSterile(ent)) return { fill: "#111111", stroke: "#111111", ink: "#111111", bold: false };
+  return { fill: "#FFFFFF", stroke: "#111111", ink: "#111111", bold: false };
 }
 
-export function OrPlan({ seed, model, t, window: win, view, focus, onFocus, hint }: Props) {
+export function OrPlan({ seed, model, t, window: win, marks, focus, onFocus, hint }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 800, h: 470, vh: PLAN_H });
@@ -144,9 +145,6 @@ export function OrPlan({ seed, model, t, window: win, view, focus, onFocus, hint
   const breachEdges = model.breaches.filter(
     (b) => b.t_ms <= t && active.get(b.target)?.breach === b.event_id,
   );
-  const v = VIEW[view];
-  const sx = size.w / PLAN_W;
-  const sy = size.h / vh;
 
   const onMove = (e: RPointerEvent<HTMLDivElement>): void => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -155,8 +153,8 @@ export function OrPlan({ seed, model, t, window: win, view, focus, onFocus, hint
     if (!el || !r) return;
     const nx = (e.clientX - r.left) / r.width - 0.5;
     const ny = (e.clientY - r.top) / r.height - 0.5;
-    el.style.setProperty("--rx", `${(-ny * v.tilt).toFixed(2)}deg`);
-    el.style.setProperty("--ry", `${(nx * v.tilt * 1.3).toFixed(2)}deg`);
+    el.style.setProperty("--rx", `${(-ny * TILT).toFixed(2)}deg`);
+    el.style.setProperty("--ry", `${(nx * TILT * 1.3).toFixed(2)}deg`);
   };
   const onLeave = (): void => {
     tiltRef.current?.style.setProperty("--rx", "0deg");
@@ -178,11 +176,10 @@ export function OrPlan({ seed, model, t, window: win, view, focus, onFocus, hint
       ref={box}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      style={{ position: "absolute", inset: 0, perspective: 1500, perspectiveOrigin: "50% 35%" }}
+      style={{ position: "absolute", inset: 0, perspective: 1500 }}
     >
       <div
         ref={tiltRef}
-        className="w-model"
         style={{
           position: "absolute",
           left: "50%",
@@ -192,7 +189,8 @@ export function OrPlan({ seed, model, t, window: win, view, focus, onFocus, hint
           marginLeft: -size.w / 2,
           marginTop: -size.h / 2,
           transformStyle: "preserve-3d",
-          transform: `rotateX(calc(${v.ax}deg + var(--rx, 0deg))) rotateY(var(--ry, 0deg)) rotateZ(${v.az}deg) scale(${v.sc})`,
+          transform: "rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))",
+          transition: "transform .5s cubic-bezier(.2,.7,.2,1)",
         }}
       >
         {/* Floor: the room. */}
@@ -229,13 +227,12 @@ export function OrPlan({ seed, model, t, window: win, view, focus, onFocus, hint
             width="776"
             height={vh - 24}
             rx="8"
-            fill="#FFFFFF"
-            fillOpacity={view === "model" ? 1 : 0}
-            stroke="#B5B5B5"
+            fill="none"
+            stroke="#111111"
+            strokeOpacity="0.5"
             strokeDasharray="2 5"
-            style={{ transition: "fill-opacity .6s" }}
           />
-          <text x="26" y="33" style={LABEL} fill="#8C8C8C">
+          <text x="26" y="33" style={LABEL} fill="#111111">
             NON-STERILE PERIMETER
           </text>
           {ZONES.map((z) => (
@@ -250,48 +247,16 @@ export function OrPlan({ seed, model, t, window: win, view, focus, onFocus, hint
                 stroke="#111111"
                 strokeOpacity="0.45"
               />
-              <text x={z.x + 10} y={stretchY(z.y, vh) + 18} style={LABEL} fill="#5A5A5A">
+              <text x={z.x + 10} y={stretchY(z.y, vh) + 18} style={LABEL} fill="#111111">
                 {z.label.toUpperCase()}
               </text>
             </g>
           ))}
           {seed.entities.map((e) => {
             const p = at(e.id);
-            return (
-              <ellipse
-                key={e.id}
-                cx={p.x}
-                cy={p.y}
-                rx={view === "model" ? 14 : 9}
-                ry={view === "model" ? 9 : 6}
-                fill="url(#w-foot)"
-              />
-            );
+            return <ellipse key={e.id} cx={p.x} cy={p.y} rx={9} ry={6} fill="url(#w-foot)" />;
           })}
         </svg>
-
-        {/* Stems from footprint to node. */}
-        {seed.entities.map((e) => {
-          const p = at(e.id);
-          return (
-            <div
-              key={e.id}
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                left: p.x * sx,
-                top: p.y * sy,
-                width: 1,
-                height: v.lift,
-                background: "linear-gradient(#111111aa, #11111122)",
-                transformOrigin: "top center",
-                transform: "rotateX(90deg)",
-                transition: "height .9s cubic-bezier(.3,0,.2,1)",
-                pointerEvents: "none",
-              }}
-            />
-          );
-        })}
 
         {/* Graph plane. */}
         <svg
@@ -304,8 +269,6 @@ export function OrPlan({ seed, model, t, window: win, view, focus, onFocus, hint
             width: "100%",
             height: "100%",
             overflow: "visible",
-            transform: `translateZ(${v.lift}px)`,
-            transition: "transform .9s cubic-bezier(.3,0,.2,1)",
           }}
         >
           <defs>
@@ -325,11 +288,7 @@ export function OrPlan({ seed, model, t, window: win, view, focus, onFocus, hint
             width="792"
             height={vh - 8}
             rx="10"
-            fill="#FFFFFF"
-            fillOpacity={view === "model" ? 0.28 : 0}
-            stroke="#1F45E0"
-            strokeOpacity={view === "model" ? 0.25 : 0}
-            style={{ transition: "fill-opacity .6s, stroke-opacity .6s" }}
+            fill="transparent"
             onClick={() => onFocus(null)}
           />
           <StaticEdges pairs={pairs} at={at} focus={focus} />
@@ -417,6 +376,7 @@ export function OrPlan({ seed, model, t, window: win, view, focus, onFocus, hint
           {seed.entities.map((ent, i) => {
             const p = at(ent.id);
             const s = statusOf(ent, active.get(ent.id));
+            const pinned = (marks.get(ent.id)?.t_ms ?? Infinity) <= t;
             const lit = focus === ent.id || hint === ent.id || hover?.id === ent.id;
             const dim =
               focus !== null &&
@@ -462,14 +422,37 @@ export function OrPlan({ seed, model, t, window: win, view, focus, onFocus, hint
                     fontFamily: "'Archivo Variable', sans-serif",
                     fontStretch: "72%",
                     fontSize: 11.5,
-                    fontWeight: s.bold || lit ? 700 : 400,
+                    fontWeight: s.bold || lit || pinned ? 700 : 400,
                     paintOrder: "stroke",
                     stroke: "#FFFFFF",
                     strokeWidth: 3,
                   }}
-                  fill={lit ? "#1F45E0" : s.ink}
+                  fill={lit || pinned ? "#1F45E0" : s.ink}
                 >
                   {ent.id}
+                </text>
+              </g>
+            );
+          })}
+          {[...marks].map(([id, m]) => {
+            if (m.t_ms > t) return null;
+            const p = at(id);
+            return (
+              <g key={`m${id}`} className="w-node" style={{ pointerEvents: "none" }}>
+                <circle cx={p.x} cy={p.y} r="17" fill="none" stroke="#1F45E0" strokeWidth="2" />
+                <circle cx={p.x + 14} cy={p.y - 14} r="8.5" fill="#1F45E0" />
+                <text
+                  x={p.x + 14}
+                  y={p.y - 10.5}
+                  textAnchor="middle"
+                  fill="#FFFFFF"
+                  style={{
+                    fontFamily: "'Archivo Variable', sans-serif",
+                    fontSize: 10.5,
+                    fontWeight: 700,
+                  }}
+                >
+                  {m.n}
                 </text>
               </g>
             );
@@ -541,7 +524,7 @@ export function PlanKey() {
         flexWrap: "wrap",
         gap: "4px 16px",
         fontSize: 12.5,
-        color: "var(--w-3)",
+        color: "var(--w-ink)",
       }}
     >
       {KEY.map(([kind, label, fill, stroke]) => (
