@@ -179,5 +179,6 @@ Measured directly via `bench/` ([`bench/results/summary.md`](bench/results/summa
 
 - **Dataset Citation:** Surgical videos used for compilation are from **MM-OR** (*Multimodal Operating Room*, Özsoy et al., CVPR 2025, TU Munich). Raw `.mp4` videos and MM-OR ground-truth scene graph JSON annotations are excluded from this repository and were never used to construct or evaluate any `.rl` cartridge.
 - **Disclaimer:** TraceRL is a research and hackathon prototype built for causal graph reasoning demonstrations. **It is not a medical device** and must not be used for clinical decision-making.
+- **Team:** Built by **Nicolas** & **Arthur** ([`@nlarch`](https://github.com/nlarch), [`@Technocratehumaniste`](https://github.com/Technocratehumaniste)).
 - **AI Tooling Disclosure:** Built by a 2-person team using **Claude Code** and **Antigravity** AI coding agents for implementation, verification, and test authoring, alongside `google/gemini-3.5-flash` / `google/gemini-3.5-flash-lite` (via OpenRouter) as the VLM perception backend in the compiler and `gemini-2.5-flash` for the benchmark baselines.
 - **License:** [MIT](LICENSE)

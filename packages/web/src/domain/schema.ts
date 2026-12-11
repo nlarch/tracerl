@@ -28,7 +28,13 @@ export const EventType = z.enum([
 ]);
 export type EventType = z.infer<typeof EventType>;
 
-export const RESET_TYPES: readonly EventType[] = ["REPLACE", "STERILIZE", "REGLOVE", "REGOWN", "DRAPE"];
+export const RESET_TYPES: readonly EventType[] = [
+  "REPLACE",
+  "STERILIZE",
+  "REGLOVE",
+  "REGOWN",
+  "DRAPE",
+];
 
 export const Camera = z.enum(["A", "B", "AB"]);
 export type Camera = z.infer<typeof Camera>;
@@ -179,8 +185,37 @@ export const CartridgeIndex = z.object({
 
 /** bench/results copied verbatim at build time (scripts/build-fixtures.ts). */
 export const BenchFile = z.object({
-  tables: z.array(z.object({ source: z.string(), columns: z.array(z.string()), rows: z.array(z.array(z.string())) })),
+  tables: z.array(
+    z.object({
+      source: z.string(),
+      columns: z.array(z.string()),
+      rows: z.array(z.array(z.string())),
+    }),
+  ),
 });
 export type BenchFile = z.infer<typeof BenchFile>;
+
+/** Per-question answers of every runner, scored at build time by the bench harness. */
+export const BenchQuestions = z.object({
+  source: z.string(),
+  questions: z.array(
+    z.object({
+      id: z.string(),
+      category: z.string(),
+      prompt: z.string(),
+      expected: z.string(),
+      answers: z.array(
+        z.object({
+          runner: z.string(),
+          answer: z.string(),
+          correct: z.boolean(),
+          hallucinated: z.boolean(),
+          latency_ms: z.number(),
+        }),
+      ),
+    }),
+  ),
+});
+export type BenchQuestions = z.infer<typeof BenchQuestions>;
 export type CartridgeIndex = z.infer<typeof CartridgeIndex>;
 export type CartridgeIndexEntry = z.infer<typeof CartridgeIndexEntry>;

@@ -7,16 +7,23 @@ import type { RelateEngine } from "../db/engine";
 import { CRITICAL_TARGETS, Q3 } from "../queries/cypher";
 import type { SeedContact, SeedPayload } from "./schema";
 import type { Scenario } from "./oracle";
-import { propagate, type BreachRow, type ContaminationRow } from "./propagate";
+import { propagate, type Arrival, type BreachRow, type ContaminationRow } from "./propagate";
 
-export type { BreachRow, ContaminationRow };
+export type { Arrival, BreachRow, ContaminationRow };
 
-const Q3Row = z.object({ contaminated: z.string(), critical_target: z.string(), t_ms: z.number(), event_id: z.string() });
+const Q3Row = z.object({
+  contaminated: z.string(),
+  critical_target: z.string(),
+  t_ms: z.number(),
+  event_id: z.string(),
+});
 export type ProtocolRow = z.infer<typeof Q3Row>;
 
 export interface Analysis {
   breaches: BreachRow[];
   contaminated: ContaminationRow[];
+  /** Every kept arrival (re-contamination after a reset included), for time-scrubbing views. */
+  arrivals: Arrival[];
   protocol: ProtocolRow[];
   hops: number;
   latencyMs: { q0: number; q1: number; q3: number };
@@ -42,6 +49,7 @@ export function runCausal(engine: RelateEngine, seed: SeedPayload, sc: Scenario)
   return {
     breaches: p.breaches,
     contaminated: p.contaminated,
+    arrivals: p.arrivals,
     protocol,
     hops: p.hops,
     latencyMs: { q0: p.ms.q0, q1: p.ms.q1, q3: q3.wallMs },
@@ -63,13 +71,16 @@ export function diffScenario(baseline: Analysis, scenario: Analysis): WhatIfDiff
   const scenB = new Set(scenario.breaches.map((b) => b.event_id));
   return {
     saved: baseline.contaminated.map((c) => c.entity).filter((e) => !scen.has(e)),
-    breachesPrevented: new Set(baseline.breaches.map((b) => b.event_id).filter((e) => !scenB.has(e))).size,
+    breachesPrevented: new Set(
+      baseline.breaches.map((b) => b.event_id).filter((e) => !scenB.has(e)),
+    ).size,
     protocolPrevented: new Set(baseline.protocol.map(pk).filter((k) => !scenP.has(k))).size,
     ms: scenario.latencyMs.q0 + scenario.latencyMs.q1 + scenario.latencyMs.q3,
   };
 }
 
-export type EdgeState = "sterile" | "nonsterile" | "breach" | "propagation" | "protocol" | "saved" | "cut";
+export type EdgeState =
+  "sterile" | "nonsterile" | "breach" | "propagation" | "protocol" | "saved" | "cut";
 
 export const EDGE_STYLE: Record<EdgeState, { color: string; label: string }> = {
   sterile: { color: "#059669", label: "Sterile" },
@@ -107,10 +118,13 @@ export function classifyContacts(
   for (const c of seed.contacts) {
     let s: EdgeState;
     if (sc?.cut.includes(c.event_id)) s = "cut";
-    else if (breachIds.has(c.event_id)) s = scenBreach && !scenBreach.has(c.event_id) ? "saved" : "breach";
-    else if (chainIds.has(c.event_id)) s = scenChain && !scenChain.has(c.event_id) ? "saved" : "propagation";
+    else if (breachIds.has(c.event_id))
+      s = scenBreach && !scenBreach.has(c.event_id) ? "saved" : "breach";
+    else if (chainIds.has(c.event_id))
+      s = scenChain && !scenChain.has(c.event_id) ? "saved" : "propagation";
     else if (hasVirtualBreach && scenChain?.has(c.event_id)) s = "propagation";
-    else if (protocolIds.has(c.event_id)) s = scenProtocol && !scenProtocol.has(c.event_id) ? "saved" : "protocol";
+    else if (protocolIds.has(c.event_id))
+      s = scenProtocol && !scenProtocol.has(c.event_id) ? "saved" : "protocol";
     else if (hasVirtualBreach && scenProtocol?.has(c.event_id)) s = "protocol";
     else if (!sterileAt(c.from, c.t_ms) || !sterileAt(c.to, c.t_ms)) s = "nonsterile";
     else s = "sterile";
