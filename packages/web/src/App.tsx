@@ -85,7 +85,7 @@ export function App() {
         <div className="mx-auto flex h-14 w-full max-w-[1320px] items-center justify-between gap-4 px-5 lg:px-8">
           <div className="flex items-baseline gap-3">
             <a href="#" className="text-[15.5px] font-semibold tracking-[-0.02em] text-[var(--fg-primary)]">
-              video2relate
+              TraceRL
             </a>
             <span className="text-[var(--border-strong)]" aria-hidden="true">
               /

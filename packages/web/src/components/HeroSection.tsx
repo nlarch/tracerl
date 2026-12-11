@@ -4,7 +4,7 @@ import { fmtBytes } from "../lib/time";
 import { useApp } from "../store/appStore";
 import { HeroCompressionFigure } from "./HeroCompressionFigure";
 
-const CLI_CMD = "video2relate compile surgery.mp4 --out scene.rl";
+const CLI_CMD = "tracerl compile surgery.mp4 --out scene.rl";
 
 export function HeroSection({ onJumpToViewer, onJumpToBench }: { onJumpToViewer: () => void; onJumpToBench: () => void }) {
   const { index, benchSummary, cartridge } = useApp();
