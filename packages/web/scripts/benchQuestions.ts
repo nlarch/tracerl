@@ -7,23 +7,36 @@
  */
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { loadRegistry } from "@v2r/core";
-import { loadQuestionsYaml, readCachedRunnerAnswer, scoreAnswer } from "../../../bench/src/index";
 import type { RunnerId } from "../../../bench/src/types";
 import { BenchQuestions } from "../src/domain/schema";
 
 const RUNNERS: RunnerId[] = ["video_llm", "frame_rag", "relate_template"];
 
-export function buildBenchQuestions(
+export async function buildBenchQuestions(
   repoRoot: string,
   summary: { columns: string[]; rows: string[][] } | undefined,
   durationMs: number,
-): BenchQuestions | null {
+): Promise<BenchQuestions | null> {
   const qPath = join(repoRoot, "bench/questions.yaml");
   const rawDir = join(repoRoot, "bench/results/raw");
   const regPath = join(repoRoot, "registry/mmor-or.yaml");
   if (!existsSync(qPath) || !existsSync(rawDir) || !existsSync(regPath) || !summary) return null;
-  const registry = loadRegistry(regPath);
+  // @v2r/core (imported by the bench scorer) loads the native Relate library,
+  // which some build hosts cannot load (older glibc). Then skip this file:
+  // the Benchmark sheet falls back to the summary view.
+  let core: typeof import("@v2r/core");
+  let bench: typeof import("../../../bench/src/index");
+  try {
+    core = await import("@v2r/core");
+    bench = await import("../../../bench/src/index");
+  } catch (e) {
+    console.warn(
+      `[bench] per-question scoring unavailable on this host: ${String(e).split("\n")[0]}`,
+    );
+    return null;
+  }
+  const { loadQuestionsYaml, readCachedRunnerAnswer, scoreAnswer } = bench;
+  const registry = core.loadRegistry(regPath);
   const file = loadQuestionsYaml(qPath);
 
   const questions = file.questions.map((q) => {

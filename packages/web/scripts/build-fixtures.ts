@@ -207,7 +207,7 @@ if (bench && existsSync(manifest038)) {
   const dur = Number(
     (JSON.parse(readFileSync(manifest038, "utf8")) as { duration_ms?: unknown }).duration_ms,
   );
-  const bq = buildBenchQuestions(repoRoot, bench.tables[0], dur);
+  const bq = await buildBenchQuestions(repoRoot, bench.tables[0], dur);
   if (bq) {
     writeFileSync(bqOut, JSON.stringify(bq));
     console.log(

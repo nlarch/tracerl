@@ -82,3 +82,10 @@
 5. **Scale fixture:** `V2R_STRESS=1 npm run build --workspace=@v2r/web` adds `sim-1h` (synthetic, never default, labelled SYNTHETIC) for 1-hour UI work. Headless Chromium: ready in ~2 s (hydrate ~1 s, Q0+Q1+Q3 ~0.6 s).
 6. **MCP:** `npm run mcp:check` now also runs canonical Q0 then Q1 over `read_cypher`; `npm run mcp:prompts -- cartridges/038/scene.rl` runs the 4 prompts of `docs/mcp.md` read-only. Not yet run on a real cartridge (none on the branch, no `relate` CLI in the agent container).
 7. **Vercel:** not deployed yet (no Vercel access from the agent container). Public URL: _pending_ — will be recorded here once deployed and the Playwright suite has passed against it (`E2E_BASE_URL=<url> npm run e2e --workspace=@v2r/web`).
+
+---
+
+## 2026-12-11 — `claude/video2relate-landing-page-66d2d3`: Witness page, bench scorer on Vercel (Nico + Claude)
+1. **Vercel cannot load `@relate/relate` native:** its build image lacks `GLIBC_2.39` (`librelate_ffi.so`). Anything the web build imports from `@v2r/core` (index) loads it. `bench/src/scoring.ts` imports `isKnownEntity` from `@v2r/core`; `@v2r/core/pure` already re-exports `registry.js`, so switching that import to `@v2r/core/pure` would let the web build score per-question answers on Vercel too.
+2. Until then `packages/web/scripts/benchQuestions.ts` skips the per-question file when the import fails (the Benchmark sheet falls back to the summary squares). Production was deployed prebuilt from a Mac (`vercel deploy --prebuilt --prod`), so it does include the per-question grid.
+3. Production now serves the Witness page at `/` (explorer at `/?explorer`), commit on PR nlarch/video2relate#2.
