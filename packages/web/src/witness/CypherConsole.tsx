@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { runCausal } from "../domain/analysis";
 import type { Scenario } from "../domain/oracle";
 import { propagate } from "../domain/propagate";
@@ -7,7 +7,7 @@ import { RelateQueryError } from "../db/engine";
 import type { LoadedCartridge } from "../db/wasmClient";
 import { fmtMs, mmss } from "../lib/time";
 import { CANONICAL, Q2, Q2_LIMIT } from "../queries/cypher";
-import { CONSOLE_ORDER, EXCERPTS, type ConsoleQuery } from "./excerpts";
+import { EXCERPTS, type ConsoleQuery } from "./excerpts";
 import { contaminationRows } from "./model";
 
 export interface Answer {
@@ -98,26 +98,24 @@ export function CypherConsole({
   cartridge,
   scenario,
   query: q,
-  onQuery,
-  runSignal,
+  label,
   onResult,
   cursor,
-  drawn,
+  playT,
   onHoverEntity,
   onSeek,
 }: {
   cartridge: LoadedCartridge;
   scenario: Scenario;
   query: ConsoleQuery;
-  onQuery: (q: ConsoleQuery) => void;
-  /** Bumped by the page to run the current query as if Run was pressed. */
-  runSignal: number;
-  /** Every run reports its rows; `manual` is true for Run and runSignal. */
-  onResult: (a: Answer, manual: boolean) => void;
+  /** Which step this query belongs to, shown above the file name. */
+  label: string;
+  /** Every run reports its rows to the page. */
+  onResult: (a: Answer) => void;
   /** Row the plan is currently showing. */
   cursor: number;
-  /** The plan is drawing this result. */
-  drawn: boolean;
+  /** Playhead time: rows already reached are shaded. */
+  playT: number;
   onHoverEntity?: (id: string | null) => void;
   onSeek?: (t_ms: number, entity: string | null) => void;
 }) {
@@ -127,26 +125,12 @@ export function CypherConsole({
   const report = useRef(onResult);
   report.current = onResult;
 
-  const run = useCallback(
-    (manual: boolean) => {
-      const r = execute(q, cartridge, scenario);
-      setResult(r);
-      setRunId((n) => n + 1);
-      if (!r.error) report.current({ query: q, meta: r.meta, ms: r.ms }, manual);
-    },
-    [q, cartridge, scenario],
-  );
-
   useEffect(() => {
-    run(false);
-  }, [run]);
-
-  const lastSignal = useRef(runSignal);
-  useEffect(() => {
-    if (lastSignal.current === runSignal) return;
-    lastSignal.current = runSignal;
-    run(true);
-  }, [runSignal, run]);
+    const r = execute(q, cartridge, scenario);
+    setResult(r);
+    setRunId((n) => n + 1);
+    if (!r.error) report.current({ query: q, meta: r.meta, ms: r.ms });
+  }, [q, cartridge, scenario]);
 
   const body = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -157,7 +141,6 @@ export function CypherConsole({
   }, [cursor]);
 
   const ex = EXCERPTS[q];
-  const qi = CONSOLE_ORDER.indexOf(q);
 
   return (
     <div
@@ -165,61 +148,19 @@ export function CypherConsole({
       style={{ display: "flex", flexDirection: "column", overflow: "hidden", minWidth: 0 }}
     >
       <div
-        role="tablist"
-        aria-label="Cypher 25 queries"
-        style={{ position: "relative", display: "flex", padding: "0 8px" }}
-      >
-        {CONSOLE_ORDER.map((id) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={q === id}
-            onClick={() => {
-              onQuery(id);
-              setFull(false);
-            }}
-            style={{
-              flex: "1 1 0",
-              minHeight: 46,
-              border: 0,
-              background: "transparent",
-              color: q === id ? "#FFFFFF" : "#E4E4E4",
-              fontSize: 13.5,
-              fontWeight: q === id ? 700 : 400,
-              fontStretch: "85%",
-              padding: "4px",
-            }}
-          >
-            {EXCERPTS[id].tab}
-          </button>
-        ))}
-        <span
-          aria-hidden="true"
-          className="w-slide"
-          style={{
-            position: "absolute",
-            left: 8,
-            bottom: 0,
-            width: "calc((100% - 16px) / 4)",
-            height: 2,
-            background: "var(--w-blue-pale)",
-            transform: `translateX(${qi * 100}%)`,
-          }}
-        />
-      </div>
-      <div
         style={{
-          padding: "12px 16px 4px",
+          padding: "14px 16px 6px",
           display: "flex",
           justifyContent: "space-between",
+          alignItems: "baseline",
           gap: 8,
           fontSize: 12.5,
           color: "#E4E4E4",
-          borderTop: "1px solid #2A2A2A",
         }}
       >
-        <span>{ex.file}</span>
+        <span>
+          <span style={{ color: "#FFFFFF", fontWeight: 600 }}>{label}</span> · {ex.file}
+        </span>
         <button
           type="button"
           onClick={() => setFull((f) => !f)}
@@ -231,6 +172,7 @@ export function CypherConsole({
             padding: 0,
             textDecoration: "underline",
             textUnderlineOffset: 3,
+            whiteSpace: "nowrap",
           }}
         >
           {full ? "Show excerpt" : "Show full file"}
@@ -272,7 +214,7 @@ export function CypherConsole({
                 className="w-rise"
                 style={{
                   padding: "0 16px",
-                  animationDelay: `${i * 0.025}s`,
+                  animationDelay: `${i * 0.05}s`,
                   background: l.note ? "rgb(147 168 255 / 0.10)" : "transparent",
                   boxShadow: `inset 2px 0 0 ${l.note ? "var(--w-blue-pale)" : "transparent"}`,
                 }}
@@ -308,51 +250,26 @@ export function CypherConsole({
       )}
       <div
         style={{
-          padding: "12px 16px",
+          padding: "10px 16px",
           display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
+          alignItems: "baseline",
           justifyContent: "space-between",
           gap: 10,
           borderTop: "1px solid #2A2A2A",
+          fontSize: 12.5,
+          color: "#E4E4E4",
         }}
+        aria-live="polite"
       >
-        <button
-          type="button"
-          onClick={() => run(true)}
-          data-testid="run-query"
-          style={{
-            minHeight: 44,
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-            border: 0,
-            borderRadius: 10,
-            background: "var(--w-blue)",
-            color: "#FFFFFF",
-            fontSize: 14,
-            fontWeight: 600,
-            padding: "0 18px",
-            boxShadow:
-              "inset 0 1px 0 rgb(255 255 255 / 0.18), 0 6px 16px -8px rgb(31 69 224 / 0.8)",
-          }}
+        <span>Run in Relate WASM, in this tab</span>
+        <span
+          key={runId}
+          className="w-rise"
+          style={{ fontSize: 18, fontWeight: 500, color: "#FFFFFF" }}
+          data-testid="query-ms"
         >
-          <svg aria-hidden="true" width="10" height="12" viewBox="0 0 10 12">
-            <path d="M0 0 L10 6 L0 12 Z" fill="#FFFFFF" />
-          </svg>
-          Run, draw on the plan
-        </button>
-        <div style={{ textAlign: "right" }} aria-live="polite">
-          <div
-            key={runId}
-            className="w-rise"
-            style={{ fontSize: 20, fontWeight: 500, color: "#FFFFFF" }}
-            data-testid="query-ms"
-          >
-            {result && !result.error ? fmtMs(result.ms) : "—"}
-          </div>
-          <div style={{ fontSize: 12, color: "#E4E4E4" }}>measured in this tab, run {runId}</div>
-        </div>
+          {result && !result.error ? fmtMs(result.ms) : "—"}
+        </span>
       </div>
       <div style={{ padding: "10px 16px 16px", borderTop: "1px solid #2A2A2A" }}>
         <div
@@ -365,11 +282,7 @@ export function CypherConsole({
             marginBottom: 6,
           }}
         >
-          <span style={{ color: drawn ? "var(--w-blue-pale)" : undefined }}>
-            {drawn && result && result.rows.length > 0
-              ? "Rows pinned on the plan, in time order"
-              : (result?.param ?? result?.how ?? "Result")}
-          </span>
+          <span>{result?.param ?? "Rows light up as the playhead reaches them"}</span>
           <span style={{ whiteSpace: "nowrap" }}>
             {result && !result.error
               ? `${result.rows.length} ${result.rows.length === 1 ? "row" : "rows"}`
@@ -418,12 +331,14 @@ export function CypherConsole({
                     key={i}
                     className="w-rise w-row"
                     data-row={i}
-                    aria-current={drawn && i === cursor ? "true" : undefined}
+                    aria-current={i === cursor ? "true" : undefined}
                     style={{
                       animationDelay: `${Math.min(i, 20) * 0.05}s`,
-                      background: drawn && i <= cursor ? "rgb(147 168 255 / 0.16)" : "transparent",
-                      boxShadow:
-                        drawn && i === cursor ? "inset 3px 0 0 var(--w-blue-pale)" : "none",
+                      background:
+                        (result.meta[i]?.t_ms ?? Infinity) <= playT
+                          ? "rgb(147 168 255 / 0.16)"
+                          : "transparent",
+                      boxShadow: i === cursor ? "inset 3px 0 0 var(--w-blue-pale)" : "none",
                       transition: "background .3s",
                     }}
                     onPointerEnter={() => onHoverEntity?.(result.meta[i]?.entity ?? null)}

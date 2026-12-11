@@ -7,7 +7,7 @@ import { CypherConsole, type Answer } from "./CypherConsole";
 import type { ConsoleQuery } from "./excerpts";
 import { OrPlan, PlanKey, type Mark } from "./OrPlan";
 import { EMPTY, RISK_STEP_MS, defaultWhatIf, hasWhatIf, useRisk, whatIf, whatIfId } from "./story";
-import { activeAt, buildTimeModel, lastAtOrBefore } from "./timeModel";
+import { buildTimeModel, lastAtOrBefore } from "./timeModel";
 import { usePlayhead, type Segment } from "./usePlayhead";
 import { Timeline } from "./Timeline";
 import { deriveIncident, type IncidentView } from "./model";
@@ -128,42 +128,6 @@ function StepGlyph({ i, on, done }: { i: Step; on: boolean; done: boolean }) {
   );
 }
 
-function NextButton({
-  children,
-  onClick,
-  testId,
-}: {
-  children: ReactNode;
-  onClick: () => void;
-  testId: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      data-testid={testId}
-      style={{
-        marginTop: 14,
-        minHeight: 42,
-        border: 0,
-        borderRadius: 10,
-        padding: "0 16px",
-        background: "var(--w-ink)",
-        color: "#FFFFFF",
-        fontSize: 14,
-        fontWeight: 600,
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        boxShadow: "inset 0 1px 0 rgb(255 255 255 / 0.15), 0 8px 18px -10px rgb(17 17 17 / 0.8)",
-      }}
-    >
-      {children}
-      <span aria-hidden="true">→</span>
-    </button>
-  );
-}
-
 const BIG = {
   fontSize: 46,
   lineHeight: 1,
@@ -191,7 +155,6 @@ export function DebuggerSheet({
   const [whatT, setWhatT] = useState<number | null>(null);
   const [moved, setMoved] = useState(false);
   const [query, setQuery] = useState<ConsoleQuery>("q1");
-  const [runSignal, setRunSignal] = useState(0);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
   const [hint, setHint] = useState<string | null>(null);
@@ -225,14 +188,14 @@ export function DebuggerSheet({
     const first = analysis.breaches[0]?.t_ms;
     const last = recorded?.t_ms;
     let segs: Segment[];
-    if (last === undefined) segs = [{ to: dur, ms: 6500 }];
+    if (last === undefined) segs = [{ to: dur, ms: 9000 }];
     else if (first !== undefined && first < last)
       segs = [
-        { to: first, ms: 1300 },
-        { to: first, ms: 600 },
-        { to: last, ms: 3800 },
+        { to: first, ms: 2400 },
+        { to: first, ms: 1400 },
+        { to: last, ms: 6500 },
       ];
-    else segs = [{ to: last, ms: 4200 }];
+    else segs = [{ to: last, ms: 7000 }];
     run(0, segs);
   };
   useEffect(() => {
@@ -264,9 +227,9 @@ export function DebuggerSheet({
     replayed.current = key;
     const times = [...new Set(incident.downstream.map((d) => d.t_ms))].sort((a, b) => a - b);
     run(Math.max(0, whatT - 60_000), [
+      { to: whatT + 1000, ms: 1600 },
       { to: whatT + 1000, ms: 900 },
-      { to: whatT + 1000, ms: 400 },
-      ...times.map((v) => ({ to: v + 1500, ms: 650 })),
+      ...times.map((v) => ({ to: v + 1500, ms: 1500 })),
     ]);
   }, [shifted, incident, whatT, step, run]);
 
@@ -280,13 +243,12 @@ export function DebuggerSheet({
       playRecording.current();
     }
     if (s === 1) replayed.current = "";
-    if (s === 2) setRunSignal((n) => n + 1);
   };
 
   // A Run pins its answers on the plan: one pin per entity, at its first time.
   const marks = useMemo(() => {
     const m = new Map<string, Mark>();
-    if (!answer) return m;
+    if (!answer || step !== 2) return m;
     const order = answer.meta
       .flatMap((x) =>
         x?.entity && Number.isFinite(x.t_ms) ? [x as { entity: string; t_ms: number }] : [],
@@ -294,11 +256,11 @@ export function DebuggerSheet({
       .sort((a, b) => a.t_ms - b.t_ms);
     for (const x of order) if (!m.has(x.entity)) m.set(x.entity, { n: m.size + 1, t_ms: x.t_ms });
     return m;
-  }, [answer]);
+  }, [answer, step]);
   const answerTimes = useMemo(() => [...marks.values()].map((m) => m.t_ms), [marks]);
 
-  const onResult = (a: Answer, manual: boolean): void => {
-    setAnswer(manual ? a : null);
+  const onResult = (a: Answer): void => {
+    setAnswer(a);
   };
   // Replay the pins in time order when a new answer arrives.
   useEffect(() => {
@@ -306,9 +268,9 @@ export function DebuggerSheet({
     if (first === undefined) return;
     const rest = answerTimes.slice(1);
     run(Math.max(0, first - 40_000), [
-      { to: first, ms: 700 },
-      ...rest.map((v) => ({ to: v, ms: Math.max(300, 2400 / answerTimes.length) })),
-      { to: (answerTimes.at(-1) ?? first) + 2000, ms: 500 },
+      { to: first, ms: 1400 },
+      ...rest.map((v) => ({ to: v, ms: 1200 })),
+      { to: (answerTimes.at(-1) ?? first) + 2000, ms: 800 },
     ]);
   }, [answerTimes, run]);
 
@@ -348,7 +310,6 @@ export function DebuggerSheet({
     return () => window.removeEventListener("keydown", onKey);
   }, [sheetActive, playing, play, pause, seek, t, model]);
 
-  const nowActive = activeAt(model, t);
   const reached = incident ? incident.downstream.filter((d) => d.t_ms <= t).length : 0;
   const lastEv = model.events[lastAtOrBefore(model.events, t, (x) => x.t_ms)];
   const phase = model.phases[lastAtOrBefore(model.phases, t, (x) => x.t_ms)];
@@ -392,19 +353,16 @@ export function DebuggerSheet({
       ),
     1: (
       <div data-testid={shifted ? "headline" : undefined}>
-        <p style={{ margin: 0, fontSize: 14 }}>
-          Witness replays the same contact, <b>circulator → mako_robot</b>, at every{" "}
-          {RISK_STEP_MS / 1000} s of the video and measures how far it spreads.
-        </p>
-        <div style={{ marginTop: 8, fontSize: 13, fontWeight: 500 }} aria-live="polite">
+        <p style={{ margin: 0, fontSize: 14 }} aria-live="polite">
+          The same contact, tried at every {RISK_STEP_MS / 1000} s of the video:{" "}
           <span
-            style={{ color: risk.done ? "var(--w-ink)" : "var(--w-blue)" }}
+            style={{ fontWeight: 600, color: risk.done ? "var(--w-ink)" : "var(--w-blue)" }}
             className={risk.done ? undefined : "w-blink"}
           >
-            {risk.points.length}/{risk.total} what-ifs
-          </span>{" "}
-          · {fmtMs(risk.ms)} in Relate WASM{risk.done ? ` · worst: ${riskMax} entities` : ""}
-        </div>
+            {risk.points.length}/{risk.total} what-ifs in {fmtMs(risk.ms)}
+          </span>
+          {risk.done ? `, at worst ${riskMax} entities.` : "."}
+        </p>
         {shifted && incident && whatT !== null ? (
           <>
             <div className="w-lbl" style={{ color: "var(--w-red)", marginTop: 14 }}>
@@ -422,9 +380,8 @@ export function DebuggerSheet({
             <div style={{ display: "flex", gap: 22, marginTop: 12 }} data-testid="live-stats">
               {(
                 [
-                  ["Contaminated now", String(nowActive.size)],
                   ["Reached", `${reached}/${incident.downstream.length}`],
-                  ["Critical", String(incident.criticalTargets.length)],
+                  ["Critical targets", String(incident.criticalTargets.length)],
                 ] as const
               ).map(([k, v]) => (
                 <div key={k}>
@@ -433,7 +390,7 @@ export function DebuggerSheet({
                 </div>
               ))}
             </div>
-            <p style={{ margin: "12px 0 0", fontSize: 14, fontWeight: 600, color: "var(--w-red)" }}>
+            <p style={{ margin: "12px 0 0", fontSize: 13.5 }}>
               Drag the red diamond on the timeline to try another moment.
             </p>
           </>
@@ -443,8 +400,7 @@ export function DebuggerSheet({
     2: (
       <div>
         <p style={{ margin: 0, fontSize: 14 }}>
-          Q3 lists every critical target that a contaminated entity touched afterwards. Each answer
-          is pinned on the plan, in blue, when it happens.
+          Critical targets touched after contamination, pinned on the plan as they happen.
         </p>
         <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 10 }}>
           <span style={{ ...BIG, color: "var(--w-blue)" }} data-testid="answer-count">
@@ -452,7 +408,6 @@ export function DebuggerSheet({
           </span>
           <span style={{ fontSize: 15, fontWeight: 500 }}>
             critical {pinned.length === 1 ? "target" : "targets"} to re-sterilise
-            {answer ? ` · query ${fmtMs(answer.ms)}` : ""}
           </span>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>
@@ -485,24 +440,8 @@ export function DebuggerSheet({
     ),
   };
 
-  const next: Record<Step, ReactNode> = {
-    0: canShift ? (
-      <NextButton onClick={() => goStep(1)} testId="next-step">
-        {recorded ? "Move the contact earlier" : "Test one contact"}
-      </NextButton>
-    ) : null,
-    1:
-      shifted && whatT !== null ? (
-        <NextButton onClick={() => goStep(2)} testId="next-step">
-          Which items must be replaced?
-        </NextButton>
-      ) : null,
-    2: (
-      <NextButton onClick={() => goStep(0)} testId="next-step">
-        Start over
-      </NextButton>
-    ),
-  };
+  const nextStep: Step | null =
+    step === 0 && canShift ? 1 : step === 1 && shifted && whatT !== null ? 2 : null;
 
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 28, minHeight: "100%" }}>
@@ -588,7 +527,7 @@ export function DebuggerSheet({
                   type="button"
                   disabled={locked}
                   aria-current={on ? "step" : undefined}
-                  data-testid={`step-${i + 1}`}
+                  data-testid={nextStep === i ? "next-step" : `step-${i + 1}`}
                   onClick={() => !on && goStep(i)}
                   style={{
                     display: "flex",
@@ -603,11 +542,30 @@ export function DebuggerSheet({
                     transition: "font-size .25s",
                   }}
                 >
-                  <StepGlyph i={i} on={on} done={step > i} />
+                  <span
+                    className={nextStep === i ? "w-pulse" : undefined}
+                    style={{ display: "flex", borderRadius: "50%" }}
+                  >
+                    <StepGlyph i={i} on={on} done={step > i} />
+                  </span>
                   <span style={{ fontStretch: "68%", fontWeight: 500, fontSize: 13 }}>
                     0{i + 1}
                   </span>
-                  {STEPS[i]}
+                  <span
+                    style={{
+                      textDecoration: nextStep === i ? "underline" : "none",
+                      textDecorationColor: "var(--w-red)",
+                      textDecorationThickness: 2,
+                      textUnderlineOffset: 4,
+                    }}
+                  >
+                    {STEPS[i]}
+                  </span>
+                  {nextStep === i && (
+                    <span className="w-lbl" style={{ color: "var(--w-red)" }}>
+                      Next
+                    </span>
+                  )}
                 </button>
                 {on && (
                   <div
@@ -616,7 +574,6 @@ export function DebuggerSheet({
                     style={{ padding: "6px 0 6px 30px" }}
                   >
                     {stepBody[i]}
-                    {next[i]}
                   </div>
                 )}
               </li>
@@ -760,14 +717,10 @@ export function DebuggerSheet({
             cartridge={cartridge}
             scenario={scenario}
             query={query}
-            onQuery={(q) => {
-              setQuery(q);
-              setAnswer(null);
-            }}
-            runSignal={runSignal}
+            label={`Step 0${step + 1}`}
             onResult={onResult}
             cursor={cursor}
-            drawn={answer !== null}
+            playT={t}
             onHoverEntity={setHint}
             onSeek={(v, entity) => {
               seek(v);

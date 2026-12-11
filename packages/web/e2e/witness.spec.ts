@@ -13,13 +13,12 @@ test("Witness page walks the three steps and draws query answers on the plan", a
   await expect(page.getByTestId("headline")).toBeVisible();
   await expect(page.getByTestId("query-ms")).toContainText("ms");
   await expect(page.getByText("Full explorer")).toHaveCount(0);
-  await page.getByTestId("run-query").click();
-  await expect(page.getByText(/measured in this tab, run 2/)).toBeVisible();
-  await expect(page.getByText("Rows pinned on the plan, in time order")).toBeVisible();
+  await expect(page.getByText("Step 01")).toBeVisible();
+  await expect(page.getByTestId("run-query")).toHaveCount(0);
 
   // Step 2: the risk profile runs in the tab, then the simulated contact lands.
   await page.getByTestId("next-step").click();
-  await expect(page.getByTestId("headline")).toContainText("Simulated", { timeout: 15_000 });
+  await expect(page.getByTestId("headline")).toContainText("Simulated", { timeout: 20_000 });
   await expect(page.getByTestId("headline")).toContainText(/entities contaminated over \d+ hops/);
   const handle = page.getByTestId("whatif-handle");
   await expect(handle).toBeVisible();
@@ -29,7 +28,8 @@ test("Witness page walks the three steps and draws query answers on the plan", a
 
   // Step 3: Q3 runs by itself and its answers are pinned one by one.
   await page.getByTestId("next-step").click();
-  await expect(page.getByTestId("answer-count")).not.toHaveText("0", { timeout: 8_000 });
+  await expect(page.getByText("Step 03")).toBeVisible();
+  await expect(page.getByTestId("answer-count")).not.toHaveText("0", { timeout: 10_000 });
 
   // Scrub: clicking the axis moves the playhead.
   const track = page.getByTestId("timeline-track");
