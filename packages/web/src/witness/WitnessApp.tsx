@@ -11,6 +11,7 @@ const SHEETS = [
 ] as const;
 const SECTION = {
   flex: "0 0 33.3333%",
+  minWidth: 0,
   height: "100%",
   overflow: "auto",
   boxSizing: "border-box",
@@ -188,6 +189,7 @@ export function WitnessApp() {
                 scenarioAnalysis={scenarioAnalysis}
                 scenario={scenario}
                 setScenario={setScenario}
+                active={sheet === 0}
               />
             ) : (
               <div
@@ -218,7 +220,7 @@ export function WitnessApp() {
             inert={sheet !== 1}
             style={SECTION}
           >
-            {seen[1] && <BenchSheet bench={benchData} />}
+            {seen[1] && <BenchSheet bench={benchData} active={sheet === 1} />}
           </section>
           <section
             className="w-sheet"

@@ -126,6 +126,38 @@
   animation: w-fade 0.3s forwards;
 }
 
+.w-model {
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+.w-hintdot {
+  position: absolute;
+  top: 9px;
+  right: 14px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--w-red);
+  animation: w-beacon 1.8s ease-out 7s infinite backwards;
+}
+@keyframes w-beacon {
+  0% {
+    box-shadow: 0 0 0 0 rgb(200 30 30 / 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgb(200 30 30 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(200 30 30 / 0);
+  }
+}
+.w-row {
+  cursor: pointer;
+}
+.w-row:hover td {
+  background: rgb(147 168 255 / 0.12);
+}
+
 @keyframes w-draw {
   to {
     stroke-dashoffset: 0;
@@ -188,18 +220,24 @@
   }
 }
 
+/* Reduced motion: keep fades, drawing and user-started playback (the content),
+   calm what moves through space: tilt, slides, scaling, looping pulses. */
 @media (prefers-reduced-motion: reduce) {
-  .w-root *,
-  .w-root *::before,
-  .w-root *::after {
+  .w-root .w-track {
+    transition-duration: 0.01s !important;
+  }
+  .w-root .w-model {
+    transition-duration: 0.45s !important;
+  }
+  .w-root .w-shrink,
+  .w-root .w-sweep,
+  .w-root .w-ring,
+  .w-root .w-scan,
+  .w-root .w-hintdot {
     animation: none !important;
-    transition: none !important;
   }
-  .w-root .w-draw {
-    stroke-dashoffset: 0;
-  }
-  .w-root .w-dotp {
-    display: none;
+  .w-root .w-node {
+    animation-name: w-fade !important;
   }
 }
 @media (max-width: 900px) {

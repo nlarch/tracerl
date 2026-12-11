@@ -5,6 +5,7 @@ import { SeedPayload } from "../src/domain/schema";
 import { CANONICAL } from "../src/queries/cypher";
 import { CONSOLE_ORDER, EXCERPTS, excerptFragments } from "../src/witness/excerpts";
 import { contactPairs, deriveIncident, logPct, parseBench, resetTimes } from "../src/witness/model";
+import { activeAt, between, buildTimeModel, lastAtOrBefore } from "../src/witness/timeModel";
 import { newEngine } from "./wasmNode";
 
 const norm = (s: string): string => s.replace(/\s+/g, " ");
@@ -103,5 +104,56 @@ describe.skipIf(!existsSync(seedPath))("incident view on cartridge 038 (Relate W
   test("plan inputs come from the seed", () => {
     expect(contactPairs(seed.contacts).length).toBeGreaterThan(10);
     expect(resetTimes(seed).length).toBeGreaterThan(0);
+  });
+});
+
+describe.skipIf(!existsSync(seedPath))("time model on cartridge 038", () => {
+  const seed = SeedPayload.parse(JSON.parse(readFileSync(seedPath, "utf8")));
+  const engine = newEngine();
+  engine.hydrate(seed);
+  const empty = { cut: [] as string[], virtual_resets: [] as { entity: string; t_ms: number }[] };
+  const shiftSc = {
+    ...empty,
+    virtual_breaches: [
+      {
+        event_id: "038-whatif-mako-2240",
+        source: "circulator",
+        target: "mako_robot",
+        t_ms: 1_360_000,
+      },
+    ],
+  };
+  const base = buildTimeModel(seed, runCausal(engine, seed, empty), empty);
+  const shift = buildTimeModel(seed, runCausal(engine, seed, shiftSc), shiftSc);
+
+  test("the 02:05 breach is cleared by the robot's next reset", () => {
+    expect(activeAt(base, 124_000).size).toBe(0);
+    const at = activeAt(base, 125_000).get("mako_robot");
+    expect(at?.hop).toBe(0);
+    expect(at?.via).toBe("circulator");
+    expect(at?.until).not.toBeNull();
+    expect(activeAt(base, at!.until!).has("mako_robot")).toBe(false);
+  });
+
+  test("the recorded 34:13 breach holds until the end and reaches nobody", () => {
+    const end = activeAt(base, base.duration);
+    expect([...end.keys()]).toEqual(["mako_robot"]);
+  });
+
+  test("the shifted breach reaches 11 entities in time order, never before 22:40", () => {
+    const end = activeAt(shift, shift.duration);
+    const downstream = [...end.values()].filter(
+      (s) => s.breach === "038-whatif-mako-2240" && s.hop > 0,
+    );
+    expect(downstream.length).toBe(11);
+    for (const s of downstream) expect(s.from).toBeGreaterThanOrEqual(1_360_000);
+    expect(activeAt(shift, 1_365_000).get("surgeon_main")).toBeUndefined();
+    expect(activeAt(shift, 1_366_000).get("surgeon_main")?.via).toBe("mako_robot");
+  });
+
+  test("lookups are ordered and bounded", () => {
+    expect(lastAtOrBefore(base.events, -1, (e) => e.t_ms)).toBe(-1);
+    const w = between(base.contacts, 0, base.duration);
+    expect(w.length).toBe(base.contacts.length);
   });
 });

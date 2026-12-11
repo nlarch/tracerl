@@ -22,8 +22,17 @@ test("Witness page boots, re-runs a query and plays the what-if", async ({ page 
     await expect(page.getByTestId("headline")).toContainText(/entities contaminated over \d+ hops/);
   }
 
+  // Scrub: clicking the axis moves the playhead; the 3D view toggles.
+  const track = page.getByTestId("timeline-track");
+  const box = await track.boundingBox();
+  if (box) await page.mouse.click(box.x + box.width * 0.1, box.y + box.height / 2);
+  await expect(track).toHaveAttribute("aria-valuetext", /^0[3-6]:/);
+  await page.getByTestId("view-model").click();
+  await expect(page.getByTestId("view-model")).toHaveAttribute("aria-pressed", "true");
+
   await page.getByTestId("sheet-benchmark").click();
   await expect(page.getByRole("region", { name: "Benchmark" })).toContainText("questions");
+  await expect(page.getByTestId("question-grid")).toContainText("Question");
   await page.getByTestId("sheet-pipeline").click();
   await expect(page.getByRole("region", { name: "Pipeline" })).toContainText("scene.rl");
   expect(errors, errors.join("\n")).toEqual([]);

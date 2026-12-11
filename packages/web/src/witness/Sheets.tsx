@@ -2,6 +2,7 @@ import type { BenchFile } from "../domain/schema";
 import type { LoadedCartridge } from "../db/wasmClient";
 import { fmtMs } from "../lib/time";
 import { logPct, parseBench, type BenchRow } from "./model";
+import { QuestionGrid, useBenchQuestions } from "./QuestionGrid";
 
 const H2 = {
   margin: "12px 0 0",
@@ -73,7 +74,8 @@ function Squares({
   );
 }
 
-export function BenchSheet({ bench }: { bench: BenchFile | null }) {
+export function BenchSheet({ bench, active }: { bench: BenchFile | null; active: boolean }) {
+  const perQuestion = useBenchQuestions();
   const table = bench?.tables[0];
   const rows = table ? parseBench(table) : [];
   const q = rows[0]?.questions;
@@ -88,8 +90,8 @@ export function BenchSheet({ bench }: { bench: BenchFile | null }) {
           Cypher 25 query on the compiled graph.
         </p>
         <p style={{ margin: "14px 0 0", fontSize: 13, color: "var(--w-4)" }}>
-          Source: {table?.source ?? "bench/results"}. Squares are the reported rates times the
-          number of questions.
+          Source: {table?.source ?? "bench/results"}. Each answer is scored by the harness in
+          bench/src/scoring.ts.
         </p>
       </div>
       {rows.length === 0 ? (
@@ -105,31 +107,37 @@ export function BenchSheet({ bench }: { bench: BenchFile | null }) {
           }}
         >
           <div style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
-            <div
-              className="w-plate"
-              style={{
-                flex: "1 1 380px",
-                padding: "22px 24px",
-                display: "flex",
-                flexDirection: "column",
-                gap: 12,
-              }}
-            >
-              <Squares
-                rows={rows}
-                pick={(r) => r.accuracy}
-                color={(r) => (isOurs(r) ? "var(--w-blue)" : "var(--w-ink)")}
-                label="Correct answers, one square per question"
-                row0={0}
-              />
-              <Squares
-                rows={rows}
-                pick={(r) => r.hallucination}
-                color={() => "var(--w-red)"}
-                label="Answers naming an entity absent from the video"
-                row0={rows.length}
-              />
-            </div>
+            {perQuestion ? (
+              <div style={{ flex: "2 1 520px", minWidth: 0 }}>
+                <QuestionGrid data={perQuestion} active={active} />
+              </div>
+            ) : (
+              <div
+                className="w-plate"
+                style={{
+                  flex: "1 1 380px",
+                  padding: "22px 24px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 12,
+                }}
+              >
+                <Squares
+                  rows={rows}
+                  pick={(r) => r.accuracy}
+                  color={(r) => (isOurs(r) ? "var(--w-blue)" : "var(--w-ink)")}
+                  label="Correct answers, one square per question"
+                  row0={0}
+                />
+                <Squares
+                  rows={rows}
+                  pick={(r) => r.hallucination}
+                  color={() => "var(--w-red)"}
+                  label="Answers naming an entity absent from the video"
+                  row0={rows.length}
+                />
+              </div>
+            )}
             <div
               className="w-plate"
               style={{

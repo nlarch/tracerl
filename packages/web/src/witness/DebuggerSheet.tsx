@@ -1,10 +1,13 @@
+import { useEffect, useMemo, useRef, useState } from "react";
 import { STRESS_038_VIRTUAL_BREACH } from "../components/Headline";
 import type { Analysis } from "../domain/analysis";
 import type { Scenario } from "../domain/oracle";
 import type { LoadedCartridge } from "../db/wasmClient";
 import { fmtBytes, mmss } from "../lib/time";
 import { CypherConsole } from "./CypherConsole";
-import { OrPlan, PlanKey } from "./OrPlan";
+import { OrPlan, PlanKey, type PlanView } from "./OrPlan";
+import { activeAt, buildTimeModel, lastAtOrBefore } from "./timeModel";
+import { usePlayhead, type Segment } from "./usePlayhead";
 import { Timeline } from "./Timeline";
 import { deriveIncident, type IncidentView } from "./model";
 
@@ -14,6 +17,8 @@ interface Props {
   scenarioAnalysis: Analysis | null;
   scenario: Scenario;
   setScenario: (sc: Scenario) => void;
+  /** Sheet is on screen (keyboard shortcuts only then). */
+  active: boolean;
 }
 
 const EMPTY: Scenario = { cut: [], virtual_resets: [] };
@@ -89,6 +94,7 @@ export function DebuggerSheet({
   scenarioAnalysis,
   scenario,
   setScenario,
+  active: sheetActive,
 }: Props) {
   const { seed } = cartridge;
   const canShift = cartridge.id === "038";
@@ -103,17 +109,101 @@ export function DebuggerSheet({
   const dur = seed.cartridge.duration_ms;
   const minutes = Math.round(dur / 60_000);
   const recordedT = analysis.breaches.at(-1)?.t_ms;
+  const model = useMemo(() => buildTimeModel(seed, view, scenario), [seed, view, scenario]);
+  const ph = usePlayhead(dur, 0);
+  const [planView, setPlanView] = useState<PlanView>("plan");
+  const [focus, setFocus] = useState<string | null>(null);
+  const [hint, setHint] = useState<string | null>(null);
+
+  // Flash window follows the playhead's speed so a contact stays visible ~0.6 s.
+  const vel = useRef({ t: 0, at: 0, v: 0 });
+  const now = performance.now();
+  const dt = now - vel.current.at;
+  if (dt > 0 && dt < 200) {
+    const inst = Math.abs(ph.t - vel.current.t) / dt;
+    vel.current.v = vel.current.v * 0.8 + inst * 0.2;
+  } else if (!ph.playing) vel.current.v = 0;
+  vel.current.t = ph.t;
+  vel.current.at = now;
+  const flashWindow = Math.min(150_000, Math.max(25_000, vel.current.v * 600));
+
+  // Story on first load: play from the start to the incident, through the 02:05 breach.
+  const intro = useRef(false);
+  const { run } = ph;
+  useEffect(() => {
+    if (intro.current || !recordedT) return;
+    intro.current = true;
+    const first = analysis.breaches[0]?.t_ms;
+    const segs: Segment[] =
+      first !== undefined && first < recordedT
+        ? [
+            { to: first, ms: 1300 },
+            { to: first, ms: 600 },
+            { to: recordedT, ms: 3800 },
+          ]
+        : [{ to: recordedT, ms: 4200 }];
+    run(0, segs);
+  }, [analysis, recordedT, run]);
+
+  // Scenario switch: replay the spread one contamination at a time.
+  const lastShift = useRef(shifted);
+  useEffect(() => {
+    if (lastShift.current === shifted || !incident) return;
+    lastShift.current = shifted;
+    if (shifted) {
+      const times = [...new Set(incident.downstream.map((d) => d.t_ms))].sort((a, b) => a - b);
+      run(Math.max(0, incident.t_ms - 60_000), [
+        { to: incident.t_ms + 1000, ms: 900 },
+        { to: incident.t_ms + 1000, ms: 500 },
+        ...times.map((v) => ({ to: v + 1500, ms: 700 })),
+      ]);
+    } else if (recordedT !== undefined) {
+      run(ph.t, [{ to: recordedT, ms: 1100 }]);
+    }
+  }, [shifted, incident, recordedT, run, ph.t]);
+
+  // Keyboard: space plays, arrows step through events, Esc releases focus.
+  const { t, playing, play, pause, seek } = ph;
+  useEffect(() => {
+    if (!sheetActive) return;
+    const onKey = (e: KeyboardEvent): void => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === " " && tag !== "BUTTON") {
+        e.preventDefault();
+        if (playing) pause();
+        else play();
+      } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const evs = model.events;
+        const i = lastAtOrBefore(evs, t, (x) => x.t_ms);
+        const next =
+          e.key === "ArrowRight"
+            ? evs.find((x) => x.t_ms > t)
+            : evs[t === evs[i]?.t_ms ? i - 1 : i];
+        if (next) seek(next.t_ms);
+      } else if (e.key === "Escape") setFocus(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sheetActive, playing, play, pause, seek, t, model]);
+
   const toggle = (on: boolean): void =>
     setScenario(on ? { ...EMPTY, virtual_breaches: [STRESS_038_VIRTUAL_BREACH] } : EMPTY);
 
+  const nowActive = activeAt(model, t);
+  const reached = incident ? incident.downstream.filter((d) => d.t_ms <= t).length : 0;
+  const lastEv = model.events[lastAtOrBefore(model.events, t, (x) => x.t_ms)];
+  const phase = model.phases[lastAtOrBefore(model.phases, t, (x) => x.t_ms)];
+
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 28, minHeight: "100%" }}>
-      <div style={{ flex: "1 1 340px", maxWidth: 370, display: "flex", flexDirection: "column" }}>
+      <div style={{ flex: "1 1 320px", maxWidth: 350, display: "flex", flexDirection: "column" }}>
         <div className="w-lbl">Case {cartridge.id} · MM-OR · robotic knee surgery</div>
         <h1
           style={{
             margin: "12px 0 0",
-            fontSize: 31,
+            fontSize: 30,
             lineHeight: 1.12,
             fontWeight: 500,
             letterSpacing: "-0.02em",
@@ -131,20 +221,26 @@ export function DebuggerSheet({
 
         {incident ? (
           <div
-            style={{ marginTop: 22, paddingTop: 16, borderTop: "1px solid var(--w-line)" }}
+            style={{ marginTop: 20, paddingTop: 16, borderTop: "1px solid var(--w-line)" }}
             data-testid="headline"
           >
-            <div className="w-lbl" style={{ color: "var(--w-red)" }}>
+            <button
+              type="button"
+              onClick={() => seek(incident.t_ms)}
+              className="w-lbl"
+              style={{ border: 0, padding: 0, background: "transparent", color: "var(--w-red)" }}
+            >
               {shifted
                 ? `Simulated · ${incident.event_id}`
-                : `Breach ${analysis.breaches.length} of ${analysis.breaches.length} · ${incident.event_id}`}
-            </div>
+                : `Breach ${analysis.breaches.length} of ${analysis.breaches.length} · ${incident.event_id}`}{" "}
+              ↦
+            </button>
             <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginTop: 4 }}>
               <span
                 key={incident.event_id}
                 className="w-rise"
                 style={{
-                  fontSize: 52,
+                  fontSize: 50,
                   lineHeight: 1,
                   fontWeight: 300,
                   fontStretch: "85%",
@@ -189,6 +285,7 @@ export function DebuggerSheet({
                 padding: 3,
                 borderRadius: 12,
                 background: "#F2F2F2",
+                boxShadow: "inset 0 1px 2px rgb(17 17 17 / 0.08)",
               }}
             >
               <span
@@ -227,6 +324,7 @@ export function DebuggerSheet({
                   {on
                     ? `At ${mmss(STRESS_038_VIRTUAL_BREACH.t_ms)}`
                     : `As recorded, ${mmss(recordedT)}`}
+                  {on && !shifted && <span className="w-hintdot" aria-hidden="true" />}
                 </button>
               ))}
             </div>
@@ -234,12 +332,14 @@ export function DebuggerSheet({
         )}
 
         {incident && (
-          <div style={{ display: "flex", gap: 28, marginTop: 18 }}>
-            {[
-              ["Reached", incident.downstream.length],
-              ["Hops", incident.hops],
-              ["Critical targets", incident.criticalTargets.length],
-            ].map(([k, v]) => (
+          <div style={{ display: "flex", gap: 24, marginTop: 18 }} data-testid="live-stats">
+            {(
+              [
+                ["Contaminated now", String(nowActive.size)],
+                ["Reached", `${reached}/${incident.downstream.length}`],
+                ["Critical targets", String(incident.criticalTargets.length)],
+              ] as const
+            ).map(([k, v]) => (
               <div key={k}>
                 <div className="w-lbl">{k}</div>
                 <div style={{ fontSize: 28, fontWeight: 400, fontStretch: "85%" }}>{v}</div>
@@ -263,40 +363,142 @@ export function DebuggerSheet({
           style={{
             display: "flex",
             flexWrap: "wrap",
+            alignItems: "center",
             justifyContent: "space-between",
             gap: "4px 16px",
-            padding: "14px 18px 0",
+            padding: "12px 16px 0 18px",
           }}
         >
           <span style={{ fontSize: 14, fontWeight: 600 }}>
             Operating room{" "}
             <span style={{ fontWeight: 400, color: "var(--w-3)" }}>
-              · {seed.entities.length} entities · {seed.contacts.length} contacts
+              · {seed.entities.length} entities · {seed.contacts.length} contacts · hover or click a
+              node
             </span>
           </span>
-          <span style={{ fontSize: 13, color: "var(--w-3)" }}>
-            t = {incident ? mmss(incident.t_ms) : "—"}
-          </span>
+          <div
+            role="group"
+            aria-label="View"
+            style={{ display: "flex", padding: 2, borderRadius: 9, background: "#F2F2F2" }}
+          >
+            {(["plan", "model"] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={planView === v}
+                data-testid={`view-${v}`}
+                onClick={() => setPlanView(v)}
+                style={{
+                  border: 0,
+                  borderRadius: 7,
+                  padding: "5px 12px",
+                  fontSize: 13,
+                  fontWeight: 500,
+                  background: planView === v ? "#FFFFFF" : "transparent",
+                  color: planView === v ? "var(--w-ink)" : "var(--w-3)",
+                  boxShadow:
+                    planView === v
+                      ? "0 1px 2px rgb(17 17 17 / 0.1), 0 3px 8px -4px rgb(17 17 17 / 0.3)"
+                      : "none",
+                  transition: "background .2s, box-shadow .2s",
+                }}
+              >
+                {v === "plan" ? "Plan" : "3D model"}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div
+          style={{ padding: "8px 18px 0", minHeight: 40 }}
+          aria-live="off"
+          data-testid="event-caption"
+        >
+          {lastEv ? (
+            <div style={{ display: "flex", gap: 10, fontSize: 13.5, alignItems: "baseline" }}>
+              <span
+                style={{
+                  fontWeight: 600,
+                  color: lastEv.id === breachId ? "var(--w-red)" : "var(--w-ink)",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {mmss(lastEv.t_ms)} · cam {lastEv.camera} ·{" "}
+                {lastEv.type.toLowerCase().replace("_", " ")}
+              </span>
+              <span
+                style={{
+                  color: "var(--w-2)",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                }}
+                title={lastEv.description}
+              >
+                {lastEv.description}
+              </span>
+            </div>
+          ) : (
+            <span style={{ fontSize: 13.5, color: "var(--w-3)" }}>Start of recording</span>
+          )}
+          {phase && (
+            <div
+              style={{
+                fontSize: 12,
+                color: "var(--w-4)",
+                marginTop: 2,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Phase caption from the video model: “{phase.description}”
+            </div>
+          )}
         </div>
         <div
           className="w-dots"
           style={{ flex: "1 1 auto", minHeight: 300, margin: "6px 14px 0", position: "relative" }}
         >
-          {incident && (
-            <OrPlan seed={seed} incident={incident} playKey={shifted ? "shift" : "base"} />
-          )}
+          <OrPlan
+            seed={seed}
+            model={model}
+            t={t}
+            window={flashWindow}
+            view={planView}
+            focus={focus}
+            onFocus={setFocus}
+            hint={hint}
+          />
         </div>
-        <div style={{ padding: "10px 18px 0" }}>
+        <div style={{ padding: "8px 18px 0" }}>
           <PlanKey />
         </div>
-        <div style={{ padding: "12px 18px 16px" }}>
-          <Timeline seed={seed} cursorMs={incident?.t_ms ?? 0} />
+        <div style={{ padding: "12px 18px 14px" }}>
+          <Timeline
+            model={model}
+            t={t}
+            focus={focus}
+            playing={playing}
+            speed={ph.speed}
+            onSeek={seek}
+            onPlay={play}
+            onPause={pause}
+            onSpeed={ph.setSpeed}
+          />
         </div>
       </div>
 
       <div style={{ flex: "1 1 380px", maxWidth: 430, minWidth: 0, display: "flex" }}>
         <div style={{ flex: "1 1 auto", display: "flex", flexDirection: "column", minWidth: 0 }}>
-          <CypherConsole cartridge={cartridge} scenario={scenario} />
+          <CypherConsole
+            cartridge={cartridge}
+            scenario={scenario}
+            onHoverEntity={setHint}
+            onSeek={(v, entity) => {
+              seek(v);
+              if (entity) setFocus(entity);
+            }}
+          />
         </div>
       </div>
     </div>

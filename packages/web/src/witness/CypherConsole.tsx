@@ -13,6 +13,8 @@ import { contaminationRows } from "./model";
 interface Result {
   columns: string[];
   rows: string[][];
+  /** Entity and time behind each row, to link the row to the plan. */
+  meta: ({ entity: string | null; t_ms: number } | null)[];
   ms: number;
   how: string;
   param?: string;
@@ -33,25 +35,24 @@ function execute(id: ConsoleQuery, c: LoadedCartridge, sc: Scenario): Result {
     if (id === "q4" || id === "q1") {
       const a = id === "q4" ? runCausal(engine, seed, sc) : propagate(engine, seed, sc);
       const ms = performance.now() - t0;
-      const rows = contaminationRows(seed, a).map((r) => [
-        r.entity,
-        mmss(r.t_ms),
-        String(r.hop),
-        r.via,
-      ]);
-      return { columns: ["entity", "t", "hop", "via"], rows, ms, how: HOW[id] };
+      const list = contaminationRows(seed, a);
+      const rows = list.map((r) => [r.entity, mmss(r.t_ms), String(r.hop), r.via]);
+      const meta = list.map((r) => ({ entity: r.entity, t_ms: r.t_ms }));
+      return { columns: ["entity", "t", "hop", "via"], rows, meta, ms, how: HOW[id] };
     }
     if (id === "q3") {
       const a = runCausal(engine, seed, sc);
       const ms = performance.now() - t0;
       const rows = a.protocol.map((p) => [p.contaminated, p.critical_target, mmss(p.t_ms)]);
-      return { columns: ["entity", "critical target", "t"], rows, ms, how: HOW[id] };
+      const meta = a.protocol.map((p) => ({ entity: p.contaminated, t_ms: p.t_ms }));
+      return { columns: ["entity", "critical target", "t"], rows, meta, ms, how: HOW[id] };
     }
     const preset = seed.preset_embeddings[0];
     if (!preset)
       return {
         columns: [],
         rows: [],
+        meta: [],
         ms: 0,
         how: HOW[id],
         error: "This cartridge ships no preset embedding.",
@@ -63,9 +64,15 @@ function execute(id: ConsoleQuery, c: LoadedCartridge, sc: Scenario): Result {
     };
     const r = engine.run(Q2, params);
     const rows = r.rows.map((x) => [mmss(Number(x.t_ms)), String(x.type), String(x.description)]);
+    const actorOf = new Map(seed.events.map((e) => [e.id, e.actor]));
+    const meta = r.rows.map((x) => ({
+      entity: actorOf.get(String(x.event_id)) ?? null,
+      t_ms: Number(x.t_ms),
+    }));
     return {
       columns: ["t", "type", "event"],
       rows,
+      meta,
       ms: r.wallMs,
       how: HOW[id],
       param: `$qtext = “${preset.text}”`,
@@ -77,16 +84,20 @@ function execute(id: ConsoleQuery, c: LoadedCartridge, sc: Scenario): Result {
         : e instanceof Error
           ? e.message
           : String(e);
-    return { columns: [], rows: [], ms: 0, how: HOW[id], error: msg };
+    return { columns: [], rows: [], meta: [], ms: 0, how: HOW[id], error: msg };
   }
 }
 
 export function CypherConsole({
   cartridge,
   scenario,
+  onHoverEntity,
+  onSeek,
 }: {
   cartridge: LoadedCartridge;
   scenario: Scenario;
+  onHoverEntity?: (id: string | null) => void;
+  onSeek?: (t_ms: number, entity: string | null) => void;
 }) {
   const [q, setQ] = useState<ConsoleQuery>("q4");
   const [full, setFull] = useState(false);
@@ -358,8 +369,15 @@ export function CypherConsole({
                 {result.rows.map((r, i) => (
                   <tr
                     key={i}
-                    className="w-rise"
+                    className="w-rise w-row"
                     style={{ animationDelay: `${Math.min(i, 20) * 0.05}s` }}
+                    onPointerEnter={() => onHoverEntity?.(result.meta[i]?.entity ?? null)}
+                    onPointerLeave={() => onHoverEntity?.(null)}
+                    onClick={() => {
+                      const m = result.meta[i];
+                      if (m && Number.isFinite(m.t_ms)) onSeek?.(m.t_ms, m.entity);
+                    }}
+                    title="Show this moment on the plan"
                   >
                     {r.map((cell, j) => (
                       <td
