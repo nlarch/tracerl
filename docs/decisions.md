@@ -15,3 +15,10 @@
 - **Date:** 2026-12-07
 - **Context:** Inspected `@relate/relate-wasm@1.5.0` (`relate.js`): zero references to `SharedArrayBuffer` or `Atomics`.
 - **Decision:** Deploy the static Vite + React app hydrating `new RelateDb()` (`:memory:`) from `scene.seed.json` without mandatory COOP/COEP headers (keeping local `.mp4` drag-and-drop and static asset loading friction-free).
+
+## ADR-004: "Witness" landing page at `/`, full explorer behind `?explorer`
+- **Date:** 2026-12-11
+- **Context:** The jury lands on one page and has a few minutes. The previous root page stacked hero, method and a five-tab viewer; the use case and the Cypher 25 proof were below the fold.
+- **Decision:** `/` renders `packages/web/src/witness/` — three sideways sheets (Debugger, Benchmark, Pipeline) under the public name **Witness** (the repo, package and CLI keep `video2relate`). The debugger opens on cartridge 038 with the plan, the timeline and a Cypher console re-running Q4/Q1/Q3/Q2 in Relate WASM. The previous multi-tab explorer is unchanged and reachable at `/?explorer`; its e2e suite now targets that URL.
+- **Data rules:** every figure on the page comes from the live `Analysis`, `performance.now()` around the WASM calls, `manifest.json` or `bench.json`. The "At 22:40" scenario is the existing `STRESS_038_VIRTUAL_BREACH` (a simulated timing shift, labelled as such). Console excerpts are checked verbatim against `queries/*.cypher` by `test/witness.test.ts`.
+- **Finding worth knowing:** on 038 as recorded, the 34:13 breach (`038-ev-0376`) reaches no other sterile entity — nobody touches `mako_robot` afterwards. The spread (11 entities, 4 hops) only appears in the shifted scenario. The page says so rather than implying otherwise. Hops are counted as `witness_chain.length − 1` (4), not `analysis.hops` (5, which counts driver iterations).

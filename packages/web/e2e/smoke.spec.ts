@@ -9,7 +9,9 @@ import { join, resolve } from "node:path";
 import { expect, test, type ConsoleMessage, type Page } from "@playwright/test";
 
 const repoRoot = resolve(import.meta.dirname, "../../..");
-const expected = JSON.parse(readFileSync(join(repoRoot, "fixtures/toy-or/expected.json"), "utf8")) as {
+const expected = JSON.parse(
+  readFileSync(join(repoRoot, "fixtures/toy-or/expected.json"), "utf8"),
+) as {
   q1_all_contaminated: { entity: string; witness_chain: string[] }[];
   q4_whatif_cut_ev06: { entities_saved: string[]; protocol_breaches_prevented: number };
 };
@@ -25,8 +27,11 @@ function watchConsole(page: Page): void {
 async function boot(page: Page, query = ""): Promise<number> {
   watchConsole(page);
   const t0 = Date.now();
-  await page.goto(`/${query}`);
-  await expect(page.getByTestId("app-main")).toHaveAttribute("data-status", "ready", { timeout: 10_000 });
+  // The full explorer lives behind ?explorer since the Witness page took over `/`.
+  await page.goto(`/?explorer${query.replace(/^\?/, "&")}`);
+  await expect(page.getByTestId("app-main")).toHaveAttribute("data-status", "ready", {
+    timeout: 10_000,
+  });
   return Date.now() - t0;
 }
 
@@ -66,12 +71,18 @@ test("boots in < 10 s with live metrics and the breach chain drawn", async ({ pa
   // On 038 baseline the 34:13 breach is contained (0 downstream hops); activate the 22:40 stress-test to verify multi-hop rendering
   if (await page.getByTestId("stress-038-btn").count()) {
     await page.getByTestId("stress-038-btn").click();
-    await expect(page.locator('[data-testid="contact-edge"][data-state="propagation"]').first()).toBeVisible();
+    await expect(
+      page.locator('[data-testid="contact-edge"][data-state="propagation"]').first(),
+    ).toBeVisible();
   } else {
-    if ((await page.locator('[data-testid="contact-edge"][data-state="propagation"]').count()) === 0) {
+    if (
+      (await page.locator('[data-testid="contact-edge"][data-state="propagation"]').count()) === 0
+    ) {
       await page.getByTestId("zoom-all").click();
     }
-    const hops = await page.locator('[data-testid="contact-edge"][data-state="propagation"]').count();
+    const hops = await page
+      .locator('[data-testid="contact-edge"][data-state="propagation"]')
+      .count();
     expect(hops).toBeGreaterThan(0);
   }
 });
@@ -84,27 +95,42 @@ test("Chain Replay steps through the chain and drives the swimlane", async ({ pa
   await page.getByTestId("replay-card").nth(1).click(); // clicking a card also stops autoplay
   await expect(page.getByTestId("replay-progress")).toHaveText(`2/${longest}`);
   await expect(page.getByTestId("replay-card").nth(1)).toHaveAttribute("data-state", "current");
-  const cardTime = (await page.getByTestId("replay-card").nth(1).locator("span.font-mono").first().textContent()) ?? "";
+  const cardTime =
+    (await page
+      .getByTestId("replay-card")
+      .nth(1)
+      .locator("span.font-mono")
+      .first()
+      .textContent()) ?? "";
   await expect(page.getByTestId("provenance-panel")).toContainText(cardTime.trim());
   await page.getByTestId("replay-next").click();
   await expect(page.getByTestId("replay-progress")).toHaveText(`3/${longest}`);
 });
 
-test("What-If: cutting the breach saves the expected entities without mutating the graph", async ({ page }) => {
+test("What-If: cutting the breach saves the expected entities without mutating the graph", async ({
+  page,
+}) => {
   await boot(page, "?cartridge=toy-or");
   await page.getByTestId("tab-whatif").click();
   const breachLink = page.locator('[data-testid="whatif-link"][data-event="ev06"]');
   await breachLink.getByTestId("whatif-cut").click();
-  await expect(page.getByTestId("whatif-saved")).toHaveAttribute("data-value", String(expected.q4_whatif_cut_ev06.entities_saved.length));
+  await expect(page.getByTestId("whatif-saved")).toHaveAttribute(
+    "data-value",
+    String(expected.q4_whatif_cut_ev06.entities_saved.length),
+  );
   await expect(page.getByTestId("whatif-prevented")).toHaveAttribute(
     "data-value",
     String(expected.q4_whatif_cut_ev06.protocol_breaches_prevented),
   );
-  await expect(page.locator('[data-testid="contact-edge"][data-event="ev06"]').first()).toHaveAttribute("data-state", "cut");
+  await expect(
+    page.locator('[data-testid="contact-edge"][data-event="ev06"]').first(),
+  ).toHaveAttribute("data-state", "cut");
   await expect(page.getByTestId("scenario-banner")).toBeVisible();
   await page.getByTestId("whatif-clear").click();
   await expect(page.getByTestId("whatif-saved")).toHaveAttribute("data-value", "0");
-  await expect(page.locator('[data-testid="contact-edge"][data-event="ev06"]').first()).toHaveAttribute("data-state", "breach");
+  await expect(
+    page.locator('[data-testid="contact-edge"][data-event="ev06"]').first(),
+  ).toHaveAttribute("data-state", "breach");
 });
 
 test("Query Lab runs Q0–Q3 + hybrid presets in WASM with a latency badge", async ({ page }) => {
@@ -142,8 +168,9 @@ test("Diff tab compares cartridges and the selector switches cartridge", async (
   await expect(page.getByTestId("diff-table")).toContainText("Video → .rl compression");
   const idx = await indexOf(page);
   const nextId =
-    idx.cartridges.find((c) => !c.synthetic && c.id !== "038-4min" && c.path && c.id !== idx.default)?.id ??
-    "toy-chain";
+    idx.cartridges.find(
+      (c) => !c.synthetic && c.id !== "038-4min" && c.path && c.id !== idx.default,
+    )?.id ?? "toy-chain";
   await page.getByTestId("cartridge-select").selectOption(nextId);
   await expect(page.getByTestId("cartridge-badge")).toContainText(nextId);
   await expect(page.getByTestId("app-main")).toHaveAttribute("data-status", "ready");
@@ -164,23 +191,34 @@ test("swimlane: overview, zoom, chain filter", async ({ page }) => {
   await page.getByTestId("zoom-all").click();
   await expect(page.getByTestId("swimlane")).toHaveAttribute("data-zoomed", "false");
   await page.getByTestId("zoom-focus").click();
-  await expect(page.locator('[data-testid="contact-edge"][data-state="breach"]').first()).toBeVisible();
+  await expect(
+    page.locator('[data-testid="contact-edge"][data-state="breach"]').first(),
+  ).toBeVisible();
 });
 
 test("1-hour cartridge: boots fast, focuses the chain, shows Self-Healing", async ({ page }) => {
   watchConsole(page);
   await page.goto("/");
   const idx = await indexOf(page);
-  const big = [...REAL_ORDER.filter((id) => id !== "038-4min"), "sim-1h"].find((id) => idx.cartridges.find((c) => c.id === id)?.path);
-  test.skip(!big, "no 1-hour cartridge in this build (real 038/007/008 not merged; build with V2R_STRESS=1 for sim-1h)");
+  const big = [...REAL_ORDER.filter((id) => id !== "038-4min"), "sim-1h"].find(
+    (id) => idx.cartridges.find((c) => c.id === id)?.path,
+  );
+  test.skip(
+    !big,
+    "no 1-hour cartridge in this build (real 038/007/008 not merged; build with V2R_STRESS=1 for sim-1h)",
+  );
   const t0 = Date.now();
-  await page.goto(`/?cartridge=${big}`);
-  await expect(page.getByTestId("app-main")).toHaveAttribute("data-status", "ready", { timeout: 10_000 });
+  await page.goto(`/?explorer&cartridge=${big}`);
+  await expect(page.getByTestId("app-main")).toHaveAttribute("data-status", "ready", {
+    timeout: 10_000,
+  });
   expect(Date.now() - t0).toBeLessThan(10_000);
   await expect(page.getByTestId("headline")).toContainText(/touched the sterile/);
   await expect(page.getByTestId("swimlane")).toHaveAttribute("data-zoomed", "true");
   await expect(page.getByTestId("lane-filter-chain")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator('[data-testid="contact-edge"][data-state="breach"]').first()).toBeVisible();
+  await expect(
+    page.locator('[data-testid="contact-edge"][data-state="breach"]').first(),
+  ).toBeVisible();
   expect(await page.getByTestId("contact-edge").count()).toBeLessThan(400);
   if (await page.getByTestId("legend-healed").count()) {
     await page.getByTestId("zoom-all").click();
@@ -191,7 +229,10 @@ test("1-hour cartridge: boots fast, focuses the chain, shows Self-Healing", asyn
   // Replay step outside the window pans the swimlane to it.
   await page.getByTestId("tab-replay").click();
   await page.getByTestId("replay-card").last().click();
-  const t = (await page.getByTestId("replay-card").last().locator("span.font-mono").first().textContent())?.trim() ?? "";
+  const t =
+    (
+      await page.getByTestId("replay-card").last().locator("span.font-mono").first().textContent()
+    )?.trim() ?? "";
   await expect(page.getByTestId("provenance-panel")).toContainText(t);
   await page.getByTestId("tab-lab").click();
   await page.locator('[data-testid^="run-q2-"]').first().click();
@@ -211,14 +252,29 @@ test("Benchmark tab only exists with measured results", async ({ page }) => {
 });
 
 const hasFfmpeg = spawnSync("ffmpeg", ["-version"]).status === 0;
-test("local .mp4 drop auto-seeks to t − 2 s (generated test clip, never committed)", async ({ page }) => {
+test("local .mp4 drop auto-seeks to t − 2 s (generated test clip, never committed)", async ({
+  page,
+}) => {
   test.skip(!hasFfmpeg, "ffmpeg not installed");
   const dir = mkdtempSync(join(tmpdir(), "v2r-e2e-"));
   const mp4 = join(dir, "toy-or-test.mp4");
   // 80 s synthetic clip = toy-or duration. VP9-in-MP4 so open-source Chromium can decode it.
   execFileSync("ffmpeg", [
-    "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=320x120:rate=5:duration=80",
-    "-c:v", "libvpx-vp9", "-b:v", "50k", "-deadline", "realtime", "-cpu-used", "8", mp4,
+    "-loglevel",
+    "error",
+    "-f",
+    "lavfi",
+    "-i",
+    "testsrc=size=320x120:rate=5:duration=80",
+    "-c:v",
+    "libvpx-vp9",
+    "-b:v",
+    "50k",
+    "-deadline",
+    "realtime",
+    "-cpu-used",
+    "8",
+    mp4,
   ]);
   await boot(page, "?cartridge=toy-or");
   await page.getByTestId("tab-replay").click();
@@ -227,7 +283,9 @@ test("local .mp4 drop auto-seeks to t − 2 s (generated test clip, never commit
   await expect(video).toBeVisible();
   await expect(page.getByTestId("video-checks")).toContainText("Duration matches");
   await page.getByTestId("replay-card").nth(1).click(); // ev08 @ 00:30 → clip [28 s, 32 s]
-  await expect.poll(async () => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 8000 }).toBeGreaterThanOrEqual(27.9);
+  await expect
+    .poll(async () => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 8000 })
+    .toBeGreaterThanOrEqual(27.9);
   const t = await video.evaluate((v: HTMLVideoElement) => v.currentTime);
   expect(t).toBeLessThanOrEqual(32.5);
 });

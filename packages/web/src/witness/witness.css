@@ -1,0 +1,239 @@
+@import "@fontsource-variable/archivo/standard.css";
+
+.w-root {
+  --w-tab: 124px;
+  --w-ink: #111111;
+  --w-2: #3a3a3a;
+  --w-3: #5a5a5a;
+  --w-4: #8c8c8c;
+  --w-line: #e6e6e6;
+  --w-red: #c81e1e;
+  --w-red-pale: #fad4d0;
+  --w-blue: #1f45e0;
+  --w-blue-pale: #93a8ff;
+  --w-ease: cubic-bezier(0.6, 0, 0.2, 1);
+  height: 100vh;
+  min-height: 760px;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: var(--w-ink);
+  font-family: "Archivo Variable", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.w-root button {
+  font: inherit;
+  cursor: pointer;
+}
+.w-root a {
+  color: var(--w-ink);
+}
+.w-root a:hover {
+  color: var(--w-blue);
+}
+.w-root :focus-visible {
+  outline: 2px solid var(--w-blue);
+  outline-offset: 2px;
+}
+
+.w-lbl {
+  font-stretch: 68%;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--w-3);
+}
+.w-code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.w-plate {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgb(17 17 17 / 0.06),
+    0 1px 2px rgb(17 17 17 / 0.04),
+    0 22px 44px -22px rgb(17 17 17 / 0.22);
+}
+.w-dark {
+  background: var(--w-ink);
+  color: #ececec;
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgb(17 17 17 / 0.2),
+    0 26px 50px -24px rgb(17 17 17 / 0.55);
+}
+.w-dots {
+  background-image: radial-gradient(#e2e2e2 1px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+.w-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: w-draw 1s var(--w-ease) forwards;
+}
+.w-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: w-pop 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.w-fill {
+  transition:
+    fill 0.4s ease,
+    stroke 0.4s ease;
+}
+.w-ring {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: w-ring 2.4s ease-out 2.6s infinite;
+}
+.w-sweep {
+  animation: w-sweep 2.4s var(--w-ease) 0.3s backwards;
+  transition:
+    left 0.9s var(--w-ease),
+    width 0.9s var(--w-ease);
+}
+.w-shrink {
+  transform-origin: left bottom;
+  animation: w-shrink 1.5s cubic-bezier(0.7, 0, 0.2, 1) 0.5s backwards;
+}
+.w-slide {
+  transition: transform 0.4s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.w-track {
+  transition: transform 0.8s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.w-rise {
+  animation: w-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.w-grow {
+  transform-origin: left;
+  animation: w-grow 1.2s var(--w-ease) backwards;
+}
+.w-scan {
+  animation: w-scan 3.4s ease-in-out infinite alternate;
+}
+.w-busy {
+  animation: w-busy 0.7s linear infinite;
+}
+.w-dotp {
+  opacity: 0;
+  animation: w-fade 0.3s forwards;
+}
+
+@keyframes w-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes w-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes w-ring {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.6);
+  }
+}
+@keyframes w-sweep {
+  from {
+    left: 0;
+    width: 0;
+  }
+}
+@keyframes w-shrink {
+  from {
+    transform: translateX(-160px) scale(4.8);
+  }
+}
+@keyframes w-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes w-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes w-scan {
+  to {
+    transform: translateX(124px);
+  }
+}
+@keyframes w-busy {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@keyframes w-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-root *,
+  .w-root *::before,
+  .w-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .w-root .w-draw {
+    stroke-dashoffset: 0;
+  }
+  .w-root .w-dotp {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .w-root {
+    height: auto;
+    min-height: 100vh;
+  }
+  .w-main {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+  .w-root {
+    --w-tab: 104px;
+  }
+  .w-root header {
+    padding: 12px 16px !important;
+  }
+  .w-root header nav {
+    order: 3;
+  }
+  .w-track {
+    height: auto !important;
+    align-items: flex-start;
+  }
+  .w-sheet {
+    height: auto !important;
+    overflow: visible !important;
+    padding: 8px 16px 24px !important;
+  }
+  .w-sheet[aria-hidden="true"] {
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+}
+body:has(.w-root) {
+  background: #ffffff;
+}

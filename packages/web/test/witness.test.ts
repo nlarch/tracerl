@@ -1,0 +1,107 @@
+import { existsSync, readFileSync } from "node:fs";
+import { describe, expect, test } from "vitest";
+import { runCausal } from "../src/domain/analysis";
+import { SeedPayload } from "../src/domain/schema";
+import { CANONICAL } from "../src/queries/cypher";
+import { CONSOLE_ORDER, EXCERPTS, excerptFragments } from "../src/witness/excerpts";
+import { contactPairs, deriveIncident, logPct, parseBench, resetTimes } from "../src/witness/model";
+import { newEngine } from "./wasmNode";
+
+const norm = (s: string): string => s.replace(/\s+/g, " ");
+
+describe("console excerpts", () => {
+  for (const id of CONSOLE_ORDER) {
+    test(`${id} excerpt is verbatim from the canonical file`, () => {
+      const file = norm(CANONICAL[id]);
+      for (const line of EXCERPTS[id].lines) {
+        for (const frag of excerptFragments(line.t))
+          expect(file, `${id}: "${frag}"`).toContain(frag);
+      }
+    });
+  }
+});
+
+describe("bench parsing", () => {
+  test("reads the summary table columns by name", () => {
+    const rows = parseBench({
+      columns: [
+        "Runner",
+        "Questions",
+        "Task Accuracy (±15s %)",
+        "Entity F1 (%)",
+        "Hallucination Rate (%)",
+        "p50 Latency (ms)",
+        "p95 Latency (ms)",
+        "Total Tokens",
+        "Query Cost (USD)",
+      ],
+      rows: [["relate_template", "12", "100.0", "83.3", "0.0", "4.45", "52.41", "0", "$0.0000"]],
+    });
+    expect(rows[0]).toMatchObject({
+      name: "Witness, Cypher 25",
+      questions: 12,
+      accuracy: 100,
+      p50: 4.45,
+      cost: "$0.0000",
+    });
+  });
+  test("returns nothing when a column is missing", () => {
+    expect(parseBench({ columns: ["Runner"], rows: [["x"]] })).toEqual([]);
+  });
+  test("log axis spans 1 ms to 10 s", () => {
+    expect(logPct(1)).toBe(0);
+    expect(logPct(10_000)).toBe(100);
+    expect(logPct(100)).toBeCloseTo(50);
+  });
+});
+
+const seedPath = "public/cartridges/038/scene.seed.json";
+describe.skipIf(!existsSync(seedPath))("incident view on cartridge 038 (Relate WASM)", () => {
+  const seed = SeedPayload.parse(JSON.parse(readFileSync(seedPath, "utf8")));
+  const engine = newEngine();
+  engine.hydrate(seed);
+  const base = runCausal(engine, seed, { cut: [], virtual_resets: [] });
+  const shifted = runCausal(engine, seed, {
+    cut: [],
+    virtual_resets: [],
+    virtual_breaches: [
+      {
+        event_id: "038-whatif-mako-2240",
+        source: "circulator",
+        target: "mako_robot",
+        t_ms: 1_360_000,
+      },
+    ],
+  });
+
+  test("the recorded 34:13 breach is contained", () => {
+    const last = base.breaches.at(-1);
+    expect(last?.t_ms).toBe(2_053_000);
+    const v = deriveIncident(seed, base, last!.event_id)!;
+    expect(v.source).toBe("circulator");
+    expect(v.target).toBe("mako_robot");
+    expect(v.downstream).toEqual([]);
+    expect(v.nextTouch).toBeNull();
+    expect(v.caption).toMatch(/draped Mako robot/);
+  });
+
+  test("the same contact at 22:40 spreads through the team", () => {
+    const v = deriveIncident(seed, shifted, "038-whatif-mako-2240")!;
+    expect(v.downstream.length).toBe(11);
+    expect(v.hops).toBe(4);
+    expect(v.downstream[0]).toMatchObject({ entity: "surgeon_main", via: "mako_robot", hop: 1 });
+    expect(v.criticalTargets).toEqual([
+      "mako_robot",
+      "patient_site",
+      "surgeon_assist",
+      "surgeon_main",
+    ]);
+    // Monotonicity: every edge happens after the breach.
+    for (const e of v.edges) expect(e.t_ms).toBeGreaterThanOrEqual(1_360_000);
+  });
+
+  test("plan inputs come from the seed", () => {
+    expect(contactPairs(seed.contacts).length).toBeGreaterThan(10);
+    expect(resetTimes(seed).length).toBeGreaterThan(0);
+  });
+});
