@@ -99,6 +99,7 @@ export function CypherConsole({
   scenario,
   query: q,
   label,
+  defaultOpen = true,
   onResult,
   cursor,
   playT,
@@ -108,8 +109,10 @@ export function CypherConsole({
   cartridge: LoadedCartridge;
   scenario: Scenario;
   query: ConsoleQuery;
-  /** Which step this query belongs to, shown above the file name. */
+  /** Which step this query belongs to, shown in the console header. */
   label: string;
+  /** Whether the Cypher 25 query drawer starts expanded for this step. */
+  defaultOpen?: boolean;
   /** Every run reports its rows to the page. */
   onResult: (a: Answer) => void;
   /** Row the plan is currently showing. */
@@ -119,11 +122,17 @@ export function CypherConsole({
   onHoverEntity?: (id: string | null) => void;
   onSeek?: (t_ms: number, entity: string | null) => void;
 }) {
+  const [open, setOpen] = useState(defaultOpen);
   const [full, setFull] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [runId, setRunId] = useState(0);
   const report = useRef(onResult);
   report.current = onResult;
+
+  useEffect(() => {
+    setOpen(defaultOpen);
+    setFull(false);
+  }, [defaultOpen, q]);
 
   useEffect(() => {
     const r = execute(q, cartridge, scenario);
@@ -141,6 +150,7 @@ export function CypherConsole({
   }, [cursor]);
 
   const ex = EXCERPTS[q];
+  const shortFile = ex.file.replace(/^queries\//, "");
 
   return (
     <div
@@ -149,140 +159,51 @@ export function CypherConsole({
     >
       <div
         style={{
-          padding: "14px 16px 6px",
+          padding: "14px 16px 12px",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "baseline",
-          gap: 8,
-          fontSize: 12.5,
-          color: "#E4E4E4",
-        }}
-      >
-        <span>
-          <span style={{ color: "#FFFFFF", fontWeight: 600 }}>{label}</span> · {ex.file}
-        </span>
-        <button
-          type="button"
-          onClick={() => setFull((f) => !f)}
-          style={{
-            border: 0,
-            background: "transparent",
-            color: "#FFFFFF",
-            fontSize: 12.5,
-            padding: 0,
-            textDecoration: "underline",
-            textUnderlineOffset: 3,
-            whiteSpace: "nowrap",
-          }}
-        >
-          {full ? "Show excerpt" : "Show full file"}
-        </button>
-      </div>
-      {full ? (
-        <pre
-          className="w-code"
-          style={{
-            margin: 0,
-            padding: "6px 16px 12px",
-            fontSize: 11.5,
-            lineHeight: "18px",
-            color: "#ECECEC",
-            overflow: "auto",
-            flex: "1 1 auto",
-            maxHeight: 340,
-          }}
-        >
-          {CANONICAL[q]}
-        </pre>
-      ) : (
-        <div
-          key={q}
-          className="w-code"
-          style={{
-            padding: "4px 0 12px",
-            fontSize: 11.5,
-            lineHeight: "19px",
-            flex: "1 1 auto",
-            overflowX: "auto",
-          }}
-        >
-          {ex.lines.map((l, i) => {
-            const comment = l.t.trim().startsWith("⋮");
-            return (
-              <div
-                key={i}
-                className="w-rise"
-                style={{
-                  padding: "0 16px",
-                  animationDelay: `${i * 0.05}s`,
-                  background: l.note ? "rgb(147 168 255 / 0.10)" : "transparent",
-                  boxShadow: `inset 2px 0 0 ${l.note ? "var(--w-blue-pale)" : "transparent"}`,
-                }}
-              >
-                <span
-                  style={{
-                    whiteSpace: "pre",
-                    color: l.t.startsWith("CYPHER")
-                      ? "var(--w-blue-pale)"
-                      : comment
-                        ? "var(--w-blue-pale)"
-                        : "#ECECEC",
-                  }}
-                >
-                  {l.t}
-                </span>
-                {l.note && (
-                  <div
-                    style={{
-                      fontFamily: "'Archivo Variable', sans-serif",
-                      color: "var(--w-blue-pale)",
-                      fontSize: 12.5,
-                      paddingBottom: 2,
-                    }}
-                  >
-                    ↑ {l.note}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      )}
-      <div
-        style={{
-          padding: "10px 16px",
-          display: "flex",
-          alignItems: "baseline",
-          justifyContent: "space-between",
           gap: 10,
-          borderTop: "1px solid #2A2A2A",
-          fontSize: 12.5,
-          color: "#E4E4E4",
+          borderBottom: "1px solid #262626",
         }}
         aria-live="polite"
       >
-        <span>Run in Relate WASM, in this tab</span>
+        <div style={{ fontSize: 12.5, color: "#D6D6D6", minWidth: 0 }}>
+          <span style={{ color: "#FFFFFF", fontWeight: 600 }}>{label}</span> · {ex.tab}
+        </div>
         <span
           key={runId}
           className="w-rise"
-          style={{ fontSize: 18, fontWeight: 500, color: "#FFFFFF" }}
+          style={{ fontSize: 16, fontWeight: 500, color: "#FFFFFF", whiteSpace: "nowrap" }}
           data-testid="query-ms"
+          title="Executed live in Relate WASM in this browser tab"
         >
           {result && !result.error ? fmtMs(result.ms) : "—"}
         </span>
       </div>
-      <div style={{ padding: "10px 16px 16px", borderTop: "1px solid #2A2A2A" }}>
+
+      <div style={{ padding: "12px 16px 14px" }}>
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
+            alignItems: "baseline",
             gap: 8,
-            fontSize: 12.5,
-            color: "#E4E4E4",
-            marginBottom: 6,
+            fontSize: 11.5,
+            color: "#D0D0D0",
+            marginBottom: 8,
           }}
         >
-          <span>{result?.param ?? "Rows light up as the playhead reaches them"}</span>
+          <span
+            style={{
+              fontStretch: "68%",
+              textTransform: "uppercase",
+              letterSpacing: "0.07em",
+              fontWeight: 500,
+            }}
+          >
+            {result?.param ?? "Live result"}
+          </span>
           <span style={{ whiteSpace: "nowrap" }}>
             {result && !result.error
               ? `${result.rows.length} ${result.rows.length === 1 ? "row" : "rows"}`
@@ -294,7 +215,7 @@ export function CypherConsole({
             {result.error}
           </p>
         ) : result && result.rows.length > 0 ? (
-          <div ref={body} style={{ maxHeight: 150, overflow: "auto" }}>
+          <div ref={body} style={{ maxHeight: open ? 150 : 240, overflow: "auto" }}>
             <table
               className="w-code"
               style={{
@@ -313,8 +234,8 @@ export function CypherConsole({
                       style={{
                         textAlign: "left",
                         fontWeight: 400,
-                        color: "#E4E4E4",
-                        padding: "3px 8px 3px 8px",
+                        color: "#C8C8C8",
+                        padding: "3px 8px 5px 8px",
                         position: "sticky",
                         top: 0,
                         background: "#111111",
@@ -333,13 +254,13 @@ export function CypherConsole({
                     data-row={i}
                     aria-current={i === cursor ? "true" : undefined}
                     style={{
-                      animationDelay: `${Math.min(i, 20) * 0.05}s`,
+                      animationDelay: `${Math.min(i, 20) * 0.04}s`,
                       background:
                         (result.meta[i]?.t_ms ?? Infinity) <= playT
                           ? "rgb(147 168 255 / 0.16)"
                           : "transparent",
                       boxShadow: i === cursor ? "inset 3px 0 0 var(--w-blue-pale)" : "none",
-                      transition: "background .3s",
+                      transition: "background .25s",
                     }}
                     onPointerEnter={() => onHoverEntity?.(result.meta[i]?.entity ?? null)}
                     onPointerLeave={() => onHoverEntity?.(null)}
@@ -347,18 +268,18 @@ export function CypherConsole({
                       const m = result.meta[i];
                       if (m && Number.isFinite(m.t_ms)) onSeek?.(m.t_ms, m.entity);
                     }}
-                    title="Show this moment on the plan"
+                    title="Jump to this moment on the plan"
                   >
                     {r.map((cell, j) => (
                       <td
                         key={j}
                         style={{
-                          padding: j === 0 ? "3px 8px 3px 8px" : "3px 8px 3px 0",
+                          padding: j === 0 ? "4px 8px 4px 8px" : "4px 8px 4px 0",
                           color:
                             j === 0 && i === 0 && q !== "q2"
                               ? "#FF8A80"
                               : j === r.length - 1 && q !== "q2"
-                                ? "#E4E4E4"
+                                ? "#D6D6D6"
                                 : "#ECECEC",
                           maxWidth: q === "q2" && j === 2 ? 200 : undefined,
                           whiteSpace: "nowrap",
@@ -376,8 +297,177 @@ export function CypherConsole({
             </table>
           </div>
         ) : (
-          <p style={{ margin: 0, fontSize: 13, color: "#E4E4E4" }}>No rows for this scenario.</p>
+          <p style={{ margin: 0, fontSize: 13, color: "#D0D0D0" }}>No rows for this scenario.</p>
         )}
+      </div>
+
+      <div style={{ borderTop: "1px solid #262626" }}>
+        <div
+          style={{
+            padding: "10px 16px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 8,
+            fontSize: 12.5,
+          }}
+        >
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="w-toggle"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              border: 0,
+              padding: "2px 0",
+              background: "transparent",
+              color: "#ECECEC",
+              fontSize: 12.5,
+              textAlign: "left",
+              minWidth: 0,
+              flex: "1 1 auto",
+            }}
+          >
+            <svg
+              aria-hidden="true"
+              width="10"
+              height="10"
+              viewBox="0 0 10 10"
+              style={{
+                flexShrink: 0,
+                transform: open ? "rotate(90deg)" : "rotate(0deg)",
+                transition: "transform .2s ease",
+              }}
+            >
+              <path
+                d="M3 1.5 L7.5 5 L3 8.5"
+                fill="none"
+                stroke="#ECECEC"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span style={{ fontWeight: 600, color: "#FFFFFF" }}>Cypher 25</span>
+            <span
+              className="w-code"
+              style={{
+                fontSize: 11.5,
+                color: "#C8C8C8",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {shortFile}
+            </span>
+          </button>
+          {open ? (
+            <button
+              type="button"
+              onClick={() => setFull((f) => !f)}
+              style={{
+                border: 0,
+                background: "transparent",
+                color: "var(--w-blue-pale)",
+                fontSize: 12,
+                padding: 0,
+                textDecoration: "underline",
+                textUnderlineOffset: 3,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {full ? "Excerpt" : "Full file"}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              style={{
+                border: 0,
+                background: "transparent",
+                color: "var(--w-blue-pale)",
+                fontSize: 12,
+                padding: 0,
+                whiteSpace: "nowrap",
+              }}
+            >
+              View
+            </button>
+          )}
+        </div>
+        {open &&
+          (full ? (
+            <pre
+              className="w-code"
+              style={{
+                margin: 0,
+                padding: "4px 16px 14px",
+                fontSize: 11.5,
+                lineHeight: "18px",
+                color: "#ECECEC",
+                overflow: "auto",
+                maxHeight: 320,
+              }}
+            >
+              {CANONICAL[q]}
+            </pre>
+          ) : (
+            <div
+              key={q}
+              className="w-code"
+              style={{
+                padding: "2px 0 14px",
+                fontSize: 11,
+                lineHeight: "18.5px",
+                overflowX: "auto",
+              }}
+            >
+              {ex.lines.map((l, i) => {
+                const comment = l.t.trim().startsWith("⋮");
+                return (
+                  <div
+                    key={i}
+                    className="w-rise"
+                    style={{
+                      padding: "0 14px",
+                      animationDelay: `${i * 0.03}s`,
+                      background: l.note ? "rgb(147 168 255 / 0.10)" : "transparent",
+                      boxShadow: `inset 2px 0 0 ${l.note ? "var(--w-blue-pale)" : "transparent"}`,
+                    }}
+                  >
+                    <span
+                      style={{
+                        whiteSpace: "pre",
+                        color: l.t.startsWith("CYPHER")
+                          ? "var(--w-blue-pale)"
+                          : comment
+                            ? "var(--w-blue-pale)"
+                            : "#ECECEC",
+                      }}
+                    >
+                      {l.t}
+                    </span>
+                    {l.note && (
+                      <div
+                        style={{
+                          fontFamily: "'Archivo Variable', sans-serif",
+                          color: "var(--w-blue-pale)",
+                          fontSize: 12,
+                          paddingBottom: 2,
+                        }}
+                      >
+                        ↑ {l.note}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
       </div>
     </div>
   );

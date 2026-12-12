@@ -18,6 +18,7 @@ interface Props {
   onPlay: () => void;
   onPause: () => void;
   onSpeed: (s: number) => void;
+  onClearFocus?: () => void;
   /** What-if step: spread if the contact happened at each sample. */
   risk?: { points: RiskPoint[]; step: number; done: boolean } | null;
   /** What-if step: the simulated contact, draggable along the axis. */
@@ -38,6 +39,7 @@ export function Timeline({
   onPlay,
   onPause,
   onSpeed,
+  onClearFocus,
   risk,
   whatIf,
   answers = [],
@@ -162,10 +164,24 @@ export function Timeline({
             </button>
           ))}
         </div>
-        <span style={{ marginLeft: "auto", fontSize: 12.5, textAlign: "right" }}>
-          Drag to scrub · <b style={{ fontWeight: 600 }}>Space</b> plays ·{" "}
-          <b style={{ fontWeight: 600 }}>← →</b> step
-        </span>
+        {focus && (
+          <button
+            type="button"
+            onClick={onClearFocus}
+            style={{
+              marginLeft: "auto",
+              border: "1.5px solid var(--w-blue)",
+              borderRadius: 999,
+              background: "#FFFFFF",
+              color: "var(--w-blue)",
+              padding: "2px 10px",
+              fontSize: 12,
+              fontWeight: 600,
+            }}
+          >
+            {focus} ×
+          </button>
+        )}
       </div>
 
       {risk && (
@@ -481,12 +497,11 @@ export function Timeline({
         ))}
         <span style={{ position: "absolute", right: 0 }}>{mmss(dur)}</span>
       </div>
-      <div style={{ marginTop: 4, fontSize: 12 }}>
-        {risk ? "Red bars: entities the same contact would reach at each moment. " : ""}
-        Pink: contaminated at each moment (max {curve.max}). Ticks: {model.contacts.length} contacts
-        above, {model.resets.length} sterility resets below
-        {focus ? `, ${focus} in bold` : ""}.
-      </div>
+      {risk && (
+        <div style={{ marginTop: 6, fontSize: 12 }}>
+          Red bars: entities reached if the contact happened at each moment.
+        </div>
+      )}
     </div>
   );
 }

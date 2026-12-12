@@ -142,10 +142,19 @@ export function WitnessApp() {
               display: "flex",
               alignItems: "center",
               gap: 8,
-              padding: "6px 12px",
+              padding: "5px 12px",
               borderRadius: 999,
               boxShadow: "0 0 0 1px rgb(17 17 17 / 0.08), 0 4px 12px -6px rgb(17 17 17 / 0.2)",
+              fontSize: 13,
+              fontWeight: 500,
             }}
+            title={
+              status === "ready"
+                ? "Relate WASM · graph loaded in browser"
+                : status === "error"
+                  ? "Relate WASM · failed to load"
+                  : "Relate WASM · loading"
+            }
             data-testid="engine-status"
           >
             <span
@@ -163,10 +172,10 @@ export function WitnessApp() {
               }}
             />
             {status === "ready"
-              ? "Relate WASM · graph loaded"
+              ? "Relate WASM"
               : status === "error"
-                ? "Relate WASM · failed"
-                : "Relate WASM · loading"}
+                ? "WASM failed"
+                : "Loading WASM…"}
           </span>
           <a href="https://github.com/nlarch/tracerl" style={{ textDecoration: "none" }}>
             Source ↗

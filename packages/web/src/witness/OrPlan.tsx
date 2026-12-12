@@ -507,13 +507,16 @@ export function OrPlan({ seed, model, t, window: win, marks, focus, onFocus, hin
   );
 }
 
-const KEY: [string, string, string, string][] = [
-  ["Actor", "Actor", "#111111", "#111111"],
-  ["Equipment", "Equipment", "#111111", "#111111"],
-  ["Instrument", "Instrument", "#111111", "#111111"],
+const STATE_KEY: [string, string, string, string][] = [
   ["Actor", "Non-sterile", "#FFFFFF", "#111111"],
-  ["Equipment", "Breached", "#C81E1E", "#C81E1E"],
-  ["Equipment", "Contaminated", "#FAD4D0", "#C81E1E"],
+  ["Equipment", "Breach", "#C81E1E", "#C81E1E"],
+  ["Equipment", "Spread", "#FAD4D0", "#C81E1E"],
+];
+
+const KIND_KEY: [string, string, string][] = [
+  ["Actor", "Actor", "Actor"],
+  ["Equipment", "Equip.", "Equipment"],
+  ["Instrument", "Instr.", "Instrument"],
 ];
 
 export function PlanKey() {
@@ -522,37 +525,57 @@ export function PlanKey() {
       style={{
         display: "flex",
         flexWrap: "wrap",
-        gap: "4px 16px",
-        fontSize: 12.5,
+        alignItems: "center",
+        gap: "4px 14px",
+        fontSize: 12,
         color: "var(--w-ink)",
       }}
     >
-      {KEY.map(([kind, label, fill, stroke]) => (
-        <span key={label} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <svg aria-hidden="true" width="14" height="14" viewBox="-9 -9 18 18">
+      {STATE_KEY.map(([kind, label, fill, stroke]) => (
+        <span key={label} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+          <svg aria-hidden="true" width="12" height="12" viewBox="-9 -9 18 18">
             <path
               d={glyph(kind, 0, 0)}
               fill={fill}
               stroke={stroke}
-              strokeWidth="1.6"
+              strokeWidth="1.8"
               transform="scale(0.8)"
             />
           </svg>
           {label}
         </span>
       ))}
-      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-        <svg aria-hidden="true" width="18" height="10" viewBox="0 0 18 10">
-          <path d="M1 7 Q9 1 17 7" fill="none" stroke="#111111" strokeWidth="2.2" />
+      <span
+        style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
+        title="Sterility reset (re-glove, re-drape, or instrument replacement)"
+      >
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14">
+          <circle cx="7" cy="7" r="5.2" fill="none" stroke="#1F45E0" strokeWidth="1.8" />
         </svg>
-        Contact now
+        Reset
       </span>
-      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14">
-          <circle cx="7" cy="7" r="5.5" fill="none" stroke="#1F45E0" strokeWidth="1.6" />
-        </svg>
-        Sterility reset
-      </span>
+      <span
+        aria-hidden="true"
+        style={{ width: 1, height: 11, background: "var(--w-line)", margin: "0 2px" }}
+      />
+      {KIND_KEY.map(([kind, label, title]) => (
+        <span
+          key={kind}
+          title={title}
+          style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
+        >
+          <svg aria-hidden="true" width="12" height="12" viewBox="-9 -9 18 18">
+            <path
+              d={glyph(kind, 0, 0)}
+              fill="#111111"
+              stroke="#111111"
+              strokeWidth="1.6"
+              transform="scale(0.75)"
+            />
+          </svg>
+          {label}
+        </span>
+      ))}
     </div>
   );
 }

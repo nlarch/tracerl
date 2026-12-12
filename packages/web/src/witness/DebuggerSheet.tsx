@@ -37,62 +37,61 @@ const STEPS = ["What the cameras saw", "Move the contact", "Ask the graph"] as c
 function verdict(v: IncidentView, endMs: number): string {
   if (v.downstream.length === 0) {
     return v.nextTouch
-      ? `Contained: the next contact with ${v.target} (${v.nextTouch.other}, ${mmss(v.nextTouch.t_ms)}) reaches no sterile entity.`
-      : `Contained: nobody touches ${v.target} again before ${mmss(endMs)}.`;
+      ? `Contained — next contact (${v.nextTouch.other}, ${mmss(v.nextTouch.t_ms)}) is non-sterile.`
+      : `Contained — no further contact before ${mmss(endMs)}.`;
   }
-  const first = v.downstream.filter((d) => d.hop === 1);
-  const lastFirst = first.at(-1);
-  const lead = lastFirst
-    ? `Within ${Math.round((lastFirst.t_ms - v.t_ms) / 1000)} s, ${first.map((d) => d.entity).join(" and ")} touch ${v.target}. `
-    : "";
-  return `${lead}${v.downstream.length} entities contaminated over ${v.hops} hops.`;
+  return `${v.downstream.length} entities contaminated over ${v.hops} hops.`;
 }
 
 function CompressionFigure({ cartridge }: { cartridge: LoadedCartridge }) {
   const video = cartridge.manifest.video?.bytes ?? null;
   const rl = cartridge.manifest.artifacts.rl_bytes;
-  if (!video || !rl) return null;
-  const big = 58;
-  const small = Math.max(3, Math.round(big * Math.sqrt(rl / video)));
-  return (
-    <div style={{ display: "flex", alignItems: "flex-end", gap: 12, marginTop: 14 }}>
-      <div
-        aria-hidden="true"
-        style={{
-          width: big,
-          height: big,
-          flex: `0 0 ${big}px`,
-          boxSizing: "border-box",
-          border: "1.5px solid var(--w-ink)",
-          background: "repeating-linear-gradient(45deg, #DCDCDC 0 1px, transparent 1px 6px)",
-        }}
-      />
-      <svg
-        aria-hidden="true"
-        width="30"
-        height="10"
-        viewBox="0 0 30 10"
-        style={{ marginBottom: 3 }}
-      >
-        <path d="M0 5 H26" stroke="#111111" strokeWidth="1.2" strokeDasharray="3 3" />
-        <path d="M24 1 L30 5 L24 9 Z" fill="#111111" />
-      </svg>
-      <div
-        aria-hidden="true"
-        className="w-shrink"
-        style={{
-          width: small,
-          height: small,
-          flex: `0 0 ${small}px`,
-          background: "var(--w-ink)",
-          boxShadow: "0 3px 8px -2px rgb(17 17 17 / 0.35)",
-        }}
-      />
-      <div style={{ fontSize: 13, lineHeight: 1.35 }}>
-        <b style={{ fontWeight: 600 }}>{fmtBytes(video)}</b> of video
-        <br />
-        <b style={{ fontWeight: 600 }}>{fmtBytes(rl)}</b> of graph, areas to scale
+  const wallMs = Math.round(cartridge.timings.hydration.wallMs);
+  if (!video || !rl) {
+    return (
+      <div style={{ marginTop: 10, fontSize: 13 }}>
+        {cartridge.seed.contacts.length} contacts · loaded in {wallMs} ms
       </div>
+    );
+  }
+  const big = 22;
+  const small = Math.max(4, Math.round(big * Math.sqrt(rl / video)));
+  return (
+    <div
+      style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10, fontSize: 13 }}
+      title={`${fmtBytes(video)} of video compiled into a ${fmtBytes(rl)} Relate graph (areas to scale), hydrated from a ${fmtBytes(cartridge.manifest.artifacts.seed_bytes)} seed in ${wallMs} ms.`}
+    >
+      <div style={{ display: "inline-flex", alignItems: "center", gap: 5, flexShrink: 0 }}>
+        <span
+          aria-hidden="true"
+          style={{
+            display: "block",
+            width: big,
+            height: big,
+            boxSizing: "border-box",
+            border: "1.4px solid var(--w-ink)",
+            background: "repeating-linear-gradient(45deg, #DCDCDC 0 1px, transparent 1px 5px)",
+          }}
+        />
+        <svg aria-hidden="true" width="16" height="8" viewBox="0 0 16 8">
+          <path d="M0 4 H12" stroke="#111111" strokeWidth="1.2" strokeDasharray="2 2" />
+          <path d="M11 1 L16 4 L11 7 Z" fill="#111111" />
+        </svg>
+        <span
+          aria-hidden="true"
+          className="w-shrink"
+          style={{
+            display: "block",
+            width: small,
+            height: small,
+            background: "var(--w-ink)",
+          }}
+        />
+      </div>
+      <span>
+        <b style={{ fontWeight: 600 }}>{fmtBytes(video)}</b> →{" "}
+        <b style={{ fontWeight: 600 }}>{fmtBytes(rl)}</b> · {wallMs} ms
+      </span>
     </div>
   );
 }
@@ -312,7 +311,6 @@ export function DebuggerSheet({
 
   const reached = incident ? incident.downstream.filter((d) => d.t_ms <= t).length : 0;
   const lastEv = model.events[lastAtOrBefore(model.events, t, (x) => x.t_ms)];
-  const phase = model.phases[lastAtOrBefore(model.phases, t, (x) => x.t_ms)];
   const riskMax = Math.max(0, ...risk.points.map((p) => p.n));
   const pinned = [...marks].filter(([, m]) => m.t_ms <= t);
 
@@ -326,87 +324,84 @@ export function DebuggerSheet({
             className="w-lbl"
             style={{ border: 0, padding: 0, background: "transparent", color: "var(--w-red)" }}
           >
-            Breach {analysis.breaches.length} of {analysis.breaches.length} · {recorded.event_id} ↦
+            Breach {analysis.breaches.length}/{analysis.breaches.length} · {recorded.event_id} ↦
           </button>
-          <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 4 }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginTop: 4 }}>
             <span style={{ ...BIG, color: "var(--w-red)" }}>{mmss(recorded.t_ms)}</span>
-            <span style={{ fontSize: 13 }}>
-              camera {incident.camera} · confidence {incident.confidence?.toFixed(2)}
+            <span style={{ fontSize: 12.5 }}>
+              cam {incident.camera} · {incident.confidence?.toFixed(2)}
             </span>
           </div>
-          <p style={{ margin: "8px 0 0", fontSize: 15, fontWeight: 500 }}>
-            The non-sterile {incident.source} touches the draped {incident.target}.
+          <p style={{ margin: "8px 0 0", fontSize: 14.5, fontWeight: 500 }}>
+            Non-sterile {incident.source} touches {incident.target}.
           </p>
-          <p style={{ margin: "4px 0 0", fontSize: 14 }}>{verdict(incident, dur)}</p>
+          <p style={{ margin: "3px 0 0", fontSize: 13.5 }}>{verdict(incident, dur)}</p>
         </div>
       ) : (
         <div data-testid="headline">
-          <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
             <span style={BIG}>0</span>
-            <span style={{ fontSize: 15, fontWeight: 500 }}>breaches in {minutes} minutes</span>
+            <span style={{ fontSize: 14.5, fontWeight: 500 }}>breaches in {minutes} min</span>
           </div>
-          <p style={{ margin: "8px 0 0", fontSize: 14 }}>
-            No non-sterile entity touches a sterile one in this recording. The graph still holds
-            every contact, so it can test one that did not happen.
+          <p style={{ margin: "6px 0 0", fontSize: 13.5 }}>
+            No non-sterile contact with the sterile field. Try a hypothetical one next.
           </p>
         </div>
       ),
     1: (
       <div data-testid={shifted ? "headline" : undefined}>
-        <p style={{ margin: 0, fontSize: 14 }} aria-live="polite">
-          The same contact, tried at every {RISK_STEP_MS / 1000} s of the video:{" "}
-          <span
-            style={{ fontWeight: 600, color: risk.done ? "var(--w-ink)" : "var(--w-blue)" }}
-            className={risk.done ? undefined : "w-blink"}
-          >
-            {risk.points.length}/{risk.total} what-ifs in {fmtMs(risk.ms)}
-          </span>
-          {risk.done ? `, at worst ${riskMax} entities.` : "."}
-        </p>
         {shifted && incident && whatT !== null ? (
           <>
-            <div className="w-lbl" style={{ color: "var(--w-red)", marginTop: 14 }}>
+            <div className="w-lbl" style={{ color: "var(--w-red)" }}>
               Simulated · {incident.event_id}
             </div>
-            <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 4 }}>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginTop: 4 }}>
               <span key={whatT} className="w-rise" style={{ ...BIG, color: "var(--w-red)" }}>
                 {mmss(whatT)}
               </span>
-              <span style={{ fontSize: 13 }}>
-                {recorded ? `instead of ${mmss(recorded.t_ms)}` : "hypothetical contact"}
+              <span style={{ fontSize: 12.5 }}>
+                {recorded ? `was ${mmss(recorded.t_ms)}` : "hypothetical"}
               </span>
             </div>
-            <p style={{ margin: "8px 0 0", fontSize: 14 }}>{verdict(incident, dur)}</p>
-            <div style={{ display: "flex", gap: 22, marginTop: 12 }} data-testid="live-stats">
+            <p style={{ margin: "6px 0 0", fontSize: 14 }}>{verdict(incident, dur)}</p>
+            <div style={{ display: "flex", gap: 22, marginTop: 10 }} data-testid="live-stats">
               {(
                 [
                   ["Reached", `${reached}/${incident.downstream.length}`],
-                  ["Critical targets", String(incident.criticalTargets.length)],
+                  ["Critical", String(incident.criticalTargets.length)],
                 ] as const
               ).map(([k, v]) => (
                 <div key={k}>
                   <div className="w-lbl">{k}</div>
-                  <div style={{ fontSize: 26, fontWeight: 400, fontStretch: "85%" }}>{v}</div>
+                  <div style={{ fontSize: 24, fontWeight: 400, fontStretch: "85%" }}>{v}</div>
                 </div>
               ))}
             </div>
-            <p style={{ margin: "12px 0 0", fontSize: 13.5 }}>
-              Drag the red diamond on the timeline to try another moment.
-            </p>
           </>
         ) : null}
+        <p style={{ margin: shifted ? "10px 0 0" : 0, fontSize: 12.5 }} aria-live="polite">
+          {risk.done ? (
+            <>
+              Drag the red diamond ·{" "}
+              <span title={`${risk.points.length} what-ifs in ${fmtMs(risk.ms)}`}>
+                max {riskMax} reached
+              </span>
+            </>
+          ) : (
+            <span className="w-blink" style={{ fontWeight: 600, color: "var(--w-blue)" }}>
+              Scanning {risk.points.length}/{risk.total} moments ({fmtMs(risk.ms)})…
+            </span>
+          )}
+        </p>
       </div>
     ),
     2: (
       <div>
-        <p style={{ margin: 0, fontSize: 14 }}>
-          Critical targets touched after contamination, pinned on the plan as they happen.
-        </p>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 10 }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
           <span style={{ ...BIG, color: "var(--w-blue)" }} data-testid="answer-count">
             {pinned.length}
           </span>
-          <span style={{ fontSize: 15, fontWeight: 500 }}>
+          <span style={{ fontSize: 14.5, fontWeight: 500 }}>
             critical {pinned.length === 1 ? "target" : "targets"} to re-sterilise
           </span>
         </div>
@@ -428,7 +423,7 @@ export function DebuggerSheet({
                 background: focus === id ? "var(--w-blue)" : "#FFFFFF",
                 color: focus === id ? "#FFFFFF" : "var(--w-blue)",
                 padding: "3px 10px",
-                fontSize: 13,
+                fontSize: 12.5,
                 fontWeight: 600,
               }}
             >
@@ -444,8 +439,8 @@ export function DebuggerSheet({
     step === 0 && canShift ? 1 : step === 1 && shifted && whatT !== null ? 2 : null;
 
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 28, minHeight: "100%" }}>
-      <div style={{ flex: "1 1 320px", maxWidth: 350, display: "flex", flexDirection: "column" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 24, minHeight: "100%" }}>
+      <div style={{ flex: "1 1 280px", maxWidth: 305, display: "flex", flexDirection: "column" }}>
         <div
           role="group"
           aria-label="Surgery"
@@ -479,34 +474,19 @@ export function DebuggerSheet({
         </div>
         <h1
           style={{
-            margin: "14px 0 0",
-            fontSize: 27,
-            lineHeight: 1.12,
+            margin: "16px 0 0",
+            fontSize: 25,
+            lineHeight: 1.14,
             fontWeight: 500,
             letterSpacing: "-0.02em",
             textWrap: "balance",
           }}
         >
-          TraceRL compiles hours of video into a causal graph you can query.
+          Video compiled into a causal graph.
         </h1>
-        {step === 0 ? (
-          <div key="intro" className="w-rise">
-            <p style={{ margin: "10px 0 0", fontSize: 14, textWrap: "pretty" }}>
-              Case {cartridge.id}: {minutes} minutes of robotic knee surgery from two cameras,
-              hydrated into Relate WASM in this tab from a{" "}
-              {fmtBytes(cartridge.manifest.artifacts.seed_bytes)} seed in{" "}
-              {Math.round(cartridge.timings.hydration.wallMs)} ms.
-            </p>
-            <CompressionFigure cartridge={cartridge} />
-          </div>
-        ) : (
-          <p style={{ margin: "8px 0 0", fontSize: 13.5 }}>
-            Case {cartridge.id} · {minutes} min · {seed.contacts.length} contacts · graph in Relate
-            WASM, in this tab.
-          </p>
-        )}
+        <CompressionFigure cartridge={cartridge} />
 
-        <ol style={{ listStyle: "none", margin: "18px 0 0", padding: 0, position: "relative" }}>
+        <ol style={{ listStyle: "none", margin: "22px 0 0", padding: 0, position: "relative" }}>
           <span
             aria-hidden="true"
             style={{
@@ -522,7 +502,7 @@ export function DebuggerSheet({
             const on = step === i;
             const locked = i > 0 && !canShift;
             return (
-              <li key={i} style={{ position: "relative", padding: "6px 0" }}>
+              <li key={i} style={{ position: "relative", padding: "7px 0" }}>
                 <button
                   type="button"
                   disabled={locked}
@@ -532,14 +512,14 @@ export function DebuggerSheet({
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    gap: 12,
+                    gap: 11,
                     border: 0,
                     padding: "4px 0",
                     background: "#FFFFFF",
-                    fontSize: on ? 16 : 14.5,
+                    fontSize: on ? 15.5 : 14,
                     fontWeight: on ? 700 : 500,
                     textAlign: "left",
-                    transition: "font-size .25s",
+                    transition: "font-size .2s",
                   }}
                 >
                   <span
@@ -548,7 +528,7 @@ export function DebuggerSheet({
                   >
                     <StepGlyph i={i} on={on} done={step > i} />
                   </span>
-                  <span style={{ fontStretch: "68%", fontWeight: 500, fontSize: 13 }}>
+                  <span style={{ fontStretch: "68%", fontWeight: 500, fontSize: 12.5 }}>
                     0{i + 1}
                   </span>
                   <span
@@ -571,7 +551,7 @@ export function DebuggerSheet({
                   <div
                     key={`${i}-${cartridge.id}`}
                     className="w-rise"
-                    style={{ padding: "6px 0 6px 30px" }}
+                    style={{ padding: "8px 0 8px 29px" }}
                   >
                     {stepBody[i]}
                   </div>
@@ -585,7 +565,7 @@ export function DebuggerSheet({
       <div
         className="w-plate"
         style={{
-          flex: "999 1 520px",
+          flex: "999 1 560px",
           minWidth: 0,
           display: "flex",
           flexDirection: "column",
@@ -599,41 +579,38 @@ export function DebuggerSheet({
             alignItems: "baseline",
             justifyContent: "space-between",
             gap: "4px 16px",
-            padding: "12px 18px 0",
+            padding: "14px 20px 0",
           }}
         >
-          <span style={{ fontSize: 14, fontWeight: 600 }}>
-            Operating room{" "}
-            <span style={{ fontWeight: 400 }}>
-              · {seed.entities.length} entities · {seed.contacts.length} contacts · hover or click a
-              node
-            </span>
-          </span>
-          {answer && marks.size > 0 && (
+          <span style={{ fontSize: 14, fontWeight: 600 }}>Operating room</span>
+          {answer && marks.size > 0 ? (
             <span
               className="w-rise"
-              style={{ fontSize: 13, fontWeight: 600, color: "var(--w-blue)" }}
+              style={{ fontSize: 12.5, fontWeight: 600, color: "var(--w-blue)" }}
             >
-              {query.toUpperCase()} answer: {pinned.length}/{marks.size} pinned
+              {query.toUpperCase()} · {pinned.length}/{marks.size} pinned
+            </span>
+          ) : (
+            <span style={{ fontSize: 12.5 }}>
+              {seed.entities.length} entities · {seed.contacts.length} contacts
             </span>
           )}
         </div>
         <div
-          style={{ padding: "6px 18px 0", minHeight: 40 }}
+          style={{ padding: "6px 20px 0", minHeight: 24 }}
           aria-live="off"
           data-testid="event-caption"
         >
           {lastEv ? (
-            <div style={{ display: "flex", gap: 10, fontSize: 13.5, alignItems: "baseline" }}>
+            <div style={{ display: "flex", gap: 8, fontSize: 13, alignItems: "baseline" }}>
               <span
                 style={{
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: lastEv.id === breachId ? "var(--w-red)" : "var(--w-ink)",
                   whiteSpace: "nowrap",
                 }}
               >
-                {mmss(lastEv.t_ms)} · cam {lastEv.camera} ·{" "}
-                {lastEv.type.toLowerCase().replace("_", " ")}
+                {mmss(lastEv.t_ms)} · cam {lastEv.camera}
               </span>
               <span
                 style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
@@ -643,26 +620,12 @@ export function DebuggerSheet({
               </span>
             </div>
           ) : (
-            <span style={{ fontSize: 13.5 }}>Start of recording</span>
-          )}
-          {phase && (
-            <div
-              style={{
-                fontSize: 12,
-                fontStyle: "italic",
-                marginTop: 2,
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                whiteSpace: "nowrap",
-              }}
-            >
-              Phase, as the video model captioned it: “{phase.description}”
-            </div>
+            <span style={{ fontSize: 13 }}>Start of recording</span>
           )}
         </div>
         <div
           className="w-dots"
-          style={{ flex: "1 1 auto", minHeight: 260, margin: "6px 14px 0", position: "relative" }}
+          style={{ flex: "1 1 auto", minHeight: 280, margin: "8px 16px 0", position: "relative" }}
         >
           <OrPlan
             seed={seed}
@@ -675,10 +638,10 @@ export function DebuggerSheet({
             hint={hint}
           />
         </div>
-        <div style={{ padding: "8px 18px 0" }}>
+        <div style={{ padding: "10px 20px 0" }}>
           <PlanKey />
         </div>
-        <div style={{ padding: "12px 18px 14px" }}>
+        <div style={{ padding: "12px 20px 16px" }}>
           <Timeline
             model={model}
             t={t}
@@ -689,6 +652,7 @@ export function DebuggerSheet({
             onPlay={play}
             onPause={pause}
             onSpeed={ph.setSpeed}
+            onClearFocus={() => setFocus(null)}
             risk={
               step >= 1 && canShift
                 ? { points: risk.points, step: RISK_STEP_MS, done: risk.done }
@@ -711,13 +675,14 @@ export function DebuggerSheet({
         </div>
       </div>
 
-      <div style={{ flex: "1 1 380px", maxWidth: 430, minWidth: 0, display: "flex" }}>
+      <div style={{ flex: "1 1 330px", maxWidth: 380, minWidth: 0, display: "flex" }}>
         <div style={{ flex: "1 1 auto", display: "flex", flexDirection: "column", minWidth: 0 }}>
           <CypherConsole
             cartridge={cartridge}
             scenario={scenario}
             query={query}
             label={`Step 0${step + 1}`}
+            defaultOpen
             onResult={onResult}
             cursor={cursor}
             playT={t}
