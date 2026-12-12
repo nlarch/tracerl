@@ -7,6 +7,8 @@
 
 **Live Browser Demo (0 API keys):** [https://tracerl.vercel.app](https://tracerl.vercel.app) · **License:** [MIT](LICENSE)
 
+[![TraceRL — Live Relate WASM Debugger on Surgery 038](docs/screenshot-debugger.png)](https://tracerl.vercel.app)
+
 ### 30-Second Evaluation
 - **Browser:** Open [https://tracerl.vercel.app](https://tracerl.vercel.app) to inspect `cartridges/038/scene.rl` live in `@relate/relate-wasm` (`34:13` contained breach, `22:40` 4-hop What-If simulation, live Cypher 25, cross-surgery diff). Full multi-tab explorer at `/?explorer`.
 - **Terminal (offline, 0 API keys):**

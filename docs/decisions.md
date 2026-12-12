@@ -37,3 +37,7 @@
 - **Benchmark:** leads with the measured advantages (accuracy, p50 ratio against the slowest baseline, tokens, hallucinations), a real-time replay of the median latencies and the per-question grid. Entity F1 and p95 stay in `bench/results/summary.md` and are no longer on the page. All figures are read from bench files; ratios are computed.
 - **Sheet change:** clip-path reveal behind a red playhead line. It also runs under `prefers-reduced-motion` (only the receding zoom is dropped), at the owner's request.
 - **Simplified (same day, owner feedback):** one place to act. The console has no tabs and no Run button: it shows the query of the current step (Q1, Q4, Q3; Q2 hybrid search is no longer on this page) and shades its rows as the playhead reaches them. Steps advance from the list itself (next step underlined in red, no arrow buttons). Replays run about twice slower.
+
+## ADR-007: Unified public product name (`TraceRL`)
+- **Date:** 2026-12-12
+- **Decision:** Unified the public product name, GitHub repository (`nlarch/tracerl`), live deployment (`https://tracerl.vercel.app`), CLI alias (`tracerl`), and UI branding under **TraceRL** (keeping internal `@v2r/*` workspace package names and backwards-compatible `video2relate` CLI alias to avoid breaking existing scripts or lockfile integrity).
