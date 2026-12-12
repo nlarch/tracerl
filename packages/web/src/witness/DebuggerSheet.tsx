@@ -284,12 +284,29 @@ export function DebuggerSheet({
     });
   }
 
-  // Keyboard: space plays, arrows step through events, Esc releases focus.
+  // Keyboard: 1/2/3 (QWERTY + AZERTY physical digits) switch steps, space plays, arrows step events, Esc releases focus.
   useEffect(() => {
     if (!sheetActive) return;
     const onKey = (e: KeyboardEvent): void => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (!e.metaKey && !e.ctrlKey && !e.altKey) {
+        if (e.key === "1" || e.code === "Digit1" || e.code === "Numpad1") {
+          e.preventDefault();
+          if (step !== 0) goStep(0);
+          return;
+        }
+        if ((e.key === "2" || e.code === "Digit2" || e.code === "Numpad2") && canShift) {
+          e.preventDefault();
+          if (step !== 1) goStep(1);
+          return;
+        }
+        if ((e.key === "3" || e.code === "Digit3" || e.code === "Numpad3") && canShift) {
+          e.preventDefault();
+          if (step !== 2) goStep(2);
+          return;
+        }
+      }
       if (e.key === " " && tag !== "BUTTON") {
         e.preventDefault();
         if (playing) pause();
@@ -307,7 +324,7 @@ export function DebuggerSheet({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [sheetActive, playing, play, pause, seek, t, model]);
+  }, [sheetActive, playing, play, pause, seek, t, model, step, canShift]);
 
   const reached = incident ? incident.downstream.filter((d) => d.t_ms <= t).length : 0;
   const lastEv = model.events[lastAtOrBefore(model.events, t, (x) => x.t_ms)];
@@ -500,50 +517,55 @@ export function DebuggerSheet({
           />
           {([0, 1, 2] as const).map((i) => {
             const on = step === i;
+            const isNext = nextStep === i;
             const locked = i > 0 && !canShift;
             return (
-              <li key={i} style={{ position: "relative", padding: "7px 0" }}>
+              <li key={i} style={{ position: "relative", padding: "5px 0" }}>
                 <button
                   type="button"
                   disabled={locked}
+                  className="w-step-btn"
+                  data-next={isNext ? "true" : undefined}
                   aria-current={on ? "step" : undefined}
-                  data-testid={nextStep === i ? "next-step" : `step-${i + 1}`}
+                  data-testid={isNext ? "next-step" : `step-${i + 1}`}
+                  title={locked ? undefined : `Step ${i + 1}: ${STEPS[i]} (press ${i + 1})`}
                   onClick={() => !on && goStep(i)}
                   style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 11,
-                    border: 0,
-                    padding: "4px 0",
-                    background: "#FFFFFF",
                     fontSize: on ? 15.5 : 14,
                     fontWeight: on ? 700 : 500,
-                    textAlign: "left",
                     transition: "font-size .2s",
                   }}
                 >
                   <span
-                    className={nextStep === i ? "w-pulse" : undefined}
-                    style={{ display: "flex", borderRadius: "50%" }}
+                    className={isNext ? "w-pulse" : undefined}
+                    style={{
+                      display: "flex",
+                      borderRadius: "50%",
+                      background: "#FFFFFF",
+                    }}
                   >
                     <StepGlyph i={i} on={on} done={step > i} />
                   </span>
-                  <span style={{ fontStretch: "68%", fontWeight: 500, fontSize: 12.5 }}>
-                    0{i + 1}
-                  </span>
+                  <kbd
+                    className="w-keycap"
+                    data-state={on ? "active" : isNext ? "next" : "idle"}
+                    aria-hidden="true"
+                  >
+                    {i + 1}
+                  </kbd>
                   <span
                     style={{
-                      textDecoration: nextStep === i ? "underline" : "none",
+                      textDecoration: isNext ? "underline" : "none",
                       textDecorationColor: "var(--w-red)",
-                      textDecorationThickness: 2,
+                      textDecorationThickness: 1.5,
                       textUnderlineOffset: 4,
                     }}
                   >
                     {STEPS[i]}
                   </span>
-                  {nextStep === i && (
-                    <span className="w-lbl" style={{ color: "var(--w-red)" }}>
-                      Next
+                  {!on && !locked && (
+                    <span className="w-step-arrow" aria-hidden="true">
+                      →
                     </span>
                   )}
                 </button>
